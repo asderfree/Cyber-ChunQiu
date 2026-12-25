@@ -1,0 +1,15 @@
+id: art-2014-heartbleed-cve
+title:
+  zh: CVE-2014-0160 Heartbleed 漏洞特征与 Google Reader 告别公告
+  en: CVE-2014-0160 Heartbleed Advisory & Google Reader Sunset Notice
+kind: rfc_doc
+original_url: https://heartbleed.com/
+wayback_url: https://web.archive.org/web/20140408000000/https://heartbleed.com/
+r2_mirror: r2://chronicle-artifacts/2014/heartbleed-cve.txt
+ipfs_cid: bafybeig2014heartbleed0010
+captured_at: 2026-01-15
+preview: |-
+  CVE-2014-0160 (OpenSSL 1.0.1 ~ 1.0.1f)
+  Missing bounds check in TLS Heartbeat extension:
+  Client claims payload=64KB, sends 1B -> Server leaks 64KB RAM.
+sha256: d63d46aa5f505db57a5246a3926ec2ec37b8b6051354dcf713369134324486d1

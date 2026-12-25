@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { ERAS, UI_TEXT, getAltLocale, type Locale } from '../../../i18n/ui';
+import { loadChronicles, loadEntities, loadEvents } from '../../../lib/ledger';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'zh' } }, { params: { lang: 'en' } }];
+}
+
+const locale = Astro.params.lang as Locale;
+const altLocale = getAltLocale(locale);
+const t = UI_TEXT[locale];
+
+const chronicles = loadChronicles();
+const entitiesById = new Map(loadEntities().map((e) => [e.id, e]));
+const eventsById = new Map(loadEvents().map((e) => [e.id, e]));
+const eraById = new Map(ERAS.map((e) => [e.id, e]));
+
+const COPY = {
+  zh: {
+    pageTitle: '专题长篇通史',
+    eyebrow: 'THEMATIC CHRONICLES · 跨年代双轨深度叙事',
+    heading: '专题通史（Chronicles）',
+    desc: '将离散的历史事件与核心实体编织为连贯的长篇双语叙事，透视全球技术协议与中文互联网生态半个世纪的共振与分叉。',
+    eventsLabel: '核心事件',
+    entitiesLabel: '关键实体',
+    readFull: '阅读专题全文 →',
+    chroniclesCount: '篇专题通史',
+  },
+  en: {
+    pageTitle: 'Thematic Chronicles',
+    eyebrow: 'THEMATIC CHRONICLES · LONG-FORM CROSS-ERA BILINGUAL ESSAYS',
+    heading: 'Thematic Chronicles',
+    desc: 'Long-form bilingual essays weaving discrete historical events and enduring entities into coherent arcs across global protocols and Chinese cyber culture.',
+    eventsLabel: 'Featured Events',
+    entitiesLabel: 'Key Entities',
+    readFull: 'Read Full Chronicle →',
+    chroniclesCount: 'Thematic Essays',
+  },
+}[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${COPY.pageTitle} · ${t.siteTitle}`}
+  description={COPY.desc}
+  initialEra="2024-ai"
+  altPath={`/${altLocale}/chronicles/`}
+  activeNav="chronicles"
+>
+  <section class="pt-6 space-y-6">
+    <!-- Hero Banner -->
+    <div class="era-card p-6 space-y-3">
+      <div class="text-xs font-mono" style="color: var(--era-accent);">{COPY.eyebrow}</div>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-3xl">
+          <h1 class="era-font-head text-2xl sm:text-3xl font-bold">{COPY.heading}</h1>
+          <p class="text-sm leading-relaxed" style="color: var(--era-muted);">{COPY.desc}</p>
+        </div>
+        <div class="era-surface-alt px-4 py-2 font-mono text-xs shrink-0">
+          <div style="color: var(--era-muted);">{COPY.chroniclesCount}</div>
+          <div class="text-lg font-bold">{chronicles.length}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chronicles List -->
+    <div class="space-y-5">
+      {chronicles.map((chr, idx) => {
+        const startEra = eraById.get(chr.era_span.start);
+        const endEra = eraById.get(chr.era_span.end);
+        const spanText =
+          chr.era_span.years ??
+          `${startEra?.short[locale] ?? chr.era_span.start} → ${endEra?.short[locale] ?? chr.era_span.end}`;
+
+        return (
+          <article class="era-card overflow-hidden">
+            <div class="era-card-header-strip px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+              <div class="flex items-center gap-2 font-bold">
+                <span>VOL. {String(idx + 1).padStart(2, '0')}</span>
+                <span>·</span>
+                <span>{spanText}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class={chr.track === 'cn' ? 'era-badge-cn px-2 py-0.5' : 'era-badge-global px-2 py-0.5'}>
+                  {chr.track.toUpperCase()}
+                </span>
+                <span style="color: var(--era-muted);">
+                  {chr.featured_events.length} {COPY.eventsLabel} · {chr.featured_entities.length} {COPY.entitiesLabel}
+                </span>
+              </div>
+            </div>
+
+            <div class="p-5 sm:p-7 space-y-4">
+              <div class="space-y-1.5">
+                <h2 class="era-font-head era-card-title text-xl sm:text-2xl font-bold leading-snug">
+                  <a href={`/${locale}/chronicles/${chr.id}/`} class="no-underline text-current hover:underline">
+                    {chr.title[locale]}
+                  </a>
+                </h2>
+                <div class="text-xs font-mono" style="color: var(--era-muted);">
+                  {chr.title[altLocale]}
+                </div>
+                <p class="text-sm sm:text-base font-medium pt-1">{chr.subtitle[locale]}</p>
+                <p class="text-sm leading-relaxed" style="color: var(--era-muted);">{chr.summary[locale]}</p>
+              </div>
+
+              <!-- Preview chips for Entities & Events -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 text-xs font-mono">
+                <div class="era-surface-alt p-3 space-y-2">
+                  <div style="color: var(--era-muted);">{COPY.entitiesLabel}</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    {chr.featured_entities.map((entId) => {
+                      const ent = entitiesById.get(entId);
+                      return (
+                        <a
+                          href={`/${locale}/entities/${entId}/`}
+                          class="era-btn px-2 py-0.5 no-underline"
+                        >
+                          {ent ? ent.name[locale] : entId}
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div class="era-surface-alt p-3 space-y-2">
+                  <div style="color: var(--era-muted);">{COPY.eventsLabel}</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    {chr.featured_events.map((evtId) => {
+                      const evt = eventsById.get(evtId);
+                      return (
+                        <a
+                          href={`/${locale}/events/${evtId}/`}
+                          class="px-2 py-0.5 border border-current no-underline text-current hover:opacity-80"
+                        >
+                          {evt ? evt.date.start.slice(0, 4) : evtId}
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-1.5 text-xs font-mono" style="color: var(--era-muted);">
+                  {chr.curators_signed.map((c) => (
+                    <span>{c}</span>
+                  ))}
+                </div>
+                <a href={`/${locale}/chronicles/${chr.id}/`} class="era-btn era-btn-active px-4 py-2 text-xs font-mono no-underline">
+                  {COPY.readFull}
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   CHRONICLE OF THE NET — ERA DESIGN TOKEN ENGINE (Zero-CLS)
+   ===================================================================== */
+#app {
+  min-height: 100vh;
+  background-color: var(--era-bg);
+  color: var(--era-fg);
+  font-family: var(--era-font-body);
+  transition: background-color 420ms ease, color 320ms ease;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 1. 1969–1990: ARPANET / VT100 Phosphor CRT Terminal */
+#app[data-era="1969-crt"] {
+  --era-bg: #050c06;
+  --era-bg-pattern: radial-gradient(circle at 50% 0%, rgba(40, 255, 100, 0.08), transparent 65%);
+  --era-surface: #09160b;
+  --era-surface-alt: #0d2111;
+  --era-fg: #39ff6a;
+  --era-muted: #1da844;
+  --era-accent: #7dff9b;
+  --era-accent-cn: #facc15;
+  --era-accent-fg: #041006;
+  --era-border: #1e6e31;
+  --era-border-style: dashed;
+  --era-border-width: 1px;
+  --era-radius: 0px;
+  --era-shadow: 0 0 18px rgba(57, 255, 106, 0.12);
+  --era-font-body: "SFMono-Regular", Menlo, Monaco, Consolas, "Courier New", monospace;
+  --era-font-head: "SFMono-Regular", Menlo, Monaco, Consolas, "Courier New", monospace;
+  --era-chrome-bg: #0b1f0e;
+  --era-chrome-fg: #39ff6a;
+  --era-scanline-opacity: 0.22;
+  --era-btn-bg: transparent;
+  --era-btn-border: #39ff6a;
+}
+
+/* 2. 1991–1997: Mosaic / Classic Web 1.0 */
+#app[data-era="1993-web1"] {
+  --era-bg: #c0c0c0;
+  --era-bg-pattern: none;
+  --era-surface: #efefef;
+  --era-surface-alt: #dfdfdf;
+  --era-fg: #111111;
+  --era-muted: #444444;
+  --era-accent: #0000ee;
+  --era-accent-cn: #8b0000;
+  --era-accent-fg: #ffffff;
+  --era-border: #7f7f7f;
+  --era-border-style: outset;
+  --era-border-width: 2px;
+  --era-radius: 0px;
+  --era-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #808080;
+  --era-font-body: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+  --era-font-head: Georgia, "Times New Roman", "Songti SC", serif;
+  --era-chrome-bg: #d4d0c8;
+  --era-chrome-fg: #000000;
+  --era-scanline-opacity: 0;
+  --era-btn-bg: #dfdfdf;
+  --era-btn-border: #808080;
+}
+
+/* 3. 1998–2004: Chinese Telnet BBS ANSI × Win98 Portal */
+#app[data-era="1999-bbs"] {
+  --era-bg: #001433;
+  --era-bg-pattern: linear-gradient(180deg, rgba(0, 64, 148, 0.25) 0%, rgba(0, 14, 38, 0) 320px);
+  --era-surface: #071e46;
+  --era-surface-alt: #0c295c;
+  --era-fg: #e2f1ff;
+  --era-muted: #8ab4e8;
+  --era-accent: #38bdf8;
+  --era-accent-cn: #facc15;
+  --era-accent-fg: #001433;
+  --era-border: #3b82f6;
+  --era-border-style: solid;
+  --era-border-width: 2px;
+  --era-radius: 2px;
+  --era-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+  --era-font-body: "Tahoma", "MS Sans Serif", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --era-font-head: "SFMono-Regular", Consolas, "Courier New", monospace;
+  --era-chrome-bg: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+  --era-chrome-fg: #ffffff;
+  --era-scanline-opacity: 0.06;
+  --era-btn-bg: #0c295c;
+  --era-btn-border: #60a5fa;
+}
+
+/* 4. 2005–2010: Web 2.0 Glossy / Blog / RSS / Fanfou */
+#app[data-era="2006-web2"] {
+  --era-bg: #e8f1f8;
+  --era-bg-pattern: linear-gradient(180deg, #d7e8f7 0%, #f4f8fc 260px);
+  --era-surface: #ffffff;
+  --era-surface-alt: #f0f7fd;
+  --era-fg: #1f2d3d;
+  --era-muted: #52667a;
+  --era-accent: #0284c7;
+  --era-accent-cn: #f97316;
+  --era-accent-fg: #ffffff;
+  --era-border: #b8d3e8;
+  --era-border-style: solid;
+  --era-border-width: 1px;
+  --era-radius: 14px;
+  --era-shadow: 0 6px 18px rgba(15, 76, 129, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --era-font-body: "Lucida Grande", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --era-font-head: "Trebuchet MS", "Helvetica Neue", "PingFang SC", sans-serif;
+  --era-chrome-bg: linear-gradient(180deg, #ffffff 0%, #dcebf7 100%);
+  --era-chrome-fg: #0c4a6e;
+  --era-scanline-opacity: 0;
+  --era-btn-bg: linear-gradient(180deg, #ffffff 0%, #e0effa 100%);
+  --era-btn-border: #93c5e6;
+}
+
+/* 5. 2011–2014: Mobile Dawn / Skeuomorphism Linen & Leather */
+#app[data-era="2011-skeuo"] {
+  --era-bg: #dfd6c7;
+  --era-bg-pattern: repeating-linear-gradient(
+    45deg,
+    rgba(92, 68, 44, 0.03) 0px,
+    rgba(92, 68, 44, 0.03) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+  --era-surface: #f8f4ec;
+  --era-surface-alt: #ede5d8;
+  --era-fg: #2b2118;
+  --era-muted: #6b5947;
+  --era-accent: #2d6a4f;
+  --era-accent-cn: #9a3412;
+  --era-accent-fg: #fffdf9;
+  --era-border: #bfa98e;
+  --era-border-style: solid;
+  --era-border-width: 1px;
+  --era-radius: 10px;
+  --era-shadow: 0 4px 10px rgba(43, 33, 24, 0.14), inset 0 1px 0 #ffffff;
+  --era-font-body: "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --era-font-head: Georgia, "Songti SC", serif;
+  --era-chrome-bg: linear-gradient(180deg, #5c4028 0%, #3d2817 100%);
+  --era-chrome-fg: #f8efe4;
+  --era-scanline-opacity: 0;
+  --era-btn-bg: linear-gradient(180deg, #fbf8f2 0%, #e5dac9 100%);
+  --era-btn-border: #a89176;
+}
+
+/* 6. 2015–2026: Modern Minimalist / Algorithm & AI Stream */
+#app[data-era="2024-ai"] {
+  --era-bg: #09090d;
+  --era-bg-pattern: radial-gradient(circle at 20% 0%, rgba(139, 92, 246, 0.16), transparent 45%),
+                    radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.12), transparent 45%);
+  --era-surface: rgba(20, 20, 28, 0.9);
+  --era-surface-alt: rgba(30, 30, 42, 0.76);
+  --era-fg: #f4f4f6;
+  --era-muted: #a1a1b5;
+  --era-accent: #a78bfa;
+  --era-accent-cn: #38bdf8;
+  --era-accent-fg: #09090d;
+  --era-border: rgba(255, 255, 255, 0.12);
+  --era-border-style: solid;
+  --era-border-width: 1px;
+  --era-radius: 16px;
+  --era-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --era-font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+  --era-font-head: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+  --era-chrome-bg: rgba(14, 14, 20, 0.88);
+  --era-chrome-fg: #f4f4f6;
+  --era-scanline-opacity: 0;
+  --era-btn-bg: rgba(255, 255, 255, 0.06);
+  --era-btn-border: rgba(255, 255, 255, 0.16);
+}
+
+/* Reader Safety Mode: Crisp accessible reading layout */
+#app[data-era="reader"] {
+  --era-bg: #fafafa;
+  --era-bg-pattern: none;
+  --era-surface: #ffffff;
+  --era-surface-alt: #f3f4f6;
+  --era-fg: #18181b;
+  --era-muted: #52525b;
+  --era-accent: #2563eb;
+  --era-accent-cn: #c2410c;
+  --era-accent-fg: #ffffff;
+  --era-border: #e4e4e7;
+  --era-border-style: solid;
+  --era-border-width: 1px;
+  --era-radius: 10px;
+  --era-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --era-font-body: system-ui, -apple-system, "PingFang SC", sans-serif;
+  --era-font-head: system-ui, -apple-system, "PingFang SC", sans-serif;
+  --era-chrome-bg: rgba(255, 255, 255, 0.92);
+  --era-chrome-fg: #18181b;
+  --era-scanline-opacity: 0;
+  --era-btn-bg: #f4f4f5;
+  --era-btn-border: #d4d4d8;
+}
+
+.era-bg-layer {
+  background-image: var(--era-bg-pattern);
+  background-attachment: fixed;
+}
+
+.crt-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  opacity: var(--era-scanline-opacity);
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.35) 0px,
+    rgba(0, 0, 0, 0.35) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  transition: opacity 420ms ease;
+}
+
+.era-chrome {
+  background: var(--era-chrome-bg);
+  color: var(--era-chrome-fg);
+  border-bottom: var(--era-border-width) var(--era-border-style) var(--era-border);
+  backdrop-filter: blur(10px);
+  transition: all 360ms ease;
+}
+
+.era-card {
+  background-color: var(--era-surface);
+  color: var(--era-fg);
+  border: var(--era-border-width) var(--era-border-style) var(--era-border);
+  border-radius: var(--era-radius);
+  box-shadow: var(--era-shadow);
+  transition: background-color 380ms ease, border-color 320ms ease, border-radius 320ms ease, box-shadow 320ms ease, transform 180ms ease;
+}
+
+.era-card:hover {
+  transform: translateY(-2px);
+}
+
+#app[data-era="1993-web1"] .era-card-title {
+  text-decoration: underline;
+  color: var(--era-accent);
+}
+
+#app[data-era="1999-bbs"] .era-card-header-strip {
+  background: linear-gradient(90deg, #0b3b8c 0%, #1d64c2 100%);
+  color: #ffffff;
+  border-bottom: 1px solid #60a5fa;
+}
+
+#app[data-era="2006-web2"] .era-card-header-strip {
+  background: linear-gradient(180deg, #f7fbff 0%, #e5f2fc 100%);
+  border-bottom: 1px solid #cce2f4;
+}
+
+#app[data-era="2011-skeuo"] .era-card {
+  outline: 1px dashed rgba(139, 90, 43, 0.28);
+  outline-offset: -5px;
+}
+
+.era-btn {
+  background: var(--era-btn-bg);
+  color: var(--era-fg);
+  border: 1px solid var(--era-btn-border);
+  border-radius: calc(var(--era-radius) * 0.6);
+  transition: all 220ms ease;
+}
+
+.era-btn:hover {
+  filter: brightness(1.08);
+}
+
+.era-btn-active {
+  background: var(--era-accent) !important;
+  color: var(--era-accent-fg) !important;
+  border-color: var(--era-accent) !important;
+  font-weight: 600;
+}
+
+.era-badge-global {
+  border: 1px solid var(--era-accent);
+  color: var(--era-accent);
+  border-radius: calc(var(--era-radius) * 0.45);
+}
+
+.era-badge-cn {
+  border: 1px solid var(--era-accent-cn);
+  color: var(--era-accent-cn);
+  border-radius: calc(var(--era-radius) * 0.45);
+}
+
+.era-surface-alt {
+  background-color: var(--era-surface-alt);
+  border: 1px solid var(--era-border);
+  border-radius: calc(var(--era-radius) * 0.7);
+}
+
+.era-font-head {
+  font-family: var(--era-font-head);
+}
+
+.chronicle-prose p {
+  margin-bottom: 1rem;
+  line-height: 1.75;
+}
+
+.chronicle-prose blockquote {
+  border-left: 3px solid var(--era-accent);
+  padding-left: 1rem;
+  margin: 1rem 0;
+  color: var(--era-muted);
+}
+
+@keyframes pulseHighlight {
+  0% { box-shadow: 0 0 0 0 var(--era-accent); }
+  50% { box-shadow: 0 0 0 6px var(--era-accent); }
+  100% { box-shadow: var(--era-shadow); }
+}
+
+.card-pulse {
+  animation: pulseHighlight 1.2s ease-out 2;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink 1s steps(1) infinite;
+}

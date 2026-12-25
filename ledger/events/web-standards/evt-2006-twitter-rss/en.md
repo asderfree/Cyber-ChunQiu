@@ -1,0 +1,1 @@
+Before opaque recommendation feeds took over, RSS allowed any independent personal blog to land chronologically beside major newspapers. Glossy gradients, rounded cards, and bright orange RSS badges defined the era's optimism.

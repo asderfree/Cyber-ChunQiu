@@ -1,0 +1,32 @@
+id: evt-1995-shuimu-bbs
+domain: cn-bbs
+date:
+  start: 1995-08-08
+  precision: day
+era: 1993-web1
+track: cn
+layer: community
+epistemic_tier: primary_fact
+title:
+  zh: 水木清华 BBS 建站：中国高校公共广场的起点
+  en: "Shuimu Tsinghua BBS Launches: Dawn of Chinese Campus Forums"
+summary:
+  zh: 中国大陆首个互联网高校 Telnet BBS 上线。在 Web 尚不普及的年代，黑底彩字的终端版面孕育了中国最早的开源文化与公共讨论空间。
+  en: Mainland China's landmark university Telnet BBS went online, incubating
+    early Chinese developer culture, ANSI art, and campus public discourse.
+relations:
+  - target: evt-1969-arpanet-lo
+    kind: localized_as
+    note:
+      zh: 承袭国际终端与 Usenet 传统 → 演化出高校版面与精华区制度
+      en: Localized Telnet/Usenet lineage → Chinese campus boards & Top-10 culture
+  - target: evt-1999-qq-tianya-dialup
+    kind: influenced
+    note:
+      zh: 社区文化外溢 → 走向大众网吧与天涯论坛
+      en: Community norms spread → mass-market forums & IM
+artifacts:
+  - art-1995-smth-ansi
+curators_signed:
+  - "@curator-cn-bbs"
+  - "@curator-cn-early"

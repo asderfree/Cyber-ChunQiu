@@ -1,0 +1,593 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ERAS, LAYER_LABELS, UI_TEXT, getAltLocale, type Locale } from '../../i18n/ui';
+import { formatEventDate, loadArtifactsMap, loadCuratorsRegistry, loadEvents } from '../../lib/ledger';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'zh' } }, { params: { lang: 'en' } }];
+}
+
+const locale = Astro.params.lang as Locale;
+const altLocale = getAltLocale(locale);
+const t = UI_TEXT[locale];
+const layerLabels = LAYER_LABELS[locale];
+
+const events = loadEvents();
+const artifactsMap = loadArtifactsMap();
+const registry = loadCuratorsRegistry();
+
+const eraClientMeta = Object.fromEntries(
+  ERAS.map((e) => [
+    e.id,
+    {
+      icon: e.icon,
+      address: e.address,
+      short: e.short[locale],
+      span: e.span,
+      title: e.title[locale],
+    },
+  ])
+);
+
+const domainReviewersClient = Object.fromEntries(
+  Object.entries(registry.domains).map(([k, v]) => [k, v.curators])
+);
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.siteTitle}
+  description={t.siteSubtitle}
+  initialEra="1969-crt"
+  altPath={`/${altLocale}/`}
+  activeNav="timeline"
+>
+  <!-- Subbar Controls slotted into sticky header -->
+  <div slot="subbar" class="flex flex-wrap items-center justify-between gap-2 mt-2.5 pt-2 border-t border-current/20 text-xs">
+    <div class="flex items-center gap-1.5 overflow-x-auto max-w-full py-0.5">
+      <button
+        id="btn-timemachine"
+        type="button"
+        class="era-btn era-btn-active px-2 py-1 shrink-0 cursor-pointer"
+        data-label-on={t.timeMachineOn}
+        data-label-off={t.timeMachineOff}
+      >
+        {t.timeMachineOn}
+      </button>
+      {ERAS.map((era, idx) => (
+        <button
+          type="button"
+          data-era-pill={era.id}
+          class:list={['era-pill era-btn px-2 py-1 shrink-0 cursor-pointer whitespace-nowrap', idx === 0 && 'era-btn-active']}
+        >
+          {era.short[locale]}
+        </button>
+      ))}
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5">
+      <div class="flex items-center gap-1">
+        <button data-track-filter="all" class="track-btn era-btn era-btn-active px-2 py-1 cursor-pointer">{t.filterAllTracks}</button>
+        <button data-track-filter="global" class="track-btn era-btn px-2 py-1 cursor-pointer">{t.filterGlobal}</button>
+        <button data-track-filter="cn" class="track-btn era-btn px-2 py-1 cursor-pointer">{t.filterCn}</button>
+      </div>
+      <span class="opacity-40">|</span>
+      <div class="flex items-center gap-1">
+        <button data-tier-filter="all" class="tier-btn era-btn era-btn-active px-2 py-1 cursor-pointer">{t.filterAllTiers}</button>
+        <button data-tier-filter="primary_fact" class="tier-btn era-btn px-2 py-1 cursor-pointer">{t.filterPrimary}</button>
+        <button data-tier-filter="oral_memory" class="tier-btn era-btn px-2 py-1 cursor-pointer">{t.filterOral}</button>
+      </div>
+      <button id="btn-open-proposal" type="button" class="era-btn px-2.5 py-1 cursor-pointer font-medium">
+        {t.submitProposal}
+      </button>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="pt-6 pb-4">
+    <div class="era-card p-5 sm:p-7">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-3xl">
+          <div class="text-xs font-mono" style="color: var(--era-muted);">{t.heroEyebrow}</div>
+          <h1 class="era-font-head text-2xl sm:text-3xl font-bold leading-tight">{t.heroHeading}</h1>
+          <p class="text-sm leading-relaxed" style="color: var(--era-muted);">{t.heroDesc}</p>
+        </div>
+        <div class="era-surface-alt px-3.5 py-2.5 text-xs font-mono shrink-0 space-y-1">
+          <div class="flex items-center justify-between gap-4">
+            <span style="color: var(--era-muted);">{t.currentEraLabel}</span>
+            <strong id="hero-current-era">1969-crt</strong>
+          </div>
+          <div class="flex items-center justify-between gap-4">
+            <span style="color: var(--era-muted);">{t.recordsCountLabel}</span>
+            <strong>{events.length} (ZH / EN)</strong>
+          </div>
+          <div class="flex items-center justify-between gap-4">
+            <span style="color: var(--era-muted);">{t.archiveLabel}</span>
+            <strong>GitHub · JSON · SHA-256</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden md:grid grid-cols-2 gap-6 mt-6 px-2 text-xs font-mono tracking-wider uppercase" style="color: var(--era-muted);">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5" style="background: var(--era-accent);"></span>
+        <span>{t.globalRail}</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5" style="background: var(--era-accent-cn);"></span>
+        <span>{t.cnRail}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dual-Track Timeline by Era -->
+  <div class="space-y-12">
+    {ERAS.map((era, idx) => {
+      const eraEvents = events.filter((e) => e.era === era.id);
+      const globalEvents = eraEvents.filter((e) => e.track === 'global');
+      const cnEvents = eraEvents.filter((e) => e.track === 'cn');
+      const bothEvents = eraEvents.filter((e) => e.track === 'both');
+
+      return (
+        <section id={`section-${era.id}`} data-era-sentinel={era.id} class="scroll-mt-32 space-y-5 pt-2">
+          <div class="era-surface-alt px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono" style="color: var(--era-accent);">
+                <span class="font-bold">ERA 0{idx + 1}</span>
+                <span>·</span>
+                <span>{era.span}</span>
+                <span>·</span>
+                <span class="opacity-80">[{era.id}]</span>
+              </div>
+              <h2 class="era-font-head text-xl sm:text-2xl font-bold">{era.title[locale]}</h2>
+              <p class="text-xs sm:text-sm" style="color: var(--era-muted);">{era.subtitle[locale]}</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 sm:max-w-xs sm:justify-end">
+              {era.tags[locale].map((tag) => (
+                <span class="text-xs font-mono px-2 py-0.5 border" style="border-color: var(--era-border); color: var(--era-muted);">
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-start">
+            <div class="space-y-4">
+              {globalEvents.map((evt) => {
+                const art = evt.artifacts[0] ? artifactsMap.get(evt.artifacts[0]) : undefined;
+                return (
+                  <article
+                    id={`card-${evt.id}`}
+                    data-event-card
+                    data-track={evt.track}
+                    data-tier={evt.epistemic_tier}
+                    data-era-owner={evt.era}
+                    class="era-card overflow-hidden flex flex-col justify-between"
+                  >
+                    <div>
+                      <div class="era-card-header-strip px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2 font-mono font-bold">
+                          <span>{formatEventDate(evt.date)}</span>
+                          <span class="opacity-60">·</span>
+                          <span class="opacity-85">{layerLabels[evt.layer] ?? evt.layer}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                          <span class="era-badge-global text-xs px-1.5 py-0.5 font-mono">GLOBAL</span>
+                          <span class="text-xs px-1.5 py-0.5 font-mono opacity-80">
+                            {evt.epistemic_tier === 'oral_memory' ? t.oralBadge : t.primaryBadge}
+                          </span>
+                        </div>
+                      </div>
+                      <div class="p-4 space-y-2.5">
+                        <h3 class="era-card-title era-font-head text-base sm:text-lg font-bold leading-snug">
+                          <a href={`/${locale}/events/${evt.id}/`} class="no-underline text-current hover:underline">
+                            {evt.title[locale]}
+                          </a>
+                        </h3>
+                        <p class="text-sm leading-relaxed" style="color: var(--era-muted);">
+                          {evt.summary[locale]}
+                        </p>
+                        {evt.relations.length > 0 && (
+                          <div class="flex flex-wrap gap-1.5 pt-1">
+                            {evt.relations.map((rel) => (
+                              <button
+                                type="button"
+                                data-jump-target={rel.target}
+                                class="era-btn text-xs px-2 py-0.5 cursor-pointer text-left"
+                              >
+                                ↳ {rel.note[locale]}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                    <div class="px-4 py-2.5 border-t flex flex-wrap items-center justify-between gap-2 text-xs font-mono" style="border-color: var(--era-border); color: var(--era-muted);">
+                      <span class="truncate">
+                        {art ? `SHA256:${art.sha256.slice(0, 8)} · ` : ''}
+                        {evt.curators_signed[0]}
+                      </span>
+                      <a href={`/${locale}/events/${evt.id}/`} class="era-btn text-xs px-2.5 py-1 no-underline font-sans font-medium shrink-0">
+                        {t.inspectDetail}
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            <div class="space-y-4">
+              {cnEvents.map((evt) => {
+                const art = evt.artifacts[0] ? artifactsMap.get(evt.artifacts[0]) : undefined;
+                return (
+                  <article
+                    id={`card-${evt.id}`}
+                    data-event-card
+                    data-track={evt.track}
+                    data-tier={evt.epistemic_tier}
+                    data-era-owner={evt.era}
+                    class="era-card overflow-hidden flex flex-col justify-between"
+                  >
+                    <div>
+                      <div class="era-card-header-strip px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2 font-mono font-bold">
+                          <span>{formatEventDate(evt.date)}</span>
+                          <span class="opacity-60">·</span>
+                          <span class="opacity-85">{layerLabels[evt.layer] ?? evt.layer}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                          <span class="era-badge-cn text-xs px-1.5 py-0.5 font-mono">CN</span>
+                          <span class:list={['text-xs px-1.5 py-0.5 font-mono', evt.epistemic_tier === 'oral_memory' ? 'border border-dashed border-current' : 'opacity-80']}>
+                            {evt.epistemic_tier === 'oral_memory' ? t.oralBadge : t.primaryBadge}
+                          </span>
+                        </div>
+                      </div>
+                      <div class="p-4 space-y-2.5">
+                        <h3 class="era-card-title era-font-head text-base sm:text-lg font-bold leading-snug">
+                          <a href={`/${locale}/events/${evt.id}/`} class="no-underline text-current hover:underline">
+                            {evt.title[locale]}
+                          </a>
+                        </h3>
+                        <p class="text-sm leading-relaxed" style="color: var(--era-muted);">
+                          {evt.summary[locale]}
+                        </p>
+                        {evt.relations.length > 0 && (
+                          <div class="flex flex-wrap gap-1.5 pt-1">
+                            {evt.relations.map((rel) => (
+                              <button
+                                type="button"
+                                data-jump-target={rel.target}
+                                class="era-btn text-xs px-2 py-0.5 cursor-pointer text-left"
+                              >
+                                ↳ {rel.note[locale]}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                    <div class="px-4 py-2.5 border-t flex flex-wrap items-center justify-between gap-2 text-xs font-mono" style="border-color: var(--era-border); color: var(--era-muted);">
+                      <span class="truncate">
+                        {art ? `SHA256:${art.sha256.slice(0, 8)} · ` : ''}
+                        {evt.curators_signed[0]}
+                      </span>
+                      <a href={`/${locale}/events/${evt.id}/`} class="era-btn text-xs px-2.5 py-1 no-underline font-sans font-medium shrink-0">
+                        {t.inspectDetail}
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+
+          {bothEvents.map((evt) => {
+            const art = evt.artifacts[0] ? artifactsMap.get(evt.artifacts[0]) : undefined;
+            return (
+              <article
+                id={`card-${evt.id}`}
+                data-event-card
+                data-track={evt.track}
+                data-tier={evt.epistemic_tier}
+                data-era-owner={evt.era}
+                class="era-card overflow-hidden"
+              >
+                <div class="era-card-header-strip px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="flex items-center gap-2 font-mono font-bold">
+                    <span>{formatEventDate(evt.date)}</span>
+                    <span class="opacity-60">·</span>
+                    <span>{layerLabels[evt.layer] ?? evt.layer}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="era-badge-global text-xs px-1.5 py-0.5 font-mono">GLOBAL × CN</span>
+                    <span class="text-xs px-1.5 py-0.5 font-mono border border-dashed border-current">
+                      {evt.epistemic_tier === 'oral_memory' ? t.oralBadge : t.primaryBadge}
+                    </span>
+                  </div>
+                </div>
+                <div class="p-4 space-y-2.5">
+                  <h3 class="era-card-title era-font-head text-base sm:text-lg font-bold">
+                    <a href={`/${locale}/events/${evt.id}/`} class="no-underline text-current hover:underline">
+                      {evt.title[locale]}
+                    </a>
+                  </h3>
+                  <p class="text-sm leading-relaxed" style="color: var(--era-muted);">{evt.summary[locale]}</p>
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    {evt.relations.map((rel) => (
+                      <button type="button" data-jump-target={rel.target} class="era-btn text-xs px-2 py-0.5 cursor-pointer text-left">
+                        ↳ {rel.note[locale]}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div class="px-4 py-2.5 border-t flex flex-wrap items-center justify-between gap-2 text-xs font-mono" style="border-color: var(--era-border); color: var(--era-muted);">
+                  <span>{art ? `SHA256:${art.sha256.slice(0, 8)} · ` : ''}{evt.curators_signed.join(', ')}</span>
+                  <a href={`/${locale}/events/${evt.id}/`} class="era-btn text-xs px-2.5 py-1 no-underline font-sans font-medium">
+                    {t.inspectDetail}
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </section>
+      );
+    })}
+  </div>
+
+  <!-- GitHub Bilingual Proposal Generator Modal -->
+  <div id="proposal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/65 backdrop-blur-sm">
+    <div class="era-card w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="era-card-header-strip px-4 py-3 flex items-center justify-between gap-2 border-b" style="border-color: var(--era-border);">
+        <div>
+          <div class="text-xs font-mono opacity-80">GITHUB PR / PROPOSAL GENERATOR · BILINGUAL LEDGER</div>
+          <h3 class="era-font-head text-base sm:text-lg font-bold">
+            {locale === 'zh' ? '生成双语史实提案（自动路由领域史官）' : 'Generate Bilingual Proposal (Auto-Routed to Curators)'}
+          </h3>
+        </div>
+        <button id="proposal-close" type="button" class="era-btn text-xs px-2.5 py-1 cursor-pointer">
+          {locale === 'zh' ? '关闭' : 'Close'}
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-3 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="space-y-1 block">
+            <span class="text-xs font-mono" style="color: var(--era-muted);">中文标题 (title.zh)</span>
+            <input id="p-title-zh" type="text" value="西祠胡同与早期中文城市社区" class="w-full px-2.5 py-1.5 text-sm era-surface-alt bg-transparent" />
+          </label>
+          <label class="space-y-1 block">
+            <span class="text-xs font-mono" style="color: var(--era-muted);">English Title (title.en)</span>
+            <input id="p-title-en" type="text" value="Xici Hutong & Early Chinese City Forums" class="w-full px-2.5 py-1.5 text-sm era-surface-alt bg-transparent" />
+          </label>
+          <label class="space-y-1 block">
+            <span class="text-xs font-mono" style="color: var(--era-muted);">Domain (CODEOWNERS)</span>
+            <select id="p-domain" class="w-full px-2.5 py-1.5 text-sm era-surface-alt">
+              {Object.entries(registry.domains).map(([key, d]) => (
+                <option value={key} selected={key === 'cn-bbs'}>{key} — {d.name[locale]}</option>
+              ))}
+            </select>
+          </label>
+          <label class="space-y-1 block">
+            <span class="text-xs font-mono" style="color: var(--era-muted);">Date (YYYY-MM-DD)</span>
+            <input id="p-date" type="text" value="1998-04-01" class="w-full px-2.5 py-1.5 text-sm font-mono era-surface-alt bg-transparent" />
+          </label>
+        </div>
+
+        <label class="space-y-1 block">
+          <span class="text-xs font-mono" style="color: var(--era-muted);">
+            {locale === 'zh' ? '一手史料外链（CI 将校验 Wayback 与本地快照）' : 'Primary Source URL (CI verifies Wayback & local archive)'}
+          </span>
+          <input id="p-url" type="text" value="https://web.archive.org/web/20000511/http://www.xici.net/" class="w-full px-2.5 py-1.5 text-xs font-mono era-surface-alt bg-transparent" />
+        </label>
+
+        <div class="era-surface-alt p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+            <strong>record.yaml</strong>
+            <span id="p-reviewers" class="px-2 py-0.5 border border-current"></span>
+          </div>
+          <pre id="p-yaml" class="text-xs font-mono overflow-x-auto leading-relaxed"></pre>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <span id="p-copied" class="text-xs font-mono" style="color: var(--era-accent);"></span>
+          <button id="btn-copy-yaml" type="button" class="era-btn era-btn-active text-xs px-3.5 py-2 cursor-pointer">
+            {locale === 'zh' ? '复制 YAML 提案用于 GitHub PR' : 'Copy YAML for GitHub PR'}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline define:vars={{ eraClientMeta, domainReviewersClient }}>
+    (() => {
+      const app = document.getElementById('app');
+      const eraIcon = document.getElementById('era-icon');
+      const eraAddr = document.getElementById('era-address-bar');
+      const heroEra = document.getElementById('hero-current-era');
+      const btnTimeMachine = document.getElementById('btn-timemachine');
+
+      let activeEra = '1969-crt';
+      let autoTimeMachine = true;
+      let readerOn = false;
+      let trackFilter = 'all';
+      let tierFilter = 'all';
+
+      const applyEra = (eraId) => {
+        activeEra = eraId;
+        app.dataset.currentEra = eraId;
+        const meta = eraClientMeta[eraId];
+        if (!meta) return;
+
+        if (!readerOn) {
+          app.setAttribute('data-era', eraId);
+          eraIcon.textContent = meta.icon;
+          eraAddr.textContent = meta.address;
+          heroEra.textContent = `${eraId} · ${meta.short}`;
+        } else {
+          heroEra.textContent = `Reader · ${meta.short}`;
+        }
+
+        document.querySelectorAll('[data-era-pill]').forEach((pill) => {
+          pill.classList.toggle('era-btn-active', !readerOn && pill.dataset.eraPill === eraId);
+        });
+      };
+
+      window.addEventListener('chronicle:readerchange', (e) => {
+        readerOn = Boolean(e.detail?.readerOn);
+        applyEra(activeEra);
+      });
+
+      btnTimeMachine?.addEventListener('click', () => {
+        autoTimeMachine = !autoTimeMachine;
+        btnTimeMachine.textContent = autoTimeMachine ? btnTimeMachine.dataset.labelOn : btnTimeMachine.dataset.labelOff;
+        btnTimeMachine.classList.toggle('era-btn-active', autoTimeMachine);
+      });
+
+      document.querySelectorAll('[data-era-pill]').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const id = pill.dataset.eraPill;
+          applyEra(id);
+          document.getElementById(`section-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // Scroll-driven IntersectionObserver
+      const sentinels = Array.from(document.querySelectorAll('[data-era-sentinel]'));
+      const observer = new IntersectionObserver(
+        () => {
+          if (!autoTimeMachine) return;
+          const vh = window.innerHeight || 800;
+          const bandTop = vh * 0.15;
+          const bandBottom = vh * 0.65;
+          let bestId = null;
+          let bestOverlap = -1;
+          for (const el of sentinels) {
+            const rect = el.getBoundingClientRect();
+            const overlap = Math.max(0, Math.min(rect.bottom, bandBottom) - Math.max(rect.top, bandTop));
+            if (overlap > bestOverlap) {
+              bestOverlap = overlap;
+              bestId = el.getAttribute('data-era-sentinel');
+            }
+          }
+          if (bestId && bestId !== activeEra) applyEra(bestId);
+        },
+        { threshold: [0, 0.2, 0.5, 0.8], rootMargin: '-12% 0px -30% 0px' }
+      );
+      sentinels.forEach((s) => observer.observe(s));
+
+      // Filtering
+      const applyFilters = () => {
+        document.querySelectorAll('[data-event-card]').forEach((card) => {
+          const cTrack = card.dataset.track;
+          const cTier = card.dataset.tier;
+          const okTrack = trackFilter === 'all' || cTrack === trackFilter || cTrack === 'both';
+          const okTier = tierFilter === 'all' || cTier === tierFilter;
+          card.style.display = okTrack && okTier ? '' : 'none';
+        });
+      };
+
+      document.querySelectorAll('.track-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          trackFilter = btn.dataset.trackFilter;
+          document.querySelectorAll('.track-btn').forEach((b) => b.classList.toggle('era-btn-active', b === btn));
+          applyFilters();
+        });
+      });
+
+      document.querySelectorAll('.tier-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tierFilter = btn.dataset.tierFilter;
+          document.querySelectorAll('.tier-btn').forEach((b) => b.classList.toggle('era-btn-active', b === btn));
+          applyFilters();
+        });
+      });
+
+      // Cross-track jump
+      document.querySelectorAll('[data-jump-target]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.jumpTarget;
+          const card = document.getElementById(`card-${targetId}`);
+          if (!card) return;
+          if (card.style.display === 'none') {
+            trackFilter = 'all';
+            tierFilter = 'all';
+            applyFilters();
+          }
+          const ownerEra = card.dataset.eraOwner;
+          if (ownerEra && autoTimeMachine) applyEra(ownerEra);
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.remove('card-pulse');
+          void card.offsetWidth;
+          card.classList.add('card-pulse');
+        });
+      });
+
+      // Proposal Modal
+      const modal = document.getElementById('proposal-modal');
+      const pTitleZh = document.getElementById('p-title-zh');
+      const pTitleEn = document.getElementById('p-title-en');
+      const pDomain = document.getElementById('p-domain');
+      const pDate = document.getElementById('p-date');
+      const pUrl = document.getElementById('p-url');
+      const pYaml = document.getElementById('p-yaml');
+      const pRev = document.getElementById('p-reviewers');
+      const pCopied = document.getElementById('p-copied');
+
+      const updateYaml = () => {
+        const domain = pDomain.value;
+        const year = (pDate.value || '1999').slice(0, 4);
+        const reviewers = domainReviewersClient[domain] || ['@curator-protocols'];
+        pRev.textContent = `CODEOWNERS: ${reviewers.join(', ')}`;
+        pYaml.textContent = `# Path: ledger/events/${domain}/evt-${year}-proposal/record.yaml
+id: evt-${year}-proposal
+domain: ${domain}
+date:
+  start: "${pDate.value.trim()}"
+  precision: day
+era: "1999-bbs"
+track: cn
+layer: community
+epistemic_tier: primary_fact
+title:
+  zh: "${pTitleZh.value.trim()}"
+  en: "${pTitleEn.value.trim()}"
+summary:
+  zh: "（补充中文摘要）"
+  en: "(Add English summary)"
+artifacts:
+  - art-${year}-proposal-source  # ${pUrl.value.trim()}
+curators_signed:
+  - "${reviewers[0]}"`;
+      };
+
+      [pTitleZh, pTitleEn, pDomain, pDate, pUrl].forEach((el) => {
+        el?.addEventListener('input', updateYaml);
+        el?.addEventListener('change', updateYaml);
+      });
+
+      document.getElementById('btn-open-proposal')?.addEventListener('click', () => {
+        pCopied.textContent = '';
+        updateYaml();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+
+      document.getElementById('proposal-close')?.addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      document.getElementById('btn-copy-yaml')?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pYaml.textContent || '');
+          pCopied.textContent = '✓ YAML copied! Paste into a new GitHub PR.';
+        } catch {
+          pCopied.textContent = 'Select & copy the YAML block above for your GitHub PR.';
+        }
+      });
+
+      applyEra('1969-crt');
+    })();
+  </script>
+</BaseLayout>

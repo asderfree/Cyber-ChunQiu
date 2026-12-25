@@ -1,0 +1,15 @@
+id: art-2022-chatgpt-launch
+title:
+  zh: OpenAI ChatGPT 发布公告归档（2022-11-30）
+  en: OpenAI Introducing ChatGPT Launch Post Archive (Nov 30, 2022)
+kind: web_snapshot
+original_url: https://openai.com/blog/chatgpt/
+wayback_url: https://web.archive.org/web/20221201000000/https://openai.com/blog/chatgpt/
+r2_mirror: r2://chronicle-artifacts/2022/chatgpt-launch.wacz
+ipfs_cid: bafybeig2022chatgpt0000011
+captured_at: 2026-01-15
+preview: |-
+  Introducing ChatGPT (November 30, 2022)
+  "We have trained a model called ChatGPT which interacts
+   in a conversational way."
+sha256: 7e31d53d34c20831cbea39c2bc896ac287f211b43ef614491b0a5f8607597b3e

@@ -1,0 +1,41 @@
+name: Verify Ledger, Sync Governance & Build Bilingual Site
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify CODEOWNERS matches governance/curators.yaml
+        run: node scripts/sync-codeowners.mjs --check
+
+      - name: Validate bilingual ledger schemas, SHA-256 artifacts & graph links
+        run: npm run ledger:validate
+
+      - name: Run anti-link-rot verification
+        run: npm run ledger:archive-check
+
+      - name: Export open archive bundle & build bilingual static site (/zh/ & /en/)
+        run: npm run build
+
+      - name: Upload static site & open archive artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chronicle-static-site
+          path: dist/

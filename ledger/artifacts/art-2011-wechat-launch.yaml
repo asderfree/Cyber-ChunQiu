@@ -1,0 +1,15 @@
+id: art-2011-wechat-launch
+title:
+  zh: 微信 1.0 启动页与移动超级 App 演化里程碑
+  en: WeChat 1.0 Launch Screen & Super-App Milestone Archive
+kind: ui_capture
+original_url: https://weixin.qq.com/
+wayback_url: https://web.archive.org/web/20110201000000/https://weixin.qq.com/
+r2_mirror: r2://chronicle-artifacts/2011/wechat-1-0.txt
+ipfs_cid: bafybeig2011wechat10000009
+captured_at: 2026-01-15
+preview: |-
+  [WeChat 1.0 · 2011-01-21]
+  启动画面: 蓝色弹珠地球与孤独剪影
+  演进路径: 免费图文 -> 语音对讲 (2.0) -> 朋友圈 (4.0) -> 支付与小程序生态
+sha256: 47fd28f69e39f6f024e79d6b0337d2e23f095f6cf5a8d714cb1f79cfb8994ec9

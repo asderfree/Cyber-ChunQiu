@@ -1,0 +1,1 @@
+Together, these milestones exposed a structural tension of the maturing Internet: value and attention concentrated in a few giant platforms, while critical open-source public infrastructure remained severely under-supported.

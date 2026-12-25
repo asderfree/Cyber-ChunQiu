@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { UI_TEXT, getAltLocale, type Locale } from '../../i18n/ui';
+import { loadCuratorsRegistry, loadEvents, loadArtifactsMap } from '../../lib/ledger';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'zh' } }, { params: { lang: 'en' } }];
+}
+
+const locale = Astro.params.lang as Locale;
+const t = UI_TEXT[locale];
+const altLocale = getAltLocale(locale);
+
+const registry = loadCuratorsRegistry();
+const events = loadEvents();
+const artifacts = loadArtifactsMap();
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${t.navGovernance} · ${t.siteTitle}`}
+  initialEra="2024-ai"
+  altPath={`/${altLocale}/governance/`}
+  activeNav="governance"
+>
+  <section class="pt-6 space-y-6">
+    <div class="era-card p-6 space-y-3">
+      <div class="text-xs font-mono" style="color: var(--era-accent);">
+        GOVERNANCE v{registry.governance_version} · GITHUB CODEOWNERS + CURATORS.YAML
+      </div>
+      <h1 class="era-font-head text-2xl sm:text-3xl font-bold">{t.governanceTitle}</h1>
+      <p class="text-sm leading-relaxed max-w-3xl" style="color: var(--era-muted);">
+        {t.governanceDesc}
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs font-mono">
+        <div class="era-surface-alt p-3">
+          <div style="color: var(--era-muted);">
+            {locale === 'zh' ? '信史最低审核签名' : 'Primary Fact Quorum'}
+          </div>
+          <div class="text-lg font-bold mt-1">{registry.approval_policy.primary_fact_min_approvals} Curators</div>
+        </div>
+        <div class="era-surface-alt p-3">
+          <div style="color: var(--era-muted);">
+            {locale === 'zh' ? '口述记忆最低初审' : 'Oral Memory Quorum'}
+          </div>
+          <div class="text-lg font-bold mt-1">{registry.approval_policy.oral_memory_min_approvals} Curator</div>
+        </div>
+        <div class="era-surface-alt p-3">
+          <div style="color: var(--era-muted);">
+            {locale === 'zh' ? '新增/退任史官共识门槛' : 'Curator RFC Threshold'}
+          </div>
+          <div class="text-lg font-bold mt-1">{Math.round(registry.approval_policy.curator_rfc_quorum * 100)}%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Domains & CODEOWNERS mapping -->
+    <div class="space-y-3">
+      <h2 class="era-font-head text-xl font-bold">
+        {locale === 'zh' ? '分领域路径与自动审校路由（Domains）' : 'Domain Paths & Automated Review Routing'}
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {Object.entries(registry.domains).map(([key, domain]) => (
+          <div class="era-card p-4 space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-sm">{domain.name[locale]}</strong>
+              <span class="font-mono px-2 py-0.5 era-surface-alt">
+                {key} · ≥{domain.min_approvals}✓
+              </span>
+            </div>
+            <div class="font-mono space-y-0.5" style="color: var(--era-muted);">
+              {domain.paths.map((p) => (
+                <div>{p}</div>
+              ))}
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1 font-mono">
+              {domain.curators.map((c) => (
+                <span class="px-2 py-0.5 border border-current">{c}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Active Curators Roster -->
+    <div class="space-y-3">
+      <h2 class="era-font-head text-xl font-bold">
+        {locale === 'zh' ? '在任史官名录（Curators Roster）' : 'Active Curators Roster'}
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {registry.curators.map((curator) => (
+          <div class="era-card p-4 text-xs space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-sm">{curator.display_name[locale]}</strong>
+              <span class="font-mono px-1.5 py-0.5 era-surface-alt">{curator.status}</span>
+            </div>
+            <div class="font-mono" style="color: var(--era-accent);">
+              {curator.id} · {curator.github}
+            </div>
+            <div style="color: var(--era-muted);">
+              {locale === 'zh' ? '负责领域：' : 'Domains: '}
+              {curator.domains.join(', ')}
+            </div>
+            {curator.pgp_fingerprint && (
+              <div class="font-mono opacity-75">PGP: {curator.pgp_fingerprint}</div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Open Mirror Status -->
+    <div class="era-card p-5 text-xs font-mono flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <div class="font-bold text-sm">
+          {locale === 'zh' ? '开放可镜像数据包（Open Archive Bundle）' : 'Open Mirrorable Archive Bundle'}
+        </div>
+        <div style="color: var(--era-muted);" class="mt-1">
+          {events.length} {locale === 'zh' ? '条双语事件' : 'bilingual events'} · {artifacts.size}{' '}
+          {locale === 'zh' ? '件 SHA-256 校验数字文物' : 'SHA-256 verified artifacts'} · CC BY-SA 4.0
+        </div>
+      </div>
+      <a href="/archive/chronicle-bundle.json" class="era-btn era-btn-active px-3.5 py-2 no-underline">
+        {locale === 'zh' ? '下载全量 JSON 归档包' : 'Download Full JSON Bundle'}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

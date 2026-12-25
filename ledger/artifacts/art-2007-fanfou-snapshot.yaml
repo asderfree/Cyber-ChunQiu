@@ -1,0 +1,15 @@
+id: art-2007-fanfou-snapshot
+title:
+  zh: 饭否 2007 早期浅蓝界面与 140 字输入框档案
+  en: Fanfou 2007 Early Blue UI & 140-Char Composer Snapshot
+kind: ui_capture
+original_url: http://fanfou.com/
+wayback_url: https://web.archive.org/web/20070601000000/http://fanfou.com/
+r2_mirror: r2://chronicle-artifacts/2007/fanfou-home.wacz
+ipfs_cid: bafybeig2007fanfou00000008
+captured_at: 2026-01-15
+preview: |-
+  [ 饭否 fanfou.com · 2007 ]
+  迷你博客 · 随时随地记录与分享
+  输入框提示: "你在做什么？"  [还能输入 140 字]
+sha256: f1d5b872a6d6456a4ccb533091c194b95f08d8f762ce287ebc8949a4a6cf96f4

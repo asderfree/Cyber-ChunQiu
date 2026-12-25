@@ -1,0 +1,18 @@
+id: art-1998-google-prototype
+title:
+  zh: Google 1998 极简搜索首页快照
+  en: Google 1998 Minimalist Beta Homepage Snapshot
+kind: web_snapshot
+original_url: https://web.archive.org/web/19981202230410/http://www.google.com/
+wayback_url: https://web.archive.org/web/19981202230410/http://www.google.com/
+r2_mirror: r2://chronicle-artifacts/1998/google-beta.wacz
+ipfs_cid: bafybeig1998googlebeta0005
+captured_at: 2026-01-15
+preview: |-
+  <center>
+    <h1>Google! <small>BETA</small></h1>
+    [ Search the web using Google! _______________ ]
+    [ Google Search ]  [ I am feeling lucky ]
+    Index contains ~25 million pages.
+  </center>
+sha256: 895a9b1cf35188a636c644daa0666c1d4de3f354bb34f5b046abe6637a9edf71

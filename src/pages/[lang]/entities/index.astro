@@ -1,0 +1,280 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { ERAS, UI_TEXT, getAltLocale, type Locale } from '../../../i18n/ui';
+import { loadEntities, loadEvents } from '../../../lib/ledger';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'zh' } }, { params: { lang: 'en' } }];
+}
+
+const locale = Astro.params.lang as Locale;
+const altLocale = getAltLocale(locale);
+const t = UI_TEXT[locale];
+
+const entities = loadEntities();
+const events = loadEvents();
+const eventsById = new Map(events.map((e) => [e.id, e]));
+const eraById = new Map(ERAS.map((e) => [e.id, e]));
+
+const COPY = {
+  zh: {
+    pageTitle: '核心实体图谱',
+    eyebrow: 'ENTITY ATLAS · 跨越年代的协议、平台、社区与文化符号',
+    heading: '互联网核心实体档案',
+    desc: '事件记录历史瞬间，实体记录贯穿数十年的技术底座、平台载体与共同体。点击任意实体查阅双语沿革、关联事件与专题通史。',
+    filterAllKinds: '全部类型',
+    filterAllTracks: '双轨全部',
+    trackGlobal: '全球技术',
+    trackCn: '中文互联网',
+    trackBoth: '跨洋双轨',
+    relatedEventsCount: '个关联事件',
+    inspectEntity: '查阅档案 →',
+    emptyFilter: '当前筛选条件下暂无实体词条。',
+    totalEntities: '已收录实体',
+    totalLinks: '事件锚点',
+    kinds: {
+      protocol: '协议/标准',
+      platform: '平台/产品',
+      community: '社区/论坛',
+      person: '关键人物',
+      meme: '文化符号/梗',
+    } as Record<string, string>,
+  },
+  en: {
+    pageTitle: 'Entity Atlas',
+    eyebrow: 'ENTITY ATLAS · PROTOCOLS, PLATFORMS, COMMUNITIES & SYMBOLS ACROSS ERAS',
+    heading: 'Core Internet Entities',
+    desc: 'Events capture turning points; entities trace the enduring protocols, platforms, and communities that span decades. Select any entity for its bilingual profile, linked events, and chronicles.',
+    filterAllKinds: 'All Kinds',
+    filterAllTracks: 'All Tracks',
+    trackGlobal: 'Global Tech',
+    trackCn: 'Chinese Net',
+    trackBoth: 'Cross-Border',
+    relatedEventsCount: 'linked events',
+    inspectEntity: 'Inspect Profile →',
+    emptyFilter: 'No entities match the current filter.',
+    totalEntities: 'Indexed Entities',
+    totalLinks: 'Event Anchors',
+    kinds: {
+      protocol: 'Protocol',
+      platform: 'Platform',
+      community: 'Community',
+      person: 'Person',
+      meme: 'Meme / Symbol',
+    } as Record<string, string>,
+  },
+}[locale];
+
+const kindOrder = ['protocol', 'platform', 'community', 'person', 'meme'] as const;
+const kindCounts = Object.fromEntries(
+  kindOrder.map((k) => [k, entities.filter((e) => e.kind === k).length])
+);
+const totalEventAnchors = entities.reduce((acc, e) => acc + e.related_events.length, 0);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${COPY.pageTitle} · ${t.siteTitle}`}
+  description={COPY.desc}
+  initialEra="2024-ai"
+  altPath={`/${altLocale}/entities/`}
+  activeNav="entities"
+>
+  <section class="pt-6 space-y-6">
+    <!-- Hero Header -->
+    <div class="era-card p-6 space-y-4">
+      <div class="text-xs font-mono" style="color: var(--era-accent);">{COPY.eyebrow}</div>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-3xl">
+          <h1 class="era-font-head text-2xl sm:text-3xl font-bold">{COPY.heading}</h1>
+          <p class="text-sm leading-relaxed" style="color: var(--era-muted);">{COPY.desc}</p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0 font-mono text-xs">
+          <div class="era-surface-alt px-3.5 py-2">
+            <div style="color: var(--era-muted);">{COPY.totalEntities}</div>
+            <div class="text-lg font-bold">{entities.length}</div>
+          </div>
+          <div class="era-surface-alt px-3.5 py-2">
+            <div style="color: var(--era-muted);">{COPY.totalLinks}</div>
+            <div class="text-lg font-bold">{totalEventAnchors}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Filter Bar -->
+      <div class="pt-2 space-y-2.5 border-t" style="border-color: var(--era-border);">
+        <div class="flex flex-wrap items-center gap-1.5 text-xs font-mono" role="group" aria-label="Filter by entity kind">
+          <button
+            type="button"
+            class="era-btn era-btn-active px-2.5 py-1 cursor-pointer"
+            data-filter-kind="all"
+          >
+            {COPY.filterAllKinds} ({entities.length})
+          </button>
+          {kindOrder.map((kind) => (
+            <button
+              type="button"
+              class="era-btn px-2.5 py-1 cursor-pointer"
+              data-filter-kind={kind}
+            >
+              {COPY.kinds[kind]} ({kindCounts[kind]})
+            </button>
+          ))}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 text-xs font-mono" role="group" aria-label="Filter by track">
+          <button
+            type="button"
+            class="era-btn era-btn-active px-2.5 py-1 cursor-pointer"
+            data-filter-track="all"
+          >
+            {COPY.filterAllTracks}
+          </button>
+          <button type="button" class="era-btn px-2.5 py-1 cursor-pointer" data-filter-track="global">
+            {COPY.trackGlobal}
+          </button>
+          <button type="button" class="era-btn px-2.5 py-1 cursor-pointer" data-filter-track="cn">
+            {COPY.trackCn}
+          </button>
+          <button type="button" class="era-btn px-2.5 py-1 cursor-pointer" data-filter-track="both">
+            {COPY.trackBoth}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Entities Grid -->
+    <div id="entities-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {entities.map((entity) => {
+        const startEra = eraById.get(entity.era_span.start);
+        const endEra = eraById.get(entity.era_span.end);
+        const eraLabel =
+          entity.era_span.years ??
+          `${startEra?.short[locale] ?? entity.era_span.start} → ${endEra?.short[locale] ?? entity.era_span.end}`;
+
+        return (
+          <article
+            class="era-card overflow-hidden flex flex-col justify-between"
+            data-entity-card
+            data-kind={entity.kind}
+            data-track={entity.track}
+          >
+            <div>
+              <div class="era-card-header-strip px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 border border-current font-bold">
+                    {COPY.kinds[entity.kind] ?? entity.kind}
+                  </span>
+                  <span style="color: var(--era-muted);">{eraLabel}</span>
+                </div>
+                <span class={entity.track === 'cn' ? 'era-badge-cn px-2 py-0.5' : 'era-badge-global px-2 py-0.5'}>
+                  {entity.track.toUpperCase()}
+                </span>
+              </div>
+
+              <div class="p-5 space-y-3">
+                <div>
+                  <h2 class="era-font-head era-card-title text-xl font-bold leading-snug">
+                    <a href={`/${locale}/entities/${entity.id}/`} class="no-underline text-current hover:underline">
+                      {entity.name[locale]}
+                    </a>
+                  </h2>
+                  <div class="text-xs font-mono mt-0.5" style="color: var(--era-muted);">
+                    {entity.name[altLocale]}
+                  </div>
+                </div>
+
+                <p class="text-sm leading-relaxed" style="color: var(--era-muted);">
+                  {entity.summary[locale]}
+                </p>
+
+                {entity.aliases.length > 0 && (
+                  <div class="flex flex-wrap gap-1.5 text-xs font-mono">
+                    {entity.aliases.map((alias) => (
+                      <span class="era-surface-alt px-2 py-0.5" style="color: var(--era-muted);">
+                        {alias}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                <div class="pt-1 flex flex-wrap gap-1.5 text-xs font-mono">
+                  {entity.related_events.slice(0, 3).map((evtId) => {
+                    const evt = eventsById.get(evtId);
+                    return (
+                      <a
+                        href={`/${locale}/events/${evtId}/`}
+                        class="era-surface-alt px-2 py-0.5 no-underline hover:brightness-110"
+                        style="color: var(--era-accent);"
+                      >
+                        {evt ? `${evt.date.start.slice(0, 4)} · ${evt.title[locale].slice(0, 18)}${evt.title[locale].length > 18 ? '…' : ''}` : evtId}
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="px-5 py-3 border-t flex items-center justify-between gap-2 text-xs font-mono"
+              style="border-color: var(--era-border);"
+            >
+              <span style="color: var(--era-muted);">
+                {entity.related_events.length} {COPY.relatedEventsCount}
+              </span>
+              <a href={`/${locale}/entities/${entity.id}/`} class="era-btn px-3 py-1 no-underline">
+                {COPY.inspectEntity}
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div id="entities-empty" class="era-card p-8 text-center text-sm font-mono hidden" style="color: var(--era-muted);">
+      {COPY.emptyFilter}
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const kindButtons = Array.from(document.querySelectorAll('[data-filter-kind]'));
+      const trackButtons = Array.from(document.querySelectorAll('[data-filter-track]'));
+      const cards = Array.from(document.querySelectorAll('[data-entity-card]'));
+      const emptyEl = document.getElementById('entities-empty');
+
+      let activeKind = 'all';
+      let activeTrack = 'all';
+
+      const applyFilters = () => {
+        let visible = 0;
+        for (const card of cards) {
+          const k = card.dataset.kind;
+          const tr = card.dataset.track;
+          const kindOk = activeKind === 'all' || k === activeKind;
+          const trackOk = activeTrack === 'all' || tr === activeTrack || (activeTrack !== 'both' && tr === 'both');
+          const show = kindOk && trackOk;
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        }
+        if (emptyEl) emptyEl.classList.toggle('hidden', visible > 0);
+      };
+
+      for (const btn of kindButtons) {
+        btn.addEventListener('click', () => {
+          activeKind = btn.dataset.filterKind || 'all';
+          for (const b of kindButtons) b.classList.toggle('era-btn-active', b === btn);
+          applyFilters();
+        });
+      }
+
+      for (const btn of trackButtons) {
+        btn.addEventListener('click', () => {
+          activeTrack = btn.dataset.filterTrack || 'all';
+          for (const b of trackButtons) b.classList.toggle('era-btn-active', b === btn);
+          applyFilters();
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

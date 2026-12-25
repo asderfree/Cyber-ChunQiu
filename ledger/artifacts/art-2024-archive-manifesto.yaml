@@ -1,0 +1,13 @@
+id: art-2024-archive-manifesto
+title:
+  zh: 抗数字腐烂：赛博通史纯文本归档校验清单
+  en: Anti-Link-Rot Plain-Text Archival Checklist
+kind: oral_transcript
+r2_mirror: r2://chronicle-artifacts/2024/anti-rot-checklist.txt
+ipfs_cid: bafybeig2024antirot0000012
+captured_at: 2026-01-15
+preview: |-
+  ✓ 100% Plain-text Git-as-Ledger (YAML + Bilingual Markdown)
+  ✓ Mandatory Wayback + R2 + SHA-256 for primary facts
+  ✓ Open CC BY-SA 4.0 bundle forkable by any community node
+sha256: 78f7ba681a6a420c85f2b470347778e5169cbb4930f9d645a5b483741b3d2634

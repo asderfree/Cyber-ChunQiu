@@ -1,0 +1,24 @@
+id: ent-shuimu-bbs
+kind: community
+name:
+  zh: 水木清华 BBS（SMTH）
+  en: Shuimu Tsinghua BBS (SMTH)
+summary:
+  zh: 1995 年创立于清华大学的中文高校 Telnet BBS 标杆，以 ANSI 字符画、今日十大与精华区归档文化深刻塑造了第一代中国网民。
+  en: Founded at Tsinghua University in 1995, the flagship Chinese campus Telnet BBS whose ANSI art, Daily Top-10 boards, and curated archive trees shaped China's first netizen generation.
+aliases:
+  - "SMTH"
+  - "bbs.tsinghua.edu.cn"
+  - "水木社区"
+era_span:
+  start: 1993-web1
+  end: 2006-web2
+  years: "1995 — Present"
+track: cn
+related_events:
+  - evt-1987-cn-first-email
+  - evt-1995-shuimu-bbs
+  - evt-1999-qq-tianya-dialup
+curators_signed:
+  - "@curator-cn-bbs"
+  - "@curator-cn-culture"

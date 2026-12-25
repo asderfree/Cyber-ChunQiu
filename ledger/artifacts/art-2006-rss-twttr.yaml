@@ -1,0 +1,18 @@
+id: art-2006-rss-twttr
+title:
+  zh: RSS 2.0 订阅规范片段与 Twitter 首条推文档案
+  en: RSS 2.0 Feed Spec Excerpt & First Tweet Archive
+kind: web_snapshot
+original_url: https://www.rssboard.org/rss-specification
+wayback_url: https://web.archive.org/web/20060401000000/https://www.rssboard.org/rss-specification
+r2_mirror: r2://chronicle-artifacts/2006/rss-twttr.wacz
+ipfs_cid: bafybeig2006rsstwttr000007
+captured_at: 2026-01-15
+preview: |-
+  <rss version="2.0">
+    <channel>
+      <title>Open Web Blogs</title>
+      <item><title>just setting up my twttr</title></item>
+    </channel>
+  </rss>
+sha256: 6d7c6f1139525aa64535ef6497ad6bce3443bed6f2a583bef6d40f3bca97b4e6

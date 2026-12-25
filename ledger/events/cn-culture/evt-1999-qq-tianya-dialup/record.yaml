@@ -1,0 +1,32 @@
+id: evt-1999-qq-tianya-dialup
+domain: cn-culture
+date:
+  start: 1999-02-10
+  precision: day
+era: 1999-bbs
+track: cn
+layer: culture
+epistemic_tier: oral_memory
+title:
+  zh: OICQ、天涯社区与 56K 拨号猫的大众触网记忆
+  en: OICQ, Tianya Club & Collective Memories of 56K Dial-Up
+summary:
+  zh: 【含亲历者口述】1999 年初 OICQ（QQ）与天涯社区相继诞生；伴随 56K 拨号猫的电子嘶鸣与两元一小时的午夜网吧，中文互联网正式走向全民化。
+  en: "[Includes Oral History] OICQ (QQ) and Tianya Club launched in early 1999;
+    amidst screeching 56K modems and late-night cybercafes, the Chinese Internet
+    entered everyday life."
+relations:
+  - target: evt-2011-wechat-superapp
+    kind: built_on
+    note:
+      zh: 好友漫游关系链延续 → 移动时代微信接棒
+      en: Cloud contact graph legacy → WeChat mobile era
+  - target: evt-2024-digital-rot
+    kind: lagged_echo
+    note:
+      zh: 二十年后回望 → 天涯停服触发数字抢救浪潮
+      en: Echoed 25 years later → Tianya outage sparks archival movement
+artifacts:
+  - art-1999-oicq-dialup-oral
+curators_signed:
+  - "@curator-cn-culture"

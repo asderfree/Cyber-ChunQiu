@@ -1,0 +1,249 @@
+governance_version: "1.0.0"
+
+approval_policy:
+  primary_fact_min_approvals: 2
+  oral_memory_min_approvals: 1
+  curator_rfc_quorum: 0.67
+
+domains:
+  protocols:
+    name:
+      zh: "底层协议与基础设施"
+      en: "Core Protocols & Infrastructure"
+    paths:
+      - "/ledger/events/protocols/**"
+      - "/ledger/artifacts/protocols/**"
+    min_approvals: 2
+    curators:
+      - "@curator-protocols"
+      - "@curator-early-net"
+
+  web-standards:
+    name:
+      zh: "万维网标准与开放平台"
+      en: "Web Standards & Open Platforms"
+    paths:
+      - "/ledger/events/web-standards/**"
+    min_approvals: 2
+    curators:
+      - "@curator-web-standards"
+      - "@curator-protocols"
+
+  cn-early:
+    name:
+      zh: "中国互联网早期接入史"
+      en: "Early Chinese Internet Connectivity"
+    paths:
+      - "/ledger/events/cn-early/**"
+    min_approvals: 2
+    curators:
+      - "@curator-cn-early"
+      - "@curator-protocols"
+
+  cn-bbs:
+    name:
+      zh: "中文高校 BBS 与早期社区"
+      en: "Chinese University BBS & Early Forums"
+    paths:
+      - "/ledger/events/cn-bbs/**"
+    min_approvals: 2
+    curators:
+      - "@curator-cn-bbs"
+      - "@curator-cn-culture"
+
+  cn-culture:
+    name:
+      zh: "中文互联网亚文化与口述记忆"
+      en: "Chinese Cyber Culture & Oral History"
+    paths:
+      - "/ledger/events/cn-culture/**"
+    min_approvals: 1
+    curators:
+      - "@curator-cn-culture"
+      - "@curator-archive"
+
+  cn-mobile:
+    name:
+      zh: "移动互联与超级 App 演化"
+      en: "Mobile Era & Super-App Divergence"
+    paths:
+      - "/ledger/events/cn-mobile/**"
+    min_approvals: 2
+    curators:
+      - "@curator-cn-mobile"
+      - "@curator-cn-culture"
+
+  security:
+    name:
+      zh: "网络安全与开源基础设施事件"
+      en: "Security & Open-Source Infrastructure"
+    paths:
+      - "/ledger/events/security/**"
+    min_approvals: 2
+    curators:
+      - "@curator-security"
+      - "@curator-protocols"
+
+  ai-era:
+    name:
+      zh: "算法分发与生成式 AI 纪元"
+      en: "Algorithmic Feeds & Generative AI Era"
+    paths:
+      - "/ledger/events/ai-era/**"
+    min_approvals: 2
+    curators:
+      - "@curator-ai-era"
+      - "@curator-web-standards"
+
+  entities:
+    name:
+      zh: "核心实体档案（协议/平台/社区/人物/梗）"
+      en: "Core Entities (Protocols, Platforms, Communities, People, Memes)"
+    paths:
+      - "/ledger/entities/**"
+    min_approvals: 2
+    curators:
+      - "@curator-protocols"
+      - "@curator-web-standards"
+      - "@curator-cn-culture"
+
+  chronicles:
+    name:
+      zh: "专题长篇通史与跨洋叙事"
+      en: "Thematic Chronicles & Cross-Border Essays"
+    paths:
+      - "/ledger/chronicles/**"
+    min_approvals: 2
+    curators:
+      - "@curator-web-standards"
+      - "@curator-cn-culture"
+      - "@curator-bilingual"
+
+  bilingual-i18n:
+    name:
+      zh: "中英双语译校"
+      en: "ZH/EN Bilingual Editorial"
+    paths:
+      - "/ledger/events/**/en.md"
+      - "/ledger/events/**/zh.md"
+      - "/ledger/entities/**/en.md"
+      - "/ledger/entities/**/zh.md"
+      - "/ledger/chronicles/**/en.md"
+      - "/ledger/chronicles/**/zh.md"
+    min_approvals: 1
+    curators:
+      - "@curator-bilingual"
+
+
+curators:
+  - id: "@curator-protocols"
+    github: "@asderfree"
+    display_name:
+      zh: "协议史官组"
+      en: "Protocol Curators"
+    domains: ["protocols", "web-standards", "cn-early", "security", "entities"]
+    pgp_fingerprint: "4A91 8C2E D710 3F21 90BC"
+    role: "domain_curator"
+    joined_at: "2026-01-01"
+    status: "active"
+
+  - id: "@curator-early-net"
+    github: "@asderfree"
+    display_name:
+      zh: "前万维网史官"
+      en: "Pre-Web Historian"
+    domains: ["protocols"]
+    pgp_fingerprint: "9C12 44FA 1039 8E22 7D01"
+    role: "domain_curator"
+    joined_at: "2026-01-01"
+    status: "active"
+
+  - id: "@curator-web-standards"
+    github: "@asderfree"
+    display_name:
+      zh: "开放网络史官"
+      en: "Open Web Historian"
+    domains: ["web-standards", "ai-era", "entities", "chronicles"]
+    role: "domain_curator"
+    joined_at: "2026-01-01"
+    status: "active"
+
+  - id: "@curator-cn-early"
+    github: "@asderfree"
+    display_name:
+      zh: "中文互联接入史官"
+      en: "Early CN Internet Curator"
+    domains: ["cn-early", "cn-bbs"]
+    role: "domain_curator"
+    joined_at: "2026-01-01"
+    status: "active"
+
+  - id: "@curator-cn-bbs"
+    github: "@asderfree"
+    display_name:
+      zh: "中文 BBS 史官"
+      en: "Chinese BBS Curator"
+    domains: ["cn-bbs"]
+    role: "domain_curator"
+    joined_at: "2026-01-01"
+    status: "active"
+
+  - id: "@curator-cn-culture"
+    github: "@asderfree"
+    display_name:
+      zh: "中文赛博文化史官"
+      en: "Chinese Cyber Culture Curator"
+    domains: ["cn-culture", "cn-bbs", "cn-mobile", "entities", "chronicles"]
+    role: "domain_curator"
+    joined_at: "2026-01-01"
+    status: "active"
+
+  - id: "@curator-cn-mobile"
+    github: "@asderfree"
+    display_name:
+      zh: "移动互联史官"
+      en: "Mobile & Super-App Curator"
+    domains: ["cn-mobile"]
+    role: "domain_curator"
+    joined_at: "2026-01-01"
+    status: "active"
+
+  - id: "@curator-security"
+    github: "@asderfree"
+    display_name:
+      zh: "安全事件史官"
+      en: "Security Historian"
+    domains: ["security"]
+    role: "domain_curator"
+    joined_at: "2026-01-01"
+    status: "active"
+
+  - id: "@curator-ai-era"
+    github: "@asderfree"
+    display_name:
+      zh: "AI 纪元史官"
+      en: "AI Era Curator"
+    domains: ["ai-era"]
+    role: "domain_curator"
+    joined_at: "2026-01-01"
+    status: "active"
+
+  - id: "@curator-archive"
+    github: "@asderfree"
+    display_name:
+      zh: "数字文物归档官"
+      en: "Digital Archivist"
+    domains: ["cn-culture"]
+    role: "archivist"
+    joined_at: "2026-01-01"
+    status: "active"
+
+  - id: "@curator-bilingual"
+    github: "@asderfree"
+    display_name:
+      zh: "中英双语译校组"
+      en: "Bilingual Editorial Team"
+    domains: ["bilingual-i18n", "chronicles"]
+    role: "bilingual_editor"
+    joined_at: "2026-01-01"
+    status: "active"

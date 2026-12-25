@@ -1,0 +1,274 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { ERAS, LAYER_LABELS, UI_TEXT, getAltLocale, type Locale } from '../../../i18n/ui';
+import {
+  formatEventDate,
+  getLocalizedBody,
+  loadChronicles,
+  loadEntities,
+  loadEvents,
+  type LoadedChronicle,
+} from '../../../lib/ledger';
+
+export function getStaticPaths() {
+  const chronicles = loadChronicles();
+  const locales: Locale[] = ['zh', 'en'];
+  return locales.flatMap((lang) =>
+    chronicles.map((chronicle) => ({
+      params: { lang, id: chronicle.id },
+      props: { chronicle },
+    }))
+  );
+}
+
+interface Props {
+  chronicle: LoadedChronicle;
+}
+
+const locale = Astro.params.lang as Locale;
+const altLocale = getAltLocale(locale);
+const t = UI_TEXT[locale];
+const { chronicle } = Astro.props;
+
+const eventsById = new Map(loadEvents().map((e) => [e.id, e]));
+const entitiesById = new Map(loadEntities().map((e) => [e.id, e]));
+
+const featuredEvents = chronicle.featured_events
+  .map((id) => eventsById.get(id))
+  .filter((e): e is NonNullable<typeof e> => Boolean(e))
+  .sort((a, b) => a.date.start.localeCompare(b.date.start));
+
+const featuredEntities = chronicle.featured_entities
+  .map((id) => entitiesById.get(id))
+  .filter((e): e is NonNullable<typeof e> => Boolean(e));
+
+const startIdx = ERAS.findIndex((e) => e.id === chronicle.era_span.start);
+const endIdx = ERAS.findIndex((e) => e.id === chronicle.era_span.end);
+const spannedEras =
+  startIdx >= 0 && endIdx >= startIdx ? ERAS.slice(startIdx, endIdx + 1) : ERAS;
+
+const bodyHtml = getLocalizedBody(chronicle, locale);
+
+const COPY = {
+  zh: {
+    backToChronicles: '← 返回专题通史',
+    eraSpanHeading: '横跨视觉年代',
+    entitiesHeading: '关键实体锚点（Featured Entities）',
+    eventsHeading: '文中串联的历史事件脉络（Featured Events）',
+    inspectEntity: '实体档案 →',
+    inspectEvent: '事件详情 →',
+    kinds: {
+      protocol: '协议/标准',
+      platform: '平台/产品',
+      community: '社区/论坛',
+      person: '关键人物',
+      meme: '文化符号/梗',
+    } as Record<string, string>,
+  },
+  en: {
+    backToChronicles: '← Back to Chronicles',
+    eraSpanHeading: 'Eras Spanned',
+    entitiesHeading: 'Featured Entities',
+    eventsHeading: 'Chronological Event Spine',
+    inspectEntity: 'Entity Profile →',
+    inspectEvent: 'Event Entry →',
+    kinds: {
+      protocol: 'Protocol',
+      platform: 'Platform',
+      community: 'Community',
+      person: 'Person',
+      meme: 'Meme / Symbol',
+    } as Record<string, string>,
+  },
+}[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${chronicle.title[locale]} · ${t.siteTitle}`}
+  description={chronicle.summary[locale]}
+  initialEra={chronicle.era_span.end}
+  altPath={`/${altLocale}/chronicles/${chronicle.id}/`}
+  activeNav="chronicles"
+>
+  <article class="pt-6 space-y-6">
+    <!-- Top bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+      <a href={`/${locale}/chronicles/`} class="era-btn px-3 py-1.5 no-underline">
+        {COPY.backToChronicles}
+      </a>
+      <span style="color: var(--era-muted);">
+        {chronicle.era_span.years ?? `${chronicle.era_span.start} → ${chronicle.era_span.end}`} · {chronicle.id}
+      </span>
+    </div>
+
+    <!-- Essay Hero + Body -->
+    <div class="era-card overflow-hidden">
+      <div class="era-card-header-strip px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span style="color: var(--era-muted);">{COPY.eraSpanHeading}:</span>
+          {spannedEras.map((era) => (
+            <span class="px-1.5 py-0.5 border border-current">{era.short[locale]}</span>
+          ))}
+        </div>
+        <span class={chronicle.track === 'cn' ? 'era-badge-cn px-2 py-0.5' : 'era-badge-global px-2 py-0.5'}>
+          {chronicle.track.toUpperCase()}
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-8 space-y-6">
+        <header class="space-y-3">
+          <h1 class="era-font-head text-2xl sm:text-3xl font-bold leading-tight">
+            {chronicle.title[locale]}
+          </h1>
+          <div class="text-sm font-mono" style="color: var(--era-muted);">
+            {chronicle.title[altLocale]}
+          </div>
+          <p class="text-base sm:text-lg font-medium leading-relaxed">
+            {chronicle.subtitle[locale]}
+          </p>
+          <p class="text-sm leading-relaxed" style="color: var(--era-muted);">
+            {chronicle.summary[locale]}
+          </p>
+        </header>
+
+        <!-- Woven Key Entity Strip right above the essay -->
+        {featuredEntities.length > 0 && (
+          <div class="era-surface-alt p-4 space-y-3">
+            <div class="text-xs font-mono font-bold" style="color: var(--era-accent);">
+              {COPY.entitiesHeading}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              {featuredEntities.map((ent) => (
+                <a
+                  href={`/${locale}/entities/${ent.id}/`}
+                  class="era-card p-3 no-underline text-current flex flex-col justify-between gap-1.5"
+                >
+                  <div class="space-y-1">
+                    <div class="flex items-center justify-between gap-1 text-[11px] font-mono">
+                      <span style="color: var(--era-accent);">{COPY.kinds[ent.kind] ?? ent.kind}</span>
+                      <span style="color: var(--era-muted);">{ent.era_span.years ?? ent.era_span.start}</span>
+                    </div>
+                    <div class="font-bold text-sm leading-snug">{ent.name[locale]}</div>
+                    <div class="text-xs line-clamp-2" style="color: var(--era-muted);">{ent.summary[locale]}</div>
+                  </div>
+                  <div class="text-[11px] font-mono pt-1" style="color: var(--era-accent);">
+                    {COPY.inspectEntity}
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <hr style="border-color: var(--era-border);" />
+
+        <!-- Long-Form Narrative Prose -->
+        <div class="chronicle-prose essay-prose text-sm sm:text-base max-w-4xl" set:html={bodyHtml} />
+      </div>
+    </div>
+
+    <!-- Woven Chronological Event Spine -->
+    {featuredEvents.length > 0 && (
+      <section class="era-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="era-font-head text-lg sm:text-xl font-bold">{COPY.eventsHeading}</h2>
+          <span class="text-xs font-mono" style="color: var(--era-muted);">
+            {featuredEvents.length} {locale === 'zh' ? '个关键里程碑' : 'key milestones'}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          {featuredEvents.map((evt, index) => (
+            <a
+              href={`/${locale}/events/${evt.id}/`}
+              class="era-surface-alt p-4 no-underline text-current hover:brightness-110 transition flex flex-col justify-between gap-2"
+            >
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2 text-xs font-mono">
+                  <span class="font-bold" style="color: var(--era-accent);">
+                    #{String(index + 1).padStart(2, '0')} · {formatEventDate(evt.date)}
+                  </span>
+                  <div class="flex items-center gap-1.5">
+                    <span class={evt.track === 'cn' ? 'era-badge-cn px-1.5 py-0.5' : 'era-badge-global px-1.5 py-0.5'}>
+                      {evt.track.toUpperCase()}
+                    </span>
+                    <span style="color: var(--era-muted);">{LAYER_LABELS[locale][evt.layer] ?? evt.layer}</span>
+                  </div>
+                </div>
+                <div class="font-bold text-sm sm:text-base leading-snug">{evt.title[locale]}</div>
+                <p class="text-xs leading-relaxed" style="color: var(--era-muted);">{evt.summary[locale]}</p>
+              </div>
+              <div class="text-xs font-mono" style="color: var(--era-accent);">
+                {COPY.inspectEvent}
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Curator Signatures + Git SSOT -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="era-card p-5 space-y-3 text-xs">
+        <h2 class="era-font-head text-base font-bold">{t.curatorsHeading}</h2>
+        <div class="flex flex-wrap gap-2 font-mono">
+          {chronicle.curators_signed.map((c) => (
+            <span class="px-2.5 py-1 border border-current">{c} · Verified</span>
+          ))}
+        </div>
+        <div style="color: var(--era-muted);" class="font-mono">
+          Path: {chronicle.repoRelativeDir}/
+        </div>
+        <div class="pt-1">
+          <a href={`/${locale}/governance/`} class="era-btn inline-block px-3 py-1.5 no-underline">
+            {t.editOnGithub}
+          </a>
+        </div>
+      </div>
+
+      <div class="era-card p-5 space-y-2 text-xs">
+        <h2 class="era-font-head text-base font-bold">{t.rawSourceHeading}</h2>
+        <pre class="era-surface-alt p-3 font-mono overflow-x-auto max-h-56 leading-relaxed">{chronicle.rawYaml}</pre>
+      </div>
+    </section>
+  </article>
+
+  <style>
+    .essay-prose :global(h2) {
+      font-family: var(--era-font-head);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--era-border);
+    }
+    .essay-prose :global(h2:first-child) {
+      margin-top: 0;
+    }
+    .essay-prose :global(h3) {
+      font-family: var(--era-font-head);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .essay-prose :global(ul) {
+      list-style: disc;
+      padding-left: 1.4rem;
+      margin-bottom: 1rem;
+    }
+    .essay-prose :global(li) {
+      margin-bottom: 0.4rem;
+      line-height: 1.7;
+    }
+    .essay-prose :global(code) {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding: 0.1rem 0.35rem;
+      border: 1px solid var(--era-border);
+      background: var(--era-surface-alt);
+      font-size: 0.88em;
+    }
+  </style>
+</BaseLayout>

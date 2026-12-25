@@ -1,0 +1,35 @@
+id: evt-2024-digital-rot
+domain: cn-culture
+date:
+  start: 2024-01-01
+  end: 2026-12-25
+  precision: circa
+era: 2024-ai
+track: both
+layer: culture
+epistemic_tier: oral_memory
+title:
+  zh: 对抗“数字腐烂”：中文互联网抢救与去中心化史馆运动
+  en: "Fighting Digital Rot: Archiving Vanishing Web Memory"
+summary:
+  zh: 【跨洋共鸣 · 持续记录】面对老站点停服、旧帖 404 与平台围墙，社区以纯文本 Git、Wayback、WACZ 与 IPFS
+    构筑永不单点消亡的赛博史书。
+  en: "[Cross-Border Resonance · Ongoing] Facing vanished forums, link rot, and
+    closed platforms, communities rally around plain-text Git ledgers, Wayback
+    snapshots, WACZ archives, and IPFS mirrors."
+relations:
+  - target: evt-1999-qq-tianya-dialup
+    kind: lagged_echo
+    note:
+      zh: 跨时空抢救 ← 守护千禧年代网民共同记忆
+      en: Archival rescue ← preserving turn-of-the-century netizen memory
+  - target: evt-2011-wechat-superapp
+    kind: diverged_from
+    note:
+      zh: 走出封闭孤岛 ← 重建开放可索引的公共记忆层
+      en: Countering closed silos ← rebuilding an open public memory layer
+artifacts:
+  - art-2024-archive-manifesto
+curators_signed:
+  - "@curator-cn-culture"
+  - "@curator-archive"

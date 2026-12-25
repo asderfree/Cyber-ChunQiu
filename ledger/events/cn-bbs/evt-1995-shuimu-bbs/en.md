@@ -1,0 +1,1 @@
+Built on Firebird BBS code and the broader Usenet/Telnet lineage, campus stations like Shuimu Tsinghua fostered distinctive traditions—Daily Top-10 threads, volunteer moderators, and curated archive trees—shaping China's first generation of engineers and netizens.

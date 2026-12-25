@@ -1,0 +1,17 @@
+id: art-1969-ucla-imp-log
+title:
+  zh: UCLA IMP 主机通信手写日志（1969-10-29）
+  en: UCLA IMP Host-to-Host Log Excerpt (Oct 29, 1969)
+kind: log_excerpt
+original_url: https://www.lk.cs.ucla.edu/internet_first_words.html
+wayback_url: https://web.archive.org/web/20230501000000/https://www.lk.cs.ucla.edu/internet_first_words.html
+r2_mirror: r2://chronicle-artifacts/1969/ucla-imp-log.txt
+ipfs_cid: bafybeig1969arpanetlog0001
+captured_at: 2026-01-15
+preview: |-
+  10/29/69  22:30  TALKED TO SRI HOST TO HOST
+  > SEND: L [OK]
+  > SEND: O [OK]
+  > SEND: G [CRASH - REMOTE HOST DOWN]
+  -- First packet-switched message on ARPANET.
+sha256: d7f9b35df3a2854453db893e208278d16541cf0137814a5c0ee4953fd10539eb

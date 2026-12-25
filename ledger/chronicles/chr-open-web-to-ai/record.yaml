@@ -1,0 +1,33 @@
+id: chr-open-web-to-ai
+title:
+  zh: 开放万维网的兴衰与重建：从磷绿分组交换到生成式 AI 入口
+  en: "Rise, Retreat, and Revival of the Open Web: From Packet Switching to Generative AI Interfaces"
+subtitle:
+  zh: 当超链接、RSS 订阅与公共索引遭遇算法黑箱与数字腐烂，互联网如何通过纯文本与去中心化归档夺回记忆主权
+  en: How hyperlinks, RSS feeds, and open protocols gave way to algorithmic silos—and how plain-text ledgers fight digital rot in the AI era
+summary:
+  zh: 沿着 1969 年 ARPANET “LO”、CERN 开放 WWW、Google 超链接索引、RSS 退潮、Heartbleed 警钟直至 ChatGPT 对话入口的脉络，剖析开放协议与中心化平台之间持续半个世纪的张力。
+  en: Follows the half-century tension between open protocols and centralized gatekeepers—from ARPANET's "LO" and CERN's public-domain Web to PageRank, RSS's retreat, Heartbleed, and generative AI interfaces.
+era_span:
+  start: 1969-crt
+  end: 2024-ai
+  years: "1969 — 2026"
+track: both
+featured_events:
+  - evt-1969-arpanet-lo
+  - evt-1987-cn-first-email
+  - evt-1993-mosaic-www
+  - evt-1998-google-pagerank
+  - evt-2006-twitter-rss
+  - evt-2013-greader-heartbleed
+  - evt-2022-chatgpt
+  - evt-2024-digital-rot
+featured_entities:
+  - ent-tcp-ip
+  - ent-www
+  - ent-rss
+  - ent-wechat
+curators_signed:
+  - "@curator-protocols"
+  - "@curator-web-standards"
+  - "@curator-ai-era"

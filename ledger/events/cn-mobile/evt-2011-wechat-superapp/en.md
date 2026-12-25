@@ -1,0 +1,1 @@
+Leapfrogging desktop homepages and credit cards, China's mobile wave consolidated communication, publishing, and commerce inside super-apps—delivering unmatched convenience while pulling content behind app walls.

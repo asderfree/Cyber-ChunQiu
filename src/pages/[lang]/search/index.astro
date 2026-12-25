@@ -1,0 +1,621 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { UI_TEXT, getAltLocale, type Locale } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'zh' } }, { params: { lang: 'en' } }];
+}
+
+const locale = Astro.params.lang as Locale;
+const altLocale = getAltLocale(locale);
+const t = UI_TEXT[locale];
+
+const sampleQueries =
+  locale === 'zh'
+    ? ['ARPANET', 'TCP/IP', '水木清华', 'OICQ', 'RSS', '微信', 'ChatGPT']
+    : ['ARPANET', 'TCP/IP', 'Mosaic', 'Shuimu BBS', 'OICQ', 'RSS', 'WeChat', 'ChatGPT'];
+
+const clientConfig = {
+  locale,
+  altLocale,
+  labels: {
+    empty: t.searchEmpty,
+    noIndexHint: t.searchNoIndexHint,
+    loadingIndex: locale === 'zh' ? '正在加载静态检索引擎…' : 'Loading static search index…',
+    searching: locale === 'zh' ? '正在检索…' : 'Searching…',
+    readyHint:
+      locale === 'zh'
+        ? '输入关键词开始即时检索，或点击上方推荐词条快速探索。'
+        : 'Type keywords for instant search, or pick a suggested topic above.',
+    resultCount: locale === 'zh' ? '找到 {n} 条匹配' : '{n} matches found',
+    oneResult: locale === 'zh' ? '找到 1 条匹配' : '1 match found',
+    switchToAll: locale === 'zh' ? '切换为「中英全库」再试' : 'Retry across All (ZH + EN)',
+    sectionLabels:
+      locale === 'zh'
+        ? {
+            events: '事件词条',
+            entities: '实体档案',
+            chronicles: '专题史卷',
+            graph: '演化图谱',
+            governance: '史官治理',
+            timeline: '双轨编年',
+          }
+        : {
+            events: 'Event',
+            entities: 'Entity',
+            chronicles: 'Chronicle',
+            graph: 'Graph',
+            governance: 'Governance',
+            timeline: 'Timeline',
+          },
+  },
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${t.navSearch} · ${t.siteTitle}`}
+  description={t.searchTitle}
+  initialEra="2024-ai"
+  altPath={`/${altLocale}/search/`}
+  activeNav="search"
+>
+  <section class="pt-6 space-y-6">
+    <!-- Search Hero & Controls -->
+    <div class="era-card p-5 sm:p-7 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+        <span style="color: var(--era-accent);">
+          PAGEFIND STATIC FULL-TEXT INDEX · ZERO BACKEND · ZERO CDN
+        </span>
+        <span id="search-engine-badge" class="px-2 py-0.5 era-surface-alt" style="color: var(--era-muted);">
+          {locale === 'zh' ? '就绪检查中…' : 'Checking index…'}
+        </span>
+      </div>
+
+      <div class="space-y-1.5">
+        <h1 class="era-font-head text-2xl sm:text-3xl font-bold">{t.searchTitle}</h1>
+        <p class="text-sm leading-relaxed max-w-3xl" style="color: var(--era-muted);">
+          {locale === 'zh'
+            ? '基于 Pagefind 构建的纯静态客户端全文索引，支持中英文分词与即时高亮片段，覆盖双轨编年、历史事件、实体档案、专题史卷与治理文档。'
+            : 'Static client-side full-text index powered by Pagefind with instant excerpt highlighting across events, entities, chronicles, lineage graph, and governance records.'}
+        </p>
+      </div>
+
+      <!-- Search Input Form -->
+      <form id="search-form" role="search" class="space-y-3" onsubmit="return false;">
+        <div class="relative flex items-center">
+          <label for="search-input" class="sr-only">{t.searchTitle}</label>
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute left-3.5 text-sm font-mono opacity-70"
+          >
+            ⌕
+          </span>
+          <input
+            id="search-input"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder={t.searchPlaceholder}
+            class="search-input w-full pl-9 pr-20 py-3 text-sm sm:text-base outline-none"
+          />
+          <button
+            id="btn-clear-search"
+            type="button"
+            class="hidden absolute right-3 era-btn px-2 py-0.5 text-xs font-mono cursor-pointer"
+            aria-label={locale === 'zh' ? '清空搜索' : 'Clear search'}
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+          <!-- Language Scope Toggle -->
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label={locale === 'zh' ? '检索语言范围' : 'Language scope'}>
+            <span class="font-mono mr-1" style="color: var(--era-muted);">
+              {locale === 'zh' ? '检索范围:' : 'Scope:'}
+            </span>
+            <button
+              type="button"
+              data-scope="current"
+              aria-pressed="true"
+              class="scope-btn era-btn era-btn-active px-2.5 py-1 cursor-pointer"
+            >
+              {locale === 'zh' ? '仅中文 (ZH)' : 'English Only (EN)'}
+            </button>
+            <button
+              type="button"
+              data-scope="all"
+              aria-pressed="false"
+              class="scope-btn era-btn px-2.5 py-1 cursor-pointer"
+            >
+              {locale === 'zh' ? '中英全库 (ZH + EN)' : 'All Languages (ZH + EN)'}
+            </button>
+          </div>
+
+          <div class="font-mono hidden sm:block" style="color: var(--era-muted);">
+            {locale === 'zh' ? '快捷键：按 / 聚焦搜索框' : 'Shortcut: press / to focus'}
+          </div>
+        </div>
+      </form>
+
+      <!-- Sample Query Chips -->
+      <div class="flex flex-wrap items-center gap-1.5 pt-1 text-xs">
+        <span class="font-mono" style="color: var(--era-muted);">
+          {locale === 'zh' ? '热门检索：' : 'Try:'}
+        </span>
+        {sampleQueries.map((term) => (
+          <button
+            type="button"
+            data-sample-query={term}
+            class="sample-chip era-btn px-2 py-0.5 font-mono cursor-pointer"
+          >
+            {term}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Dev-mode / Missing Index Notice -->
+    <div
+      id="search-noindex-notice"
+      class="hidden era-card p-5 space-y-2 text-sm"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="font-mono font-bold text-xs" style="color: var(--era-accent-cn);">
+        {locale === 'zh' ? '⚠ 静态检索索引未构建（DEV MODE NOTICE）' : '⚠ STATIC SEARCH INDEX NOT BUILT (DEV MODE NOTICE)'}
+      </div>
+      <p class="leading-relaxed" style="color: var(--era-fg);">
+        {t.searchNoIndexHint}
+      </p>
+      <div class="era-surface-alt px-3 py-2 font-mono text-xs overflow-x-auto">
+        npm run build &amp;&amp; npm run preview
+      </div>
+    </div>
+
+    <!-- Search Status Strip -->
+    <div
+      id="search-status"
+      class="flex items-center justify-between gap-2 px-1 text-xs font-mono"
+      style="color: var(--era-muted);"
+      aria-live="polite"
+    >
+      <span>{clientConfig.labels.readyHint}</span>
+      <span id="search-timing"></span>
+    </div>
+
+    <!-- Search Results Container -->
+    <div id="search-results" class="space-y-3" aria-live="polite"></div>
+  </section>
+
+  <script id="search-config" type="application/json" set:html={JSON.stringify(clientConfig)} />
+
+  <script is:inline>
+    (() => {
+      const configEl = document.getElementById('search-config');
+      if (!configEl) return;
+      const cfg = JSON.parse(configEl.textContent || '{}');
+
+      const input = document.getElementById('search-input');
+      const clearBtn = document.getElementById('btn-clear-search');
+      const scopeBtns = Array.from(document.querySelectorAll('.scope-btn'));
+      const sampleBtns = Array.from(document.querySelectorAll('.sample-chip'));
+      const noticeEl = document.getElementById('search-noindex-notice');
+      const badgeEl = document.getElementById('search-engine-badge');
+      const statusEl = document.getElementById('search-status');
+      const timingEl = document.getElementById('search-timing');
+      const resultsEl = document.getElementById('search-results');
+
+      if (!input || !resultsEl || !statusEl) return;
+
+      const HTML_LANG_MAP = { zh: 'zh-cn', en: 'en' };
+      const MAX_RESULTS = 30;
+
+      let currentScope = 'current';
+      let pfLoadFailed = false;
+      const langInstances = new Map();
+      let langInitQueue = Promise.resolve();
+      let debounceTimer = null;
+      let activeSearchSeq = 0;
+
+      const setStatus = (msg, timing = '') => {
+        const span = statusEl.firstElementChild;
+        if (span) span.textContent = msg;
+        if (timingEl) timingEl.textContent = timing;
+      };
+
+      const setBadge = (text, accentVar = '--era-muted') => {
+        if (!badgeEl) return;
+        badgeEl.textContent = text;
+        badgeEl.style.color = `var(${accentVar})`;
+      };
+
+      const inferSection = (url) => {
+        if (!url) return 'timeline';
+        if (url.includes('/events/')) return 'events';
+        if (url.includes('/entities/')) return 'entities';
+        if (url.includes('/chronicles/')) return 'chronicles';
+        if (url.includes('/graph/')) return 'graph';
+        if (url.includes('/governance/')) return 'governance';
+        return 'timeline';
+      };
+
+      const inferLangFromUrl = (url, fallbackLang) => {
+        if (typeof url === 'string') {
+          if (url.startsWith('/zh/') || url === '/zh') return 'zh';
+          if (url.startsWith('/en/') || url === '/en') return 'en';
+        }
+        return fallbackLang || cfg.locale;
+      };
+
+      const appendSanitizedExcerpt = (container, rawHtml) => {
+        const tpl = document.createElement('template');
+        tpl.innerHTML = rawHtml || '';
+        const walk = (srcNode, destParent) => {
+          for (const child of srcNode.childNodes) {
+            if (child.nodeType === Node.TEXT_NODE) {
+              destParent.appendChild(document.createTextNode(child.textContent || ''));
+            } else if (child.nodeType === Node.ELEMENT_NODE) {
+              if (child.tagName.toLowerCase() === 'mark') {
+                const mark = document.createElement('mark');
+                mark.className = 'search-mark';
+                mark.textContent = child.textContent || '';
+                destParent.appendChild(mark);
+              } else {
+                walk(child, destParent);
+              }
+            }
+          }
+        };
+        walk(tpl.content, container);
+      };
+
+      const getLangInstance = (langKey) => {
+        if (langInstances.has(langKey)) return Promise.resolve(langInstances.get(langKey));
+        if (pfLoadFailed) return Promise.resolve(null);
+
+        const task = langInitQueue.then(async () => {
+          if (langInstances.has(langKey)) return langInstances.get(langKey);
+          if (pfLoadFailed) return null;
+
+          setBadge(cfg.labels.loadingIndex, '--era-muted');
+          const targetHtmlLang = HTML_LANG_MAP[langKey] || langKey;
+          const prevLang = document.documentElement.getAttribute('lang');
+          document.documentElement.setAttribute('lang', targetHtmlLang);
+
+          try {
+            // Isolated ESM query string gives each language its own WASM runtime instance
+            const pagefindUrl = `/pagefind/pagefind.js?lang=${encodeURIComponent(targetHtmlLang)}`;
+            const mod = await import(pagefindUrl);
+            if (typeof mod.options === 'function') {
+              await mod.options({ basePath: '/pagefind/' });
+            }
+            if (typeof mod.init === 'function') {
+              await mod.init();
+            }
+            if (typeof mod.filters === 'function') {
+              await mod.filters();
+            }
+            langInstances.set(langKey, mod);
+            setBadge('Pagefind Ready', '--era-accent');
+            if (noticeEl) noticeEl.classList.add('hidden');
+            return mod;
+          } catch {
+            pfLoadFailed = true;
+            setBadge(cfg.locale === 'zh' ? '索引未就绪' : 'Index unavailable', '--era-accent-cn');
+            if (noticeEl) noticeEl.classList.remove('hidden');
+            return null;
+          } finally {
+            if (prevLang !== null) {
+              document.documentElement.setAttribute('lang', prevLang);
+            }
+          }
+        });
+
+        langInitQueue = task.catch(() => null);
+        return task;
+      };
+
+      const searchLanguage = async (langKey, query) => {
+        const inst = await getLangInstance(langKey);
+        if (!inst) return null;
+        const res = await inst.search(query, { filters: { lang: langKey } });
+        return (res && Array.isArray(res.results) ? res.results : []).map((item) => ({
+          ...item,
+          _lang: langKey,
+        }));
+      };
+
+      const syncUrl = (query, scope) => {
+        const url = new URL(window.location.href);
+        if (query) {
+          url.searchParams.set('q', query);
+        } else {
+          url.searchParams.delete('q');
+        }
+        if (scope === 'all') {
+          url.searchParams.set('scope', 'all');
+        } else {
+          url.searchParams.delete('scope');
+        }
+        window.history.replaceState({}, '', url.toString());
+      };
+
+      const updateScopeUI = () => {
+        for (const btn of scopeBtns) {
+          const active = btn.dataset.scope === currentScope;
+          btn.classList.toggle('era-btn-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      };
+
+      const renderEmpty = () => {
+        resultsEl.innerHTML = '';
+        const box = document.createElement('div');
+        box.className = 'era-card p-6 text-center space-y-3';
+
+        const p = document.createElement('p');
+        p.className = 'text-sm';
+        p.style.color = 'var(--era-muted)';
+        p.textContent = cfg.labels.empty;
+        box.appendChild(p);
+
+        if (currentScope === 'current') {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'era-btn era-btn-active px-3 py-1.5 text-xs cursor-pointer';
+          btn.textContent = cfg.labels.switchToAll;
+          btn.addEventListener('click', () => {
+            currentScope = 'all';
+            updateScopeUI();
+            runSearch(input.value);
+          });
+          box.appendChild(btn);
+        }
+
+        resultsEl.appendChild(box);
+      };
+
+      const renderResults = (items) => {
+        resultsEl.innerHTML = '';
+        if (!items.length) {
+          renderEmpty();
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        for (const entry of items) {
+          const card = document.createElement('a');
+          card.href = entry.url;
+          card.className = 'era-card block p-4 sm:p-5 no-underline space-y-2';
+
+          const metaRow = document.createElement('div');
+          metaRow.className = 'flex flex-wrap items-center gap-2 text-xs font-mono';
+
+          const langBadge = document.createElement('span');
+          const isZh = entry.lang === 'zh';
+          langBadge.className = `px-1.5 py-0.5 ${isZh ? 'era-badge-cn' : 'era-badge-global'}`;
+          langBadge.textContent = isZh ? '中文' : 'EN';
+          metaRow.appendChild(langBadge);
+
+          const sectionKey = inferSection(entry.url);
+          const sectionBadge = document.createElement('span');
+          sectionBadge.className = 'px-2 py-0.5 era-surface-alt';
+          sectionBadge.style.color = 'var(--era-muted)';
+          sectionBadge.textContent = cfg.labels.sectionLabels[sectionKey] || sectionKey;
+          metaRow.appendChild(sectionBadge);
+
+          const urlText = document.createElement('span');
+          urlText.className = 'truncate opacity-75';
+          urlText.style.color = 'var(--era-muted)';
+          urlText.textContent = entry.url;
+          metaRow.appendChild(urlText);
+
+          card.appendChild(metaRow);
+
+          const titleEl = document.createElement('h2');
+          titleEl.className = 'era-card-title era-font-head text-base sm:text-lg font-bold leading-snug';
+          titleEl.textContent = entry.title || entry.url;
+          card.appendChild(titleEl);
+
+          if (entry.excerpt) {
+            const excerptEl = document.createElement('p');
+            excerptEl.className = 'text-sm leading-relaxed';
+            excerptEl.style.color = 'var(--era-muted)';
+            appendSanitizedExcerpt(excerptEl, entry.excerpt);
+            card.appendChild(excerptEl);
+          }
+
+          frag.appendChild(card);
+        }
+
+        resultsEl.appendChild(frag);
+      };
+
+      const runSearch = async (rawQuery) => {
+        const query = (rawQuery || '').trim();
+        if (clearBtn) clearBtn.classList.toggle('hidden', query.length === 0);
+        syncUrl(query, currentScope);
+
+        const seq = ++activeSearchSeq;
+
+        if (!query) {
+          resultsEl.innerHTML = '';
+          setStatus(cfg.labels.readyHint, '');
+          return;
+        }
+
+        setStatus(cfg.labels.searching, '');
+        const t0 = performance.now();
+
+        try {
+          let rawHits = [];
+          if (currentScope === 'all') {
+            const [zhHits, enHits] = await Promise.all([
+              searchLanguage('zh', query),
+              searchLanguage('en', query),
+            ]);
+            if (seq !== activeSearchSeq) return;
+            if (zhHits === null && enHits === null) {
+              resultsEl.innerHTML = '';
+              setStatus(cfg.labels.noIndexHint, '');
+              return;
+            }
+            rawHits = [...(zhHits || []), ...(enHits || [])].sort((a, b) => {
+              const scoreDiff = (b.score || 0) - (a.score || 0);
+              if (Math.abs(scoreDiff) > 1e-6) return scoreDiff;
+              if (a._lang === cfg.locale && b._lang !== cfg.locale) return -1;
+              if (b._lang === cfg.locale && a._lang !== cfg.locale) return 1;
+              return 0;
+            });
+          } else {
+            const hits = await searchLanguage(cfg.locale, query);
+            if (seq !== activeSearchSeq) return;
+            if (hits === null) {
+              resultsEl.innerHTML = '';
+              setStatus(cfg.labels.noIndexHint, '');
+              return;
+            }
+            rawHits = hits;
+          }
+
+          const topHits = rawHits.slice(0, MAX_RESULTS);
+          const loaded = await Promise.all(
+            topHits.map(async (hit) => {
+              const data = await hit.data();
+              const url = data.url || '';
+              return {
+                url,
+                title: (data.meta && data.meta.title) || url,
+                excerpt: data.excerpt || '',
+                lang: inferLangFromUrl(url, hit._lang),
+              };
+            })
+          );
+
+          if (seq !== activeSearchSeq) return;
+
+          // Deduplicate by URL while preserving score order
+          const seen = new Set();
+          const deduped = [];
+          for (const item of loaded) {
+            if (!item.url || seen.has(item.url)) continue;
+            seen.add(item.url);
+            deduped.push(item);
+          }
+
+          const elapsedMs = Math.max(1, Math.round(performance.now() - t0));
+          const total = rawHits.length;
+          const countLabel =
+            total === 1
+              ? cfg.labels.oneResult
+              : cfg.labels.resultCount.replace('{n}', String(total));
+
+          setStatus(countLabel, `${elapsedMs} ms`);
+          renderResults(deduped);
+        } catch (err) {
+          if (seq !== activeSearchSeq) return;
+          console.error('Pagefind search error:', err);
+          if (noticeEl) noticeEl.classList.remove('hidden');
+          setStatus(cfg.labels.noIndexHint, '');
+        }
+      };
+
+      const scheduleSearch = () => {
+        if (debounceTimer) clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => runSearch(input.value), 120);
+      };
+
+      input.addEventListener('input', scheduleSearch);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (debounceTimer) clearTimeout(debounceTimer);
+          runSearch(input.value);
+        }
+      });
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          input.value = '';
+          input.focus();
+          runSearch('');
+        });
+      }
+
+      for (const btn of scopeBtns) {
+        btn.addEventListener('click', () => {
+          const nextScope = btn.dataset.scope;
+          if (!nextScope || nextScope === currentScope) return;
+          currentScope = nextScope;
+          updateScopeUI();
+          runSearch(input.value);
+        });
+      }
+
+      for (const chip of sampleBtns) {
+        chip.addEventListener('click', () => {
+          input.value = chip.dataset.sampleQuery || chip.textContent || '';
+          input.focus();
+          runSearch(input.value);
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (
+          e.key === '/' &&
+          document.activeElement !== input &&
+          !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName || '')
+        ) {
+          e.preventDefault();
+          input.focus();
+        }
+      });
+
+      // Hydrate from URL query params and warm-check Pagefind availability
+      const params = new URLSearchParams(window.location.search);
+      const initialScope = params.get('scope');
+      if (initialScope === 'all') {
+        currentScope = 'all';
+        updateScopeUI();
+      }
+      const initialQuery = params.get('q') || '';
+
+      getLangInstance(cfg.locale).then(() => {
+        if (initialQuery) {
+          input.value = initialQuery;
+          runSearch(initialQuery);
+        }
+      });
+    })();
+  </script>
+
+  <style>
+    .search-input {
+      background-color: var(--era-surface-alt);
+      color: var(--era-fg);
+      border: var(--era-border-width) var(--era-border-style) var(--era-border);
+      border-radius: calc(var(--era-radius) * 0.65);
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--era-muted);
+      opacity: 0.85;
+    }
+
+    .search-input:focus {
+      border-color: var(--era-accent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--era-accent) 28%, transparent);
+    }
+
+    :global(.search-mark) {
+      background-color: var(--era-accent);
+      color: var(--era-accent-fg);
+      padding: 0.05em 0.28em;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+  </style>
+</BaseLayout>

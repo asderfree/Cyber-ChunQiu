@@ -1,0 +1,1587 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { ERAS, LAYER_LABELS, UI_TEXT, getAltLocale, type Locale } from '../../../i18n/ui';
+import { loadEvents } from '../../../lib/ledger';
+import {
+  CORE_RELATION_KINDS,
+  computeGraphLayout,
+  wrapSvgLabel,
+  type TrackId,
+} from '../../../lib/graph-layout';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'zh' } }, { params: { lang: 'en' } }];
+}
+
+const locale = Astro.params.lang as Locale;
+const altLocale = getAltLocale(locale);
+const t = UI_TEXT[locale];
+const layerLabels = LAYER_LABELS[locale];
+
+const events = loadEvents();
+const layout = computeGraphLayout(events);
+const eraMap = new Map(ERAS.map((e, idx) => [e.id, { ...e, index: idx + 1 }]));
+
+const GRAPH_COPY = {
+  zh: {
+    eyebrow: 'CAUSAL CONSTELLATION · 6 大纪元 × 双轨因果演化星图',
+    pageTitle: '演化星图与跨洋脉络',
+    pageSubtitle:
+      '横向按 6 个历史纪元展开，纵向区分全球技术（上轨）、双轨交汇（中轨）与中文互联网（下轨）。拖拽平移、滚轮缩放，点击任意节点聚焦其上下游因果邻域。',
+    statNodes: '事件节点',
+    statEdges: '因果连线',
+    statEras: '历史纪元',
+    trackLabel: '轨道',
+    trackAll: '全部轨道',
+    trackGlobal: '全球技术',
+    trackCn: '中文互联网',
+    relationLabel: '因果关系',
+    relationAll: '全部关系',
+    laneGlobal: 'GLOBAL · 全球',
+    laneBoth: 'BOTH · 交汇',
+    laneCn: 'CN · 中文网',
+    zoomIn: '放大',
+    zoomOut: '缩小',
+    zoomReset: '重置视图',
+    clearSelection: '清除选中',
+    canvasHint: '拖拽平移 · 滚轮缩放 · 点击节点检验上下游因果',
+    showingNodes: '节点',
+    showingEdges: '连线',
+    inspectorOverviewEyebrow: 'LINEAGE INSPECTOR · 脉络检验器',
+    inspectorOverviewTitle: '点击星图中的任意历史节点',
+    inspectorOverviewDesc:
+      '选中节点后将高亮其直接上游与下游演化关系，展示双语摘要、所属纪元、因果连线说明与永久词条入口。',
+    legendHeading: '因果关系图例',
+    quickJumpHeading: '关键枢纽节点速览',
+    openEntryCta: '进入永久词条与一手史料 →',
+    outgoingHeading: '衍生与指向（下游）',
+    incomingHeading: '源流与回响（上游）',
+    noRelations: '当前筛选下无此类连线',
+    curatorsLabel: '史官签名',
+    artifactsLabel: '一手文物',
+    focusInGraph: '居中聚焦',
+    primaryBadge: '信史',
+    oralBadge: '口述记忆',
+    trackBadgeGlobal: 'GLOBAL · 全球技术',
+    trackBadgeCn: 'CN · 中文互联网',
+    trackBadgeBoth: 'GLOBAL × CN · 跨洋交汇',
+    filteredNotice: '（含当前筛选外的关联）',
+  },
+  en: {
+    eyebrow: 'CAUSAL CONSTELLATION · 6 ERAS × DUAL-TRACK LINEAGE MAP',
+    pageTitle: 'Evolution Lineage Graph',
+    pageSubtitle:
+      'Chronological eras flow left to right; Global Tech occupies the upper lane, Cross-Track sits in the middle, and Chinese Internet runs along the lower lane. Drag to pan, scroll to zoom, and click any node to inspect its causal neighborhood.',
+    statNodes: 'Events',
+    statEdges: 'Causal Links',
+    statEras: 'Historical Eras',
+    trackLabel: 'Track',
+    trackAll: 'All Tracks',
+    trackGlobal: 'Global',
+    trackCn: 'CN',
+    relationLabel: 'Relation',
+    relationAll: 'All Kinds',
+    laneGlobal: 'GLOBAL TRACK',
+    laneBoth: 'BOTH TRACKS',
+    laneCn: 'CN TRACK',
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    zoomReset: 'Reset',
+    clearSelection: 'Clear',
+    canvasHint: 'Drag to pan · Scroll to zoom · Click a node to inspect lineage',
+    showingNodes: 'nodes',
+    showingEdges: 'edges',
+    inspectorOverviewEyebrow: 'LINEAGE INSPECTOR',
+    inspectorOverviewTitle: 'Select any event node on the map',
+    inspectorOverviewDesc:
+      'Clicking a node illuminates its upstream and downstream causal neighborhood and reveals its era, summary, cross-track links, and permanent bilingual entry.',
+    legendHeading: 'Causal Relation Legend',
+    quickJumpHeading: 'Key Constellation Hubs',
+    openEntryCta: 'Open Full Entry & Artifacts →',
+    outgoingHeading: 'Downstream / Outgoing',
+    incomingHeading: 'Upstream / Incoming',
+    noRelations: 'No links in this direction',
+    curatorsLabel: 'Curators',
+    artifactsLabel: 'Artifacts',
+    focusInGraph: 'Center',
+    primaryBadge: 'Primary Fact',
+    oralBadge: 'Oral Memory',
+    trackBadgeGlobal: 'GLOBAL TECH',
+    trackBadgeCn: 'CHINESE NET',
+    trackBadgeBoth: 'GLOBAL × CN',
+    filteredNotice: '(includes links outside current filter)',
+  },
+} as const;
+
+const RELATION_META: Record<
+  string,
+  {
+    colorVar: string;
+    dash?: string;
+    label: Record<Locale, string>;
+    desc: Record<Locale, string>;
+  }
+> = {
+  localized_as: {
+    colorVar: 'var(--rel-localized_as)',
+    label: { zh: '跨洋本土化', en: 'Localized As' },
+    desc: { zh: '海外形态经本土文化与机制再造', en: 'Global paradigm adapted with local innovations' },
+  },
+  built_on: {
+    colorVar: 'var(--rel-built_on)',
+    label: { zh: '技术/关系奠基', en: 'Built On' },
+    desc: { zh: '直接承袭协议底座或社交关系链', en: 'Direct protocol, platform, or graph foundation' },
+  },
+  influenced: {
+    colorVar: 'var(--rel-influenced)',
+    label: { zh: '文化/范式影响', en: 'Influenced' },
+    desc: { zh: '社区规范、语料或生态层面的外溢影响', en: 'Cultural, community, or ecosystem influence' },
+  },
+  replaced: {
+    colorVar: 'var(--rel-replaced)',
+    label: { zh: '入口替代', en: 'Replaced' },
+    desc: { zh: '新范式动摇或终结旧时代入口', en: 'New paradigm disrupts or sunsets an older one' },
+  },
+  diverged_from: {
+    colorVar: 'var(--rel-diverged_from)',
+    dash: '8 4',
+    label: { zh: '生态分叉', en: 'Diverged From' },
+    desc: { zh: '围绕开放网与封闭围墙发生结构分叉', en: 'Structural split between open web and walled gardens' },
+  },
+  lagged_echo: {
+    colorVar: 'var(--rel-lagged_echo)',
+    dash: '3 4',
+    label: { zh: '跨代回响', en: 'Lagged Echo' },
+    desc: { zh: '跨越数十年的集体记忆呼应与抢救', en: 'Cross-decade historical resonance and archival rescue' },
+  },
+  forked_from: {
+    colorVar: 'var(--rel-default)',
+    dash: '6 3',
+    label: { zh: '分叉衍生', en: 'Forked From' },
+    desc: { zh: '由原有分支分叉出的新路线', en: 'Branched lineage from an earlier milestone' },
+  },
+  controversy: {
+    colorVar: 'var(--rel-default)',
+    dash: '2 3',
+    label: { zh: '争议分歧', en: 'Controversy' },
+    desc: { zh: '引发广泛争论的节点关系', en: 'Contested historical or technical tension' },
+  },
+};
+
+const copy = GRAPH_COPY[locale];
+
+// Count edges by relation kind for filter pills
+const relationCounts = new Map<string, number>();
+for (const edge of layout.edges) {
+  relationCounts.set(edge.kind, (relationCounts.get(edge.kind) ?? 0) + 1);
+}
+
+const laneLabels: Record<TrackId, string> = {
+  global: copy.laneGlobal,
+  both: copy.laneBoth,
+  cn: copy.laneCn,
+};
+
+// Pick highest-degree hub nodes for quick entry buttons in empty inspector
+const quickHubNodes = [...layout.nodes]
+  .sort((a, b) => b.inDegree + b.outDegree - (a.inDegree + a.outDegree) || a.dateStart.localeCompare(b.dateStart))
+  .slice(0, 6);
+
+// Client payload serialized safely into inline script
+const clientGraphData = {
+  locale,
+  altLocale,
+  width: layout.width,
+  height: layout.height,
+  nodes: layout.nodes.map((n) => {
+    const era = eraMap.get(n.era);
+    return {
+      id: n.id,
+      era: n.era,
+      eraIndex: era?.index ?? 1,
+      eraSpan: era?.span ?? '',
+      eraTitle: era?.title[locale] ?? n.era,
+      eraShort: era?.short[locale] ?? n.era,
+      track: n.track,
+      layer: n.layer,
+      layerLabel: layerLabels[n.layer] ?? n.layer,
+      epistemic_tier: n.epistemic_tier,
+      domain: n.domain,
+      dateLabel: n.dateLabel,
+      title: n.title[locale],
+      altTitle: n.title[altLocale],
+      summary: n.summary[locale],
+      curators: n.curators_signed,
+      artifactCount: n.artifactCount,
+      x: n.x,
+      y: n.y,
+      href: `/${locale}/events/${n.id}/`,
+    };
+  }),
+  edges: layout.edges.map((e) => ({
+    id: e.id,
+    source: e.source,
+    target: e.target,
+    kind: e.kind,
+    note: e.note[locale],
+  })),
+  relationLabels: Object.fromEntries(
+    Object.entries(RELATION_META).map(([k, v]) => [k, v.label[locale]])
+  ),
+  copy: {
+    showingNodes: copy.showingNodes,
+    showingEdges: copy.showingEdges,
+    openEntryCta: copy.openEntryCta,
+    outgoingHeading: copy.outgoingHeading,
+    incomingHeading: copy.incomingHeading,
+    noRelations: copy.noRelations,
+    curatorsLabel: copy.curatorsLabel,
+    artifactsLabel: copy.artifactsLabel,
+    clearSelection: copy.clearSelection,
+    focusInGraph: copy.focusInGraph,
+    primaryBadge: copy.primaryBadge,
+    oralBadge: copy.oralBadge,
+    trackBadgeGlobal: copy.trackBadgeGlobal,
+    trackBadgeCn: copy.trackBadgeCn,
+    trackBadgeBoth: copy.trackBadgeBoth,
+  },
+};
+
+const activeRelationKinds = layout.relationKinds.filter(
+  (k) => (CORE_RELATION_KINDS as readonly string[]).includes(k) || (relationCounts.get(k) ?? 0) > 0
+);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${copy.pageTitle} · ${t.siteTitle}`}
+  description={copy.pageSubtitle}
+  initialEra="2024-ai"
+  altPath={`/${altLocale}/graph/`}
+  activeNav="graph"
+>
+  <section class="pt-5 space-y-4 graph-scope">
+    <!-- Top Header Card -->
+    <div class="era-card p-4 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-1.5 max-w-3xl">
+          <div class="text-xs font-mono tracking-wide" style="color: var(--era-accent);">
+            {copy.eyebrow}
+          </div>
+          <h1 class="era-font-head text-2xl sm:text-3xl font-bold leading-tight">
+            {copy.pageTitle}
+          </h1>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--era-muted);">
+            {copy.pageSubtitle}
+          </p>
+        </div>
+
+        <div class="era-surface-alt px-3.5 py-2.5 text-xs font-mono shrink-0 flex items-center gap-4 sm:gap-5">
+          <div>
+            <div style="color: var(--era-muted);">{copy.statNodes}</div>
+            <div class="text-base font-bold">{layout.nodes.length}</div>
+          </div>
+          <div class="h-7 w-px" style="background: var(--era-border);"></div>
+          <div>
+            <div style="color: var(--era-muted);">{copy.statEdges}</div>
+            <div class="text-base font-bold">{layout.edges.length}</div>
+          </div>
+          <div class="h-7 w-px" style="background: var(--era-border);"></div>
+          <div>
+            <div style="color: var(--era-muted);">{copy.statEras}</div>
+            <div class="text-base font-bold">{ERAS.length}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter & Camera Controls Bar -->
+    <div class="era-card p-3 sm:p-4 space-y-3 text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Track Filter -->
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label={copy.trackLabel}>
+          <span class="font-mono uppercase tracking-wider mr-1" style="color: var(--era-muted);">
+            {copy.trackLabel}:
+          </span>
+          <button
+            type="button"
+            data-graph-track="all"
+            class="graph-track-btn era-btn era-btn-active px-2.5 py-1 cursor-pointer"
+          >
+            {copy.trackAll}
+          </button>
+          <button
+            type="button"
+            data-graph-track="global"
+            class="graph-track-btn era-btn px-2.5 py-1 cursor-pointer inline-flex items-center gap-1.5"
+          >
+            <span class="inline-block w-2 h-2 rounded-full" style="background: var(--era-accent);"></span>
+            {copy.trackGlobal}
+          </button>
+          <button
+            type="button"
+            data-graph-track="cn"
+            class="graph-track-btn era-btn px-2.5 py-1 cursor-pointer inline-flex items-center gap-1.5"
+          >
+            <span class="inline-block w-2 h-2 rounded-full" style="background: var(--era-accent-cn);"></span>
+            {copy.trackCn}
+          </button>
+        </div>
+
+        <!-- Live Count + Zoom Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span
+            id="graph-live-stats"
+            class="font-mono px-2.5 py-1 era-surface-alt"
+            style="color: var(--era-muted);"
+          >
+            {layout.nodes.length}/{layout.nodes.length} {copy.showingNodes} · {layout.edges.length}/{layout.edges.length} {copy.showingEdges}
+          </span>
+
+          <div class="inline-flex items-center gap-1 font-mono" role="group" aria-label="Zoom controls">
+            <button
+              id="btn-zoom-out"
+              type="button"
+              class="era-btn px-2.5 py-1 cursor-pointer font-bold"
+              title={copy.zoomOut}
+              aria-label={copy.zoomOut}
+            >
+              −
+            </button>
+            <span id="zoom-readout" class="px-2 py-1 min-w-[3.4rem] text-center era-surface-alt">
+              100%
+            </span>
+            <button
+              id="btn-zoom-in"
+              type="button"
+              class="era-btn px-2.5 py-1 cursor-pointer font-bold"
+              title={copy.zoomIn}
+              aria-label={copy.zoomIn}
+            >
+              +
+            </button>
+            <button
+              id="btn-zoom-reset"
+              type="button"
+              class="era-btn px-2.5 py-1 cursor-pointer"
+              title={copy.zoomReset}
+            >
+              {copy.zoomReset}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Relation Kind Filter Strip -->
+      <div
+        class="flex flex-wrap items-center gap-1.5 pt-2 border-t"
+        style="border-color: var(--era-border);"
+        role="group"
+        aria-label={copy.relationLabel}
+      >
+        <span class="font-mono uppercase tracking-wider mr-1" style="color: var(--era-muted);">
+          {copy.relationLabel}:
+        </span>
+        <button
+          type="button"
+          data-graph-rel="all"
+          class="graph-rel-btn era-btn era-btn-active px-2.5 py-1 cursor-pointer"
+        >
+          {copy.relationAll}
+          <span class="opacity-70 font-mono ml-1">{layout.edges.length}</span>
+        </button>
+        {activeRelationKinds.map((kind) => {
+          const meta = RELATION_META[kind] ?? {
+            colorVar: 'var(--rel-default)',
+            label: { zh: kind, en: kind },
+          };
+          const count = relationCounts.get(kind) ?? 0;
+          return (
+            <button
+              type="button"
+              data-graph-rel={kind}
+              class="graph-rel-btn era-btn px-2.5 py-1 cursor-pointer inline-flex items-center gap-1.5"
+            >
+              <span
+                class="inline-block w-2.5 h-2.5 rounded-full shrink-0"
+                style={`background: ${meta.colorVar};`}
+              />
+              <span>{meta.label[locale]}</span>
+              <span class="opacity-65 font-mono">{count}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- Main Constellation Canvas + Inspector Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_350px] gap-4 items-start">
+      <!-- Interactive SVG Viewport -->
+      <div class="era-card overflow-hidden relative graph-canvas-shell">
+        <div
+          id="graph-stage"
+          class="relative w-full h-[460px] sm:h-[540px] lg:h-[620px] select-none overflow-hidden cursor-grab active:cursor-grabbing"
+          style="touch-action: none;"
+        >
+          <svg
+            id="lineage-svg"
+            viewBox={`0 0 ${layout.width} ${layout.height}`}
+            width="100%"
+            height="100%"
+            class="block w-full h-full"
+            role="application"
+            aria-label={copy.pageTitle}
+          >
+            <defs>
+              <!-- Architectural dot-grid constellation backdrop -->
+              <pattern id="constellation-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                <circle cx="1.5" cy="1.5" r="1" fill="var(--era-border)" opacity="0.65" />
+              </pattern>
+
+              <!-- Cross-track gradient for track="both" nodes -->
+              <linearGradient id="track-both-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--era-accent)" />
+                <stop offset="100%" stop-color="var(--era-accent-cn)" />
+              </linearGradient>
+
+              <!-- Subtle halo glow for selected node -->
+              <filter id="node-glow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+
+              <!-- Color-coded arrowheads for every relation kind -->
+              {Object.entries(RELATION_META).map(([kind, meta]) => (
+                <marker
+                  id={`arrow-${kind}`}
+                  viewBox="0 0 10 10"
+                  refX="8.5"
+                  refY="5"
+                  markerWidth="6.5"
+                  markerHeight="6.5"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill={meta.colorVar} />
+                </marker>
+              ))}
+              <marker
+                id="arrow-default"
+                viewBox="0 0 10 10"
+                refX="8.5"
+                refY="5"
+                markerWidth="6.5"
+                markerHeight="6.5"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="var(--rel-default)" />
+              </marker>
+            </defs>
+
+            <!-- Transformed camera layer -->
+            <g id="graph-viewport">
+              <!-- Constellation dot grid -->
+              <rect
+                id="graph-bg-hit"
+                x="-600"
+                y="-400"
+                width={layout.width + 1200}
+                height={layout.height + 800}
+                fill="url(#constellation-grid)"
+              />
+
+              <!-- Era Columns & Headers -->
+              <g id="graph-columns" aria-hidden="true">
+                {layout.columns.map((col, idx) => {
+                  const era = eraMap.get(col.eraId);
+                  return (
+                    <g>
+                      <rect
+                        x={col.x}
+                        y={14}
+                        width={col.width}
+                        height={layout.height - 28}
+                        rx="12"
+                        fill={idx % 2 === 0 ? 'var(--era-surface-alt)' : 'transparent'}
+                        fill-opacity={idx % 2 === 0 ? '0.28' : '0'}
+                        stroke="var(--era-border)"
+                        stroke-opacity="0.45"
+                        stroke-dasharray="3 5"
+                      />
+                      <!-- Column Header Pill -->
+                      <rect
+                        x={col.x + 10}
+                        y={22}
+                        width={col.width - 20}
+                        height={44}
+                        rx="8"
+                        fill="var(--era-surface)"
+                        stroke="var(--era-border)"
+                      />
+                      <text
+                        x={col.centerX}
+                        y={39}
+                        text-anchor="middle"
+                        font-size="10.5"
+                        font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+                        font-weight="700"
+                        fill="var(--era-accent)"
+                      >
+                        {`ERA 0${idx + 1} · ${era?.span ?? col.eraId}`}
+                      </text>
+                      <text
+                        x={col.centerX}
+                        y={56}
+                        text-anchor="middle"
+                        font-size="11.5"
+                        font-weight="600"
+                        fill="var(--era-fg)"
+                      >
+                        {era?.short[locale] ?? col.eraId}
+                      </text>
+                    </g>
+                  );
+                })}
+              </g>
+
+              <!-- Horizontal Track Lane Guides -->
+              <g id="graph-lanes" aria-hidden="true">
+                {layout.lanes.map((lane) => {
+                  const laneColor =
+                    lane.track === 'global'
+                      ? 'var(--era-accent)'
+                      : lane.track === 'cn'
+                        ? 'var(--era-accent-cn)'
+                        : 'var(--era-muted)';
+                  return (
+                    <g>
+                      <line
+                        x1={84}
+                        y1={lane.centerY}
+                        x2={layout.width - 24}
+                        y2={lane.centerY}
+                        stroke={laneColor}
+                        stroke-opacity="0.22"
+                        stroke-width="1.2"
+                        stroke-dasharray="5 6"
+                      />
+                      <!-- Left vertical lane label tag -->
+                      <g transform={`translate(44, ${lane.centerY}) rotate(-90)`}>
+                        <rect
+                          x="-44"
+                          y="-13"
+                          width="88"
+                          height="24"
+                          rx="6"
+                          fill="var(--era-surface)"
+                          stroke={laneColor}
+                          stroke-opacity="0.65"
+                          stroke-width="1"
+                        />
+                        <text
+                          x="0"
+                          y="3"
+                          text-anchor="middle"
+                          font-size="9.5"
+                          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+                          font-weight="700"
+                          fill={laneColor}
+                        >
+                          {laneLabels[lane.track]}
+                        </text>
+                      </g>
+                    </g>
+                  );
+                })}
+              </g>
+
+              <!-- Directed Causal Edges -->
+              <g id="graph-edges">
+                {layout.edges.map((edge) => {
+                  const meta = RELATION_META[edge.kind] ?? {
+                    colorVar: 'var(--rel-default)',
+                    label: { zh: edge.kind, en: edge.kind },
+                  };
+                  const markerId = RELATION_META[edge.kind] ? `arrow-${edge.kind}` : 'arrow-default';
+                  const pillLabel = meta.label[locale];
+                  const pillW = Math.max(58, pillLabel.length * (locale === 'zh' ? 12 : 6.6) + 14);
+
+                  return (
+                    <g
+                      class="graph-edge"
+                      data-edge-id={edge.id}
+                      data-source={edge.source}
+                      data-target={edge.target}
+                      data-kind={edge.kind}
+                    >
+                      <path
+                        class="edge-hit"
+                        d={edge.path}
+                        fill="none"
+                        stroke="transparent"
+                        stroke-width="15"
+                      />
+                      <path
+                        class="edge-line"
+                        d={edge.path}
+                        fill="none"
+                        stroke={meta.colorVar}
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-dasharray={meta.dash}
+                        marker-end={`url(#${markerId})`}
+                      />
+                      <!-- Midpoint label pill (revealed on hover or neighborhood highlight) -->
+                      <g
+                        class="edge-label-pill"
+                        transform={`translate(${edge.labelX}, ${edge.labelY})`}
+                        pointer-events="none"
+                      >
+                        <rect
+                          x={-pillW / 2}
+                          y="-10"
+                          width={pillW}
+                          height="20"
+                          rx="10"
+                          fill="var(--era-bg)"
+                          stroke={meta.colorVar}
+                          stroke-width="1.2"
+                        />
+                        <text
+                          x="0"
+                          y="3.5"
+                          text-anchor="middle"
+                          font-size="9.5"
+                          font-weight="600"
+                          fill={meta.colorVar}
+                        >
+                          {pillLabel}
+                        </text>
+                      </g>
+                    </g>
+                  );
+                })}
+              </g>
+
+              <!-- Event Nodes -->
+              <g id="graph-nodes">
+                {layout.nodes.map((node) => {
+                  const lines = wrapSvgLabel(node.title[locale], locale === 'zh' ? 23 : 25, 2);
+                  const strokePaint =
+                    node.track === 'global'
+                      ? 'var(--era-accent)'
+                      : node.track === 'cn'
+                        ? 'var(--era-accent-cn)'
+                        : 'url(#track-both-grad)';
+                  const accentColor =
+                    node.track === 'cn' ? 'var(--era-accent-cn)' : 'var(--era-accent)';
+                  const trackChip =
+                    node.track === 'global' ? 'GLOBAL' : node.track === 'cn' ? 'CN' : 'BOTH';
+                  const degreeTotal = node.inDegree + node.outDegree;
+
+                  return (
+                    <g
+                      class="graph-node"
+                      tabindex="0"
+                      role="button"
+                      aria-label={`${node.dateLabel} ${node.title[locale]}`}
+                      data-node-id={node.id}
+                      data-track={node.track}
+                      data-era={node.era}
+                    >
+                      <title>{`${node.dateLabel} · ${node.title[locale]}`}</title>
+
+                      <!-- Selection / Focus Halo -->
+                      <rect
+                        class="node-halo"
+                        x={node.rectX - 5}
+                        y={node.rectY - 5}
+                        width={node.width + 10}
+                        height={node.height + 10}
+                        rx="14"
+                        fill="none"
+                        stroke={strokePaint}
+                        stroke-width="2.5"
+                        opacity="0"
+                        filter="url(#node-glow)"
+                      />
+
+                      <!-- Card Surface -->
+                      <rect
+                        class="node-card"
+                        x={node.rectX}
+                        y={node.rectY}
+                        width={node.width}
+                        height={node.height}
+                        rx="10"
+                        fill="var(--era-surface)"
+                        stroke={strokePaint}
+                        stroke-width="1.6"
+                      />
+
+                      <!-- Left Track Accent Bar -->
+                      <rect
+                        x={node.rectX + 1}
+                        y={node.rectY + 8}
+                        width="4"
+                        height={node.height - 16}
+                        rx="2"
+                        fill={strokePaint}
+                      />
+
+                      <!-- Top Row: Date + Track Chip + Tier Dot -->
+                      <text
+                        x={node.rectX + 13}
+                        y={node.rectY + 21}
+                        font-size="10"
+                        font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+                        font-weight="700"
+                        fill={accentColor}
+                      >
+                        {node.dateStart}
+                      </text>
+
+                      <!-- Oral memory vs Primary fact indicator -->
+                      <circle
+                        cx={node.rectX + node.width - 58}
+                        cy={node.rectY + 17.5}
+                        r="3"
+                        fill={node.epistemic_tier === 'oral_memory' ? 'none' : accentColor}
+                        stroke={accentColor}
+                        stroke-width="1.4"
+                      />
+
+                      <!-- Track Badge -->
+                      <rect
+                        x={node.rectX + node.width - 50}
+                        y={node.rectY + 10}
+                        width="41"
+                        height="15"
+                        rx="4"
+                        fill="var(--era-surface-alt)"
+                        stroke={strokePaint}
+                        stroke-width="0.9"
+                      />
+                      <text
+                        x={node.rectX + node.width - 29.5}
+                        y={node.rectY + 20.5}
+                        text-anchor="middle"
+                        font-size="8.2"
+                        font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+                        font-weight="700"
+                        fill="var(--era-fg)"
+                      >
+                        {trackChip}
+                      </text>
+
+                      <!-- Event Title (up to 2 crisp wrapped lines) -->
+                      <text
+                        x={node.rectX + 13}
+                        y={lines.length === 1 ? node.rectY + 48 : node.rectY + 41}
+                        font-size="11.5"
+                        font-weight="650"
+                        fill="var(--era-fg)"
+                      >
+                        {lines.map((line, i) => (
+                          <tspan x={node.rectX + 13} dy={i === 0 ? '0' : '15.5'}>
+                            {line}
+                          </tspan>
+                        ))}
+                      </text>
+
+                      <!-- Bottom metadata line: layer + degree count -->
+                      <text
+                        x={node.rectX + 13}
+                        y={node.rectY + node.height - 8}
+                        font-size="9"
+                        font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+                        fill="var(--era-muted)"
+                      >
+                        {layerLabels[node.layer] ?? node.layer}
+                      </text>
+                      <text
+                        x={node.rectX + node.width - 10}
+                        y={node.rectY + node.height - 8}
+                        text-anchor="end"
+                        font-size="9"
+                        font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+                        fill="var(--era-muted)"
+                      >
+                        {`⇄ ${degreeTotal}`}
+                      </text>
+                    </g>
+                  );
+                })}
+              </g>
+            </g>
+          </svg>
+
+          <!-- Floating Edge Tooltip -->
+          <div
+            id="edge-tooltip"
+            class="pointer-events-none hidden absolute z-20 max-w-xs px-3 py-2 text-xs era-card shadow-lg"
+          >
+            <div id="edge-tooltip-kind" class="font-mono font-bold text-[11px]"></div>
+            <div id="edge-tooltip-pair" class="font-semibold mt-0.5 leading-snug"></div>
+            <div id="edge-tooltip-note" class="mt-1 leading-relaxed" style="color: var(--era-muted);"></div>
+          </div>
+
+          <!-- Bottom-left Interaction Hint -->
+          <div
+            class="pointer-events-none absolute left-3 bottom-3 px-2.5 py-1 text-[11px] font-mono era-surface-alt backdrop-blur-sm opacity-90"
+            style="color: var(--era-muted);"
+          >
+            {copy.canvasHint}
+          </div>
+        </div>
+      </div>
+
+      <!-- Bilingual Inspector Panel (Side on Desktop, Bottom on Mobile) -->
+      <aside
+        id="graph-inspector"
+        class="era-card p-4 sm:p-5 space-y-4 lg:max-h-[620px] lg:overflow-y-auto"
+        aria-live="polite"
+      >
+        <!-- Empty / Overview State -->
+        <div id="inspector-empty" class="space-y-4">
+          <div class="space-y-1.5">
+            <div class="text-xs font-mono" style="color: var(--era-accent);">
+              {copy.inspectorOverviewEyebrow}
+            </div>
+            <h2 class="era-font-head text-lg font-bold leading-snug">
+              {copy.inspectorOverviewTitle}
+            </h2>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--era-muted);">
+              {copy.inspectorOverviewDesc}
+            </p>
+          </div>
+
+          <!-- Legend -->
+          <div class="space-y-2 pt-2 border-t" style="border-color: var(--era-border);">
+            <h3 class="text-xs font-mono uppercase tracking-wider" style="color: var(--era-muted);">
+              {copy.legendHeading}
+            </h3>
+            <div class="space-y-1.5">
+              {CORE_RELATION_KINDS.map((kind) => {
+                const meta = RELATION_META[kind];
+                return (
+                  <button
+                    type="button"
+                    data-legend-rel={kind}
+                    class="w-full text-left era-surface-alt px-2.5 py-2 flex items-start gap-2.5 hover:brightness-110 transition cursor-pointer"
+                  >
+                    <span
+                      class="inline-block w-3 h-3 rounded-full mt-0.5 shrink-0"
+                      style={`background: ${meta.colorVar};`}
+                    />
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold flex items-center gap-1.5">
+                        <span>{meta.label[locale]}</span>
+                        <span class="font-mono text-[10px] opacity-65">{kind}</span>
+                      </div>
+                      <div class="text-[11px] leading-snug" style="color: var(--era-muted);">
+                        {meta.desc[locale]}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <!-- Quick Hubs -->
+          <div class="space-y-2 pt-2 border-t" style="border-color: var(--era-border);">
+            <h3 class="text-xs font-mono uppercase tracking-wider" style="color: var(--era-muted);">
+              {copy.quickJumpHeading}
+            </h3>
+            <div class="flex flex-wrap gap-1.5">
+              {quickHubNodes.map((hub) => (
+                <button
+                  type="button"
+                  data-select-node={hub.id}
+                  class="era-btn text-xs px-2.5 py-1 cursor-pointer text-left"
+                >
+                  <span class="font-mono opacity-75 mr-1">{hub.dateStart.slice(0, 4)}</span>
+                  <span>{hub.title[locale].slice(0, locale === 'zh' ? 10 : 18)}{hub.title[locale].length > (locale === 'zh' ? 10 : 18) ? '…' : ''}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Selected Node Details -->
+        <div id="inspector-detail" class="hidden space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+              <span id="ins-era" class="px-2 py-0.5 era-surface-alt font-bold"></span>
+              <span id="ins-track" class="px-2 py-0.5"></span>
+              <span id="ins-tier" class="px-2 py-0.5 border border-current opacity-85"></span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button
+                id="btn-focus-node"
+                type="button"
+                class="era-btn text-[11px] px-2 py-0.5 cursor-pointer font-mono"
+              >
+                {copy.focusInGraph}
+              </button>
+              <button
+                id="btn-clear-node"
+                type="button"
+                class="era-btn text-[11px] px-2 py-0.5 cursor-pointer font-mono"
+                title={copy.clearSelection}
+              >
+                ×
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div id="ins-date-layer" class="text-xs font-mono" style="color: var(--era-accent);"></div>
+            <h2 id="ins-title" class="era-font-head text-lg font-bold leading-snug"></h2>
+            <div id="ins-alt-title" class="text-xs font-mono" style="color: var(--era-muted);"></div>
+          </div>
+
+          <p id="ins-summary" class="text-xs sm:text-sm leading-relaxed" style="color: var(--era-muted);"></p>
+
+          <div>
+            <a
+              id="ins-entry-link"
+              href={`/${locale}/`}
+              class="era-btn era-btn-active w-full block text-center text-xs sm:text-sm px-3.5 py-2 no-underline"
+            >
+              {copy.openEntryCta}
+            </a>
+          </div>
+
+          <!-- Outgoing Relations -->
+          <div class="space-y-2 pt-3 border-t" style="border-color: var(--era-border);">
+            <div class="flex items-center justify-between text-xs font-mono" style="color: var(--era-muted);">
+              <span>{copy.outgoingHeading}</span>
+              <span id="ins-out-count">0</span>
+            </div>
+            <div id="ins-outgoing-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Incoming Relations -->
+          <div class="space-y-2 pt-3 border-t" style="border-color: var(--era-border);">
+            <div class="flex items-center justify-between text-xs font-mono" style="color: var(--era-muted);">
+              <span>{copy.incomingHeading}</span>
+              <span id="ins-in-count">0</span>
+            </div>
+            <div id="ins-incoming-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Curator & Artifact Footer -->
+          <div
+            class="pt-3 border-t text-[11px] font-mono space-y-1"
+            style="border-color: var(--era-border); color: var(--era-muted);"
+          >
+            <div id="ins-curators"></div>
+            <div id="ins-artifacts"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <style>
+    .graph-scope {
+      --rel-built_on: #34d399;
+      --rel-localized_as: #fbbf24;
+      --rel-influenced: #38bdf8;
+      --rel-replaced: #fb7185;
+      --rel-diverged_from: #c084fc;
+      --rel-lagged_echo: #2dd4bf;
+      --rel-default: #94a3b8;
+    }
+
+    :global(#app[data-era="reader"]) .graph-scope {
+      --rel-built_on: #059669;
+      --rel-localized_as: #b45309;
+      --rel-influenced: #0284c7;
+      --rel-replaced: #e11d48;
+      --rel-diverged_from: #7c3aed;
+      --rel-lagged_echo: #0f766e;
+      --rel-default: #475569;
+    }
+
+    .graph-canvas-shell:hover {
+      transform: none;
+    }
+
+    .graph-node {
+      cursor: pointer;
+      outline: none;
+      transition: opacity 200ms ease;
+    }
+
+    .graph-node .node-card {
+      transition: stroke-width 160ms ease, filter 160ms ease;
+    }
+
+    .graph-node:hover .node-halo,
+    .graph-node:focus-visible .node-halo {
+      opacity: 0.65;
+    }
+
+    .graph-node.is-selected .node-halo {
+      opacity: 1;
+    }
+
+    .graph-node.is-selected .node-card {
+      stroke-width: 2.6;
+    }
+
+    .graph-node.is-neighbor .node-card {
+      stroke-width: 2.2;
+    }
+
+    .graph-node.is-dimmed {
+      opacity: 0.16;
+    }
+
+    .graph-node.is-filtered-out {
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    .graph-edge {
+      cursor: pointer;
+      transition: opacity 200ms ease;
+    }
+
+    .graph-edge .edge-line {
+      opacity: 0.72;
+      transition: opacity 180ms ease, stroke-width 180ms ease;
+    }
+
+    .graph-edge .edge-label-pill {
+      opacity: 0;
+      transition: opacity 180ms ease;
+    }
+
+    .graph-edge:hover .edge-line,
+    .graph-edge.is-highlighted .edge-line {
+      opacity: 1;
+      stroke-width: 3;
+    }
+
+    .graph-edge:hover .edge-label-pill,
+    .graph-edge.is-highlighted .edge-label-pill {
+      opacity: 1;
+    }
+
+    .graph-edge.is-dimmed {
+      opacity: 0.1;
+    }
+
+    .graph-edge.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <script is:inline define:vars={{ clientGraphData }}>
+    (() => {
+      const svg = document.getElementById('lineage-svg');
+      const stage = document.getElementById('graph-stage');
+      const viewport = document.getElementById('graph-viewport');
+      const zoomReadout = document.getElementById('zoom-readout');
+      const liveStats = document.getElementById('graph-live-stats');
+      const edgeTooltip = document.getElementById('edge-tooltip');
+      const edgeTooltipKind = document.getElementById('edge-tooltip-kind');
+      const edgeTooltipPair = document.getElementById('edge-tooltip-pair');
+      const edgeTooltipNote = document.getElementById('edge-tooltip-note');
+
+      const inspectorEmpty = document.getElementById('inspector-empty');
+      const inspectorDetail = document.getElementById('inspector-detail');
+
+      if (!svg || !stage || !viewport) return;
+
+      const nodeById = new Map(clientGraphData.nodes.map((n) => [n.id, n]));
+      const edgeById = new Map(clientGraphData.edges.map((e) => [e.id, e]));
+      const nodeEls = Array.from(svg.querySelectorAll('.graph-node'));
+      const edgeEls = Array.from(svg.querySelectorAll('.graph-edge'));
+
+      let trackFilter = 'all';
+      let relFilter = 'all';
+      let selectedId = null;
+
+      // Camera transform in SVG viewBox coordinates
+      const MIN_SCALE = 0.55;
+      const MAX_SCALE = 2.6;
+      const cam = { x: 0, y: 0, scale: 1 };
+
+      const applyCamera = () => {
+        viewport.setAttribute(
+          'transform',
+          `translate(${cam.x.toFixed(1)}, ${cam.y.toFixed(1)}) scale(${cam.scale.toFixed(3)})`
+        );
+        if (zoomReadout) {
+          zoomReadout.textContent = `${Math.round(cam.scale * 100)}%`;
+        }
+      };
+
+      const clientToSvgPoint = (clientX, clientY) => {
+        const ctm = svg.getScreenCTM();
+        if (ctm) {
+          const pt = svg.createSVGPoint();
+          pt.x = clientX;
+          pt.y = clientY;
+          const res = pt.matrixTransform(ctm.inverse());
+          return { x: res.x, y: res.y };
+        }
+        const rect = svg.getBoundingClientRect();
+        return {
+          x: ((clientX - rect.left) / Math.max(rect.width, 1)) * clientGraphData.width,
+          y: ((clientY - rect.top) / Math.max(rect.height, 1)) * clientGraphData.height,
+        };
+      };
+
+      const zoomAtPoint = (nextScale, svgX, svgY) => {
+        const clamped = Math.max(MIN_SCALE, Math.min(MAX_SCALE, nextScale));
+        const ratio = clamped / cam.scale;
+        cam.x = svgX - (svgX - cam.x) * ratio;
+        cam.y = svgY - (svgY - cam.y) * ratio;
+        cam.scale = clamped;
+        applyCamera();
+      };
+
+      const resetCamera = () => {
+        cam.x = 0;
+        cam.y = 0;
+        cam.scale = 1;
+        applyCamera();
+      };
+
+      const focusNodeInCamera = (nodeId) => {
+        const node = nodeById.get(nodeId);
+        if (!node) return;
+        const targetScale = Math.max(cam.scale, 1.18);
+        cam.scale = Math.min(MAX_SCALE, targetScale);
+        cam.x = clientGraphData.width / 2 - node.x * cam.scale;
+        cam.y = clientGraphData.height / 2 - node.y * cam.scale;
+        applyCamera();
+      };
+
+      // Pan via pointer drag with click-vs-drag disambiguation
+      let dragging = false;
+      let dragMoved = false;
+      let dragStartClient = { x: 0, y: 0 };
+      let dragStartSvg = { x: 0, y: 0 };
+      let dragStartCam = { x: 0, y: 0 };
+
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        dragging = true;
+        dragMoved = false;
+        dragStartClient = { x: e.clientX, y: e.clientY };
+        dragStartSvg = clientToSvgPoint(e.clientX, e.clientY);
+        dragStartCam = { x: cam.x, y: cam.y };
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dist = Math.hypot(e.clientX - dragStartClient.x, e.clientY - dragStartClient.y);
+        if (dist >= 5) dragMoved = true;
+        if (!dragMoved) return;
+        const curSvg = clientToSvgPoint(e.clientX, e.clientY);
+        cam.x = dragStartCam.x + (curSvg.x - dragStartSvg.x);
+        cam.y = dragStartCam.y + (curSvg.y - dragStartSvg.y);
+        applyCamera();
+      });
+
+      window.addEventListener('pointerup', () => {
+        dragging = false;
+      });
+
+      // Wheel zoom anchored at cursor
+      stage.addEventListener(
+        'wheel',
+        (e) => {
+          e.preventDefault();
+          const pt = clientToSvgPoint(e.clientX, e.clientY);
+          const factor = e.deltaY < 0 ? 1.14 : 1 / 1.14;
+          zoomAtPoint(cam.scale * factor, pt.x, pt.y);
+        },
+        { passive: false }
+      );
+
+      // Zoom buttons
+      document.getElementById('btn-zoom-in')?.addEventListener('click', () => {
+        zoomAtPoint(cam.scale * 1.22, clientGraphData.width / 2, clientGraphData.height / 2);
+      });
+      document.getElementById('btn-zoom-out')?.addEventListener('click', () => {
+        zoomAtPoint(cam.scale / 1.22, clientGraphData.width / 2, clientGraphData.height / 2);
+      });
+      document.getElementById('btn-zoom-reset')?.addEventListener('click', resetCamera);
+
+      // Helper to check whether a node matches active track filter
+      const matchesTrack = (track) =>
+        trackFilter === 'all' || track === trackFilter || track === 'both';
+
+      const updateGraphState = () => {
+        // 1. Determine track-visible nodes and filter-visible edges
+        const trackVisibleNodeIds = new Set();
+        for (const n of clientGraphData.nodes) {
+          if (matchesTrack(n.track)) trackVisibleNodeIds.add(n.id);
+        }
+
+        const visibleEdgeIds = new Set();
+        const relActiveNodeIds = new Set();
+
+        for (const e of clientGraphData.edges) {
+          const endpointsOk = trackVisibleNodeIds.has(e.source) && trackVisibleNodeIds.has(e.target);
+          const kindOk = relFilter === 'all' || e.kind === relFilter;
+          if (endpointsOk && kindOk) {
+            visibleEdgeIds.add(e.id);
+            relActiveNodeIds.add(e.source);
+            relActiveNodeIds.add(e.target);
+          }
+        }
+
+        // If a specific relation kind is active, only nodes touched by those edges stay bright
+        const activeNodeIds =
+          relFilter === 'all' ? trackVisibleNodeIds : relActiveNodeIds;
+
+        // 2. If a node is selected, compute its upstream/downstream neighborhood
+        const neighborNodeIds = new Set();
+        const highlightedEdgeIds = new Set();
+        if (selectedId && nodeById.has(selectedId)) {
+          neighborNodeIds.add(selectedId);
+          for (const e of clientGraphData.edges) {
+            if (!visibleEdgeIds.has(e.id)) continue;
+            if (e.source === selectedId || e.target === selectedId) {
+              highlightedEdgeIds.add(e.id);
+              neighborNodeIds.add(e.source);
+              neighborNodeIds.add(e.target);
+            }
+          }
+        }
+
+        // 3. Apply classes to node elements
+        for (const el of nodeEls) {
+          const id = el.dataset.nodeId;
+          const inTrack = trackVisibleNodeIds.has(id);
+          const inRel = activeNodeIds.has(id);
+          const isSelected = selectedId === id;
+          const isNeighbor = Boolean(selectedId && !isSelected && neighborNodeIds.has(id));
+
+          el.classList.toggle('is-filtered-out', !inTrack);
+          el.classList.toggle('is-selected', isSelected);
+          el.classList.toggle('is-neighbor', isNeighbor);
+
+          const shouldDim =
+            inTrack &&
+            ((selectedId && !neighborNodeIds.has(id)) || (!selectedId && !inRel));
+          el.classList.toggle('is-dimmed', Boolean(shouldDim));
+        }
+
+        // 4. Apply classes to edge elements
+        for (const el of edgeEls) {
+          const id = el.dataset.edgeId;
+          const isVisible = visibleEdgeIds.has(id);
+          const isHighlighted = highlightedEdgeIds.has(id);
+
+          el.classList.toggle('is-hidden', !isVisible);
+          el.classList.toggle('is-highlighted', isHighlighted);
+          el.classList.toggle('is-dimmed', Boolean(isVisible && selectedId && !isHighlighted));
+        }
+
+        // 5. Update live stats readout
+        if (liveStats) {
+          const shownNodes = activeNodeIds.size;
+          const shownEdges = visibleEdgeIds.size;
+          liveStats.textContent = `${shownNodes}/${clientGraphData.nodes.length} ${clientGraphData.copy.showingNodes} · ${shownEdges}/${clientGraphData.edges.length} ${clientGraphData.copy.showingEdges}`;
+        }
+      };
+
+      const renderRelationRow = (relEdge, direction) => {
+        const otherId = direction === 'out' ? relEdge.target : relEdge.source;
+        const other = nodeById.get(otherId);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className =
+          'w-full text-left era-surface-alt p-2.5 space-y-1 hover:brightness-110 transition cursor-pointer block';
+
+        const topRow = document.createElement('div');
+        topRow.className = 'flex items-center justify-between gap-2 text-[11px] font-mono';
+
+        const kindPill = document.createElement('span');
+        kindPill.className = 'inline-flex items-center gap-1.5 font-bold';
+        kindPill.style.color = `var(--rel-${relEdge.kind}, var(--rel-default))`;
+        kindPill.textContent = `${direction === 'out' ? '→' : '←'} ${clientGraphData.relationLabels[relEdge.kind] || relEdge.kind}`;
+
+        const yearSpan = document.createElement('span');
+        yearSpan.style.color = 'var(--era-muted)';
+        yearSpan.textContent = other ? other.dateLabel.slice(0, 4) : '';
+
+        topRow.appendChild(kindPill);
+        topRow.appendChild(yearSpan);
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'text-xs font-bold leading-snug';
+        titleEl.textContent = other ? other.title : otherId;
+
+        const noteEl = document.createElement('div');
+        noteEl.className = 'text-[11px] leading-relaxed';
+        noteEl.style.color = 'var(--era-muted)';
+        noteEl.textContent = relEdge.note;
+
+        btn.appendChild(topRow);
+        btn.appendChild(titleEl);
+        btn.appendChild(noteEl);
+
+        btn.addEventListener('click', () => {
+          selectNode(otherId, true);
+        });
+
+        return btn;
+      };
+
+      const renderInspector = () => {
+        if (!selectedId || !nodeById.has(selectedId)) {
+          inspectorEmpty?.classList.remove('hidden');
+          inspectorDetail?.classList.add('hidden');
+          return;
+        }
+
+        const node = nodeById.get(selectedId);
+        inspectorEmpty?.classList.add('hidden');
+        inspectorDetail?.classList.remove('hidden');
+
+        const insEra = document.getElementById('ins-era');
+        const insTrack = document.getElementById('ins-track');
+        const insTier = document.getElementById('ins-tier');
+        const insDateLayer = document.getElementById('ins-date-layer');
+        const insTitle = document.getElementById('ins-title');
+        const insAltTitle = document.getElementById('ins-alt-title');
+        const insSummary = document.getElementById('ins-summary');
+        const insEntryLink = document.getElementById('ins-entry-link');
+        const insOutCount = document.getElementById('ins-out-count');
+        const insInCount = document.getElementById('ins-in-count');
+        const insOutgoingList = document.getElementById('ins-outgoing-list');
+        const insIncomingList = document.getElementById('ins-incoming-list');
+        const insCurators = document.getElementById('ins-curators');
+        const insArtifacts = document.getElementById('ins-artifacts');
+
+        if (insEra) insEra.textContent = `ERA 0${node.eraIndex} · ${node.eraSpan}`;
+        if (insTrack) {
+          insTrack.className =
+            node.track === 'cn' ? 'era-badge-cn px-2 py-0.5' : 'era-badge-global px-2 py-0.5';
+          insTrack.textContent =
+            node.track === 'global'
+              ? clientGraphData.copy.trackBadgeGlobal
+              : node.track === 'cn'
+                ? clientGraphData.copy.trackBadgeCn
+                : clientGraphData.copy.trackBadgeBoth;
+        }
+        if (insTier) {
+          insTier.textContent =
+            node.epistemic_tier === 'oral_memory'
+              ? clientGraphData.copy.oralBadge
+              : clientGraphData.copy.primaryBadge;
+        }
+        if (insDateLayer) {
+          insDateLayer.textContent = `${node.dateLabel} · ${node.layerLabel} · [${node.domain}]`;
+        }
+        if (insTitle) insTitle.textContent = node.title;
+        if (insAltTitle) insAltTitle.textContent = node.altTitle;
+        if (insSummary) insSummary.textContent = node.summary;
+        if (insEntryLink) insEntryLink.setAttribute('href', node.href);
+
+        const outgoing = clientGraphData.edges.filter((e) => e.source === node.id);
+        const incoming = clientGraphData.edges.filter((e) => e.target === node.id);
+
+        if (insOutCount) insOutCount.textContent = String(outgoing.length);
+        if (insInCount) insInCount.textContent = String(incoming.length);
+
+        if (insOutgoingList) {
+          insOutgoingList.innerHTML = '';
+          if (outgoing.length === 0) {
+            const p = document.createElement('p');
+            p.className = 'text-xs opacity-65';
+            p.textContent = clientGraphData.copy.noRelations;
+            insOutgoingList.appendChild(p);
+          } else {
+            outgoing.forEach((e) => insOutgoingList.appendChild(renderRelationRow(e, 'out')));
+          }
+        }
+
+        if (insIncomingList) {
+          insIncomingList.innerHTML = '';
+          if (incoming.length === 0) {
+            const p = document.createElement('p');
+            p.className = 'text-xs opacity-65';
+            p.textContent = clientGraphData.copy.noRelations;
+            insIncomingList.appendChild(p);
+          } else {
+            incoming.forEach((e) => insIncomingList.appendChild(renderRelationRow(e, 'in')));
+          }
+        }
+
+        if (insCurators) {
+          insCurators.textContent = `${clientGraphData.copy.curatorsLabel}: ${node.curators.join(', ')}`;
+        }
+        if (insArtifacts) {
+          insArtifacts.textContent = `${clientGraphData.copy.artifactsLabel}: ${node.artifactCount} SHA-256`;
+        }
+      };
+
+      const selectNode = (id, shouldFocus = false) => {
+        selectedId = id;
+        // If user clicked a node that was filtered out by track/rel, relax filter so it's visible
+        if (id && nodeById.has(id)) {
+          const n = nodeById.get(id);
+          if (!matchesTrack(n.track)) {
+            setTrackFilter('all');
+          }
+        }
+        updateGraphState();
+        renderInspector();
+        if (shouldFocus && id) {
+          focusNodeInCamera(id);
+        }
+      };
+
+      // Filter button sync helpers
+      const setTrackFilter = (value) => {
+        trackFilter = value;
+        document.querySelectorAll('.graph-track-btn').forEach((btn) => {
+          btn.classList.toggle('era-btn-active', btn.dataset.graphTrack === value);
+        });
+        updateGraphState();
+      };
+
+      const setRelFilter = (value) => {
+        relFilter = value;
+        document.querySelectorAll('.graph-rel-btn').forEach((btn) => {
+          btn.classList.toggle('era-btn-active', btn.dataset.graphRel === value);
+        });
+        updateGraphState();
+      };
+
+      document.querySelectorAll('.graph-track-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setTrackFilter(btn.dataset.graphTrack || 'all'));
+      });
+
+      document.querySelectorAll('.graph-rel-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setRelFilter(btn.dataset.graphRel || 'all'));
+      });
+
+      document.querySelectorAll('[data-legend-rel]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const kind = btn.dataset.legendRel || 'all';
+          setRelFilter(relFilter === kind ? 'all' : kind);
+        });
+      });
+
+      document.querySelectorAll('[data-select-node]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.selectNode;
+          if (id) selectNode(id, true);
+        });
+      });
+
+      document.getElementById('btn-clear-node')?.addEventListener('click', () => selectNode(null));
+      document.getElementById('btn-focus-node')?.addEventListener('click', () => {
+        if (selectedId) focusNodeInCamera(selectedId);
+      });
+
+      // Node click & keyboard selection
+      nodeEls.forEach((el) => {
+        el.addEventListener('click', (e) => {
+          if (dragMoved) return;
+          e.stopPropagation();
+          const id = el.dataset.nodeId;
+          if (id) selectNode(selectedId === id ? null : id, false);
+        });
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const id = el.dataset.nodeId;
+            if (id) selectNode(id, false);
+          }
+        });
+      });
+
+      // Clicking empty canvas clears selection
+      svg.addEventListener('click', (e) => {
+        if (dragMoved) return;
+        if (e.target === svg || e.target?.id === 'graph-bg-hit') {
+          selectNode(null);
+        }
+      });
+
+      // Edge hover tooltip & click-to-inspect
+      edgeEls.forEach((el) => {
+        const edge = edgeById.get(el.dataset.edgeId);
+        if (!edge) return;
+
+        el.addEventListener('pointerenter', (e) => {
+          if (!edgeTooltip || el.classList.contains('is-hidden')) return;
+          const src = nodeById.get(edge.source);
+          const tgt = nodeById.get(edge.target);
+          if (edgeTooltipKind) {
+            edgeTooltipKind.style.color = `var(--rel-${edge.kind}, var(--rel-default))`;
+            edgeTooltipKind.textContent = `${clientGraphData.relationLabels[edge.kind] || edge.kind} (${edge.kind})`;
+          }
+          if (edgeTooltipPair) {
+            edgeTooltipPair.textContent = `${src?.dateLabel.slice(0, 4) ?? ''} ${src?.title ?? edge.source} → ${tgt?.dateLabel.slice(0, 4) ?? ''} ${tgt?.title ?? edge.target}`;
+          }
+          if (edgeTooltipNote) {
+            edgeTooltipNote.textContent = edge.note;
+          }
+          edgeTooltip.classList.remove('hidden');
+          positionTooltip(e);
+        });
+
+        el.addEventListener('pointermove', (e) => {
+          if (!edgeTooltip || edgeTooltip.classList.contains('hidden')) return;
+          positionTooltip(e);
+        });
+
+        el.addEventListener('pointerleave', () => {
+          edgeTooltip?.classList.add('hidden');
+        });
+
+        el.addEventListener('click', (e) => {
+          if (dragMoved) return;
+          e.stopPropagation();
+          selectNode(edge.target, false);
+        });
+      });
+
+      const positionTooltip = (e) => {
+        if (!edgeTooltip) return;
+        const rect = stage.getBoundingClientRect();
+        const x = e.clientX - rect.left + 14;
+        const y = e.clientY - rect.top + 14;
+        const maxX = Math.max(12, rect.width - edgeTooltip.offsetWidth - 12);
+        const maxY = Math.max(12, rect.height - edgeTooltip.offsetHeight - 12);
+        edgeTooltip.style.left = `${Math.min(x, maxX)}px`;
+        edgeTooltip.style.top = `${Math.min(y, maxY)}px`;
+      };
+
+      // Keyboard Escape clears selection
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && selectedId) {
+          selectNode(null);
+        }
+      });
+
+      // Optional URL ?node=evt-... deep link support
+      const params = new URLSearchParams(window.location.search);
+      const initialNode = params.get('node');
+      if (initialNode && nodeById.has(initialNode)) {
+        selectNode(initialNode, true);
+      } else {
+        updateGraphState();
+        applyCamera();
+      }
+    })();
+  </script>
+</BaseLayout>

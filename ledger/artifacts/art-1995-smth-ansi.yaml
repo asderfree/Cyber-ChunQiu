@@ -1,0 +1,18 @@
+id: art-1995-smth-ansi
+title:
+  zh: 水木清华早期 Telnet ANSI 进站欢迎画面复刻
+  en: Early Shuimu Tsinghua Telnet ANSI Welcome Screen Replica
+kind: telnet_ansi
+original_url: https://www.newsmth.net/
+wayback_url: https://web.archive.org/web/19980101000000/http://bbs.tsinghua.edu.cn/
+r2_mirror: r2://chronicle-artifacts/1995/smth-welcome.ans
+ipfs_cid: bafybeig1995smthansi000004
+captured_at: 2026-01-15
+preview: |-
+  +----------------------------------------------+
+  |   欢迎光临  水木清华站  (bbs.tsinghua.edu.cn) |
+  |   [1995-08-08]  在线人数: 42  今日十大:      |
+  |   1. 校园网连上国际出口了！  2. Linux 0.99   |
+  +----------------------------------------------+
+  请输入代号 (输入 guest 参观): _
+sha256: d72245eec51c641d8acb960815d3960394a74f312b4fe088bad274038e1b9849

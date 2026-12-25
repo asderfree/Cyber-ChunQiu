@@ -1,0 +1,16 @@
+id: art-1993-cern-public-domain
+title:
+  zh: CERN 万维网软件进入公有领域声明（1993-04-30）
+  en: CERN Statement Putting WWW in the Public Domain (Apr 30, 1993)
+kind: web_snapshot
+original_url: https://cds.cern.ch/record/1164399
+wayback_url: https://web.archive.org/web/20230430000000/https://cds.cern.ch/record/1164399
+r2_mirror: r2://chronicle-artifacts/1993/cern-public-domain.wacz
+ipfs_cid: bafybeig1993cernwwwdoc0003
+captured_at: 2026-01-15
+preview: |-
+  CERN relinquishes all intellectual property rights to this code,
+  both source and binary form and permission is granted for
+  anyone to use, duplicate, modify and redistribute it.
+  -- Geneva, 30 April 1993
+sha256: 34980495632dd914c0338d8c0f4f6de1b98089b3a938249c6fea10130aed18be

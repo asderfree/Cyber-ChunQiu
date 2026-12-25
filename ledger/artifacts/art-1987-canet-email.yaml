@@ -1,0 +1,18 @@
+id: art-1987-canet-email
+title:
+  zh: CANET 中国第一封越洋电子邮件原文（1987-09-20）
+  en: CANET First Email from China to Germany (Sep 20, 1987)
+kind: log_excerpt
+original_url: https://www.cnnic.net.cn/
+wayback_url: https://web.archive.org/web/20230101000000/https://www.cnnic.net.cn/
+r2_mirror: r2://chronicle-artifacts/1987/canet-first-email.txt
+ipfs_cid: bafybeig1987canetemail0002
+captured_at: 2026-01-15
+preview: |-
+  From: ICA Beijing <canet@bjn.cn>
+  To: University of Karlsruhe, Germany
+  Date: Sun, 20 Sep 1987 20:55:00 +0800
+
+  "Across the Great Wall we can reach every corner in the world."
+  “越过长城，走向世界”
+sha256: d70ff574c8ae3790df51932bfb92fbd2a95d193856a1945324ba7ca01c175585

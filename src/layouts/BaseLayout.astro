@@ -1,0 +1,181 @@
+---
+import '../styles/era-tokens.css';
+import { ERAS, UI_TEXT, getAltLocale, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description?: string;
+  initialEra?: string;
+  altPath: string;
+  activeNav?: 'timeline' | 'graph' | 'entities' | 'chronicles' | 'search' | 'governance';
+}
+
+const {
+  locale,
+  title,
+  description = UI_TEXT[locale].siteSubtitle,
+  initialEra = '1969-crt',
+  altPath,
+  activeNav = 'timeline',
+} = Astro.props;
+
+const t = UI_TEXT[locale];
+const altLocale = getAltLocale(locale);
+const initialEraMeta = ERAS.find((e) => e.id === initialEra) ?? ERAS[0];
+const shouldIndexPage = activeNav !== 'search';
+
+const navItems: Array<{ id: NonNullable<Props['activeNav']>; href: string; label: string }> = [
+  { id: 'timeline', href: `/${locale}/`, label: t.navTimeline },
+  { id: 'graph', href: `/${locale}/graph/`, label: t.navGraph },
+  { id: 'entities', href: `/${locale}/entities/`, label: t.navEntities },
+  { id: 'chronicles', href: `/${locale}/chronicles/`, label: t.navChronicles },
+  { id: 'search', href: `/${locale}/search/`, label: t.navSearch },
+  { id: 'governance', href: `/${locale}/governance/`, label: t.navGovernance },
+];
+---
+
+<!DOCTYPE html>
+<html lang={locale === 'zh' ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="alternate" hreflang={altLocale} href={altPath} />
+  </head>
+  <body class="p-0 m-0 antialiased">
+    <div id="app" data-era={initialEra} data-initial-era={initialEra} class="era-bg-layer">
+      <div class="crt-overlay" aria-hidden="true"></div>
+
+      <header class="era-chrome sticky top-0 z-40" data-pagefind-ignore>
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <a href={`/${locale}/`} class="flex items-center gap-2.5 min-w-0 no-underline text-current">
+              <span id="era-icon" class="text-sm font-mono font-bold px-2 py-0.5 border border-current shrink-0">
+                {initialEraMeta.icon}
+              </span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="era-font-head font-bold text-sm sm:text-base truncate">{t.siteTitle}</span>
+                  <span class="hidden sm:inline-block text-xs opacity-75 font-mono">M1</span>
+                </div>
+                <div id="era-address-bar" class="text-xs font-mono opacity-80 truncate">
+                  {initialEraMeta.address}
+                </div>
+              </div>
+            </a>
+
+            <div class="flex items-center gap-1.5 shrink-0 text-xs">
+              <nav
+                aria-label={locale === 'zh' ? '主导航' : 'Primary navigation'}
+                class="hidden lg:flex items-center gap-1"
+              >
+                {navItems.map((item) => (
+                  <a
+                    href={item.href}
+                    aria-current={activeNav === item.id ? 'page' : undefined}
+                    class:list={[
+                      'era-btn px-2 py-1.5 no-underline whitespace-nowrap',
+                      activeNav === item.id && 'era-btn-active',
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+
+              <button
+                id="btn-reader-mode"
+                type="button"
+                class="era-btn px-2.5 py-1.5 cursor-pointer whitespace-nowrap"
+                data-label-on={t.readerModeOn}
+                data-label-off={t.readerModeOff}
+              >
+                {t.readerModeOff}
+              </button>
+              <a
+                href={altPath}
+                class="era-btn px-2.5 py-1.5 font-mono font-bold no-underline whitespace-nowrap"
+                title={locale === 'zh' ? 'Switch to English' : '切换至中文'}
+              >
+                {locale === 'zh' ? 'EN' : '中文'}
+              </a>
+            </div>
+          </div>
+
+          <nav
+            aria-label={locale === 'zh' ? '移动端导航' : 'Mobile navigation'}
+            class="lg:hidden flex items-center gap-1.5 overflow-x-auto max-w-full mt-2 pt-2 border-t border-current/20 text-xs"
+          >
+            {navItems.map((item) => (
+              <a
+                href={item.href}
+                aria-current={activeNav === item.id ? 'page' : undefined}
+                class:list={[
+                  'era-btn px-2.5 py-1 no-underline whitespace-nowrap shrink-0',
+                  activeNav === item.id && 'era-btn-active',
+                ]}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <slot name="subbar" />
+        </div>
+      </header>
+
+      <main
+        class="max-w-6xl mx-auto px-3 sm:px-6 pb-20"
+        data-pagefind-body={shouldIndexPage ? '' : undefined}
+        data-pagefind-filter={shouldIndexPage ? `lang:${locale}` : undefined}
+      >
+        <slot />
+      </main>
+
+      <footer class="max-w-6xl mx-auto px-3 sm:px-6 pb-12" data-pagefind-ignore>
+        <div class="era-card p-5 text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="font-mono font-bold">{t.siteTitle}</div>
+            <div style="color: var(--era-muted);">{t.footerLicense}</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 font-mono shrink-0">
+            <a href="/archive/chronicle-bundle.json" class="era-btn px-2.5 py-1 no-underline">
+              {t.navArchiveJson} (.json)
+            </a>
+            <a href={`/${locale}/governance/`} class="era-btn px-2.5 py-1 no-underline">
+              curators.yaml
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script is:inline>
+      (() => {
+        const app = document.getElementById('app');
+        const btnReader = document.getElementById('btn-reader-mode');
+        if (!app || !btnReader) return;
+
+        let readerOn = false;
+        const syncReader = () => {
+          btnReader.classList.toggle('era-btn-active', readerOn);
+          btnReader.textContent = readerOn ? btnReader.dataset.labelOn : btnReader.dataset.labelOff;
+          if (readerOn) {
+            app.setAttribute('data-era', 'reader');
+          } else {
+            const restore = app.dataset.currentEra || app.dataset.initialEra || '1969-crt';
+            app.setAttribute('data-era', restore);
+          }
+          window.dispatchEvent(new CustomEvent('chronicle:readerchange', { detail: { readerOn } }));
+        };
+
+        btnReader.addEventListener('click', () => {
+          readerOn = !readerOn;
+          syncReader();
+        });
+      })();
+    </script>
+  </body>
+</html>

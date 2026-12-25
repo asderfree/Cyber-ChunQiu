@@ -1,0 +1,1 @@
+Barely half a century old, the Internet may be the fastest-forgetting medium humanity has ever built. Chronicle of the Net itself embodies this counter-movement: plain-text Git records, enforced anti-link-rot snapshots, transparent domain curators, and forkable mirrors.
