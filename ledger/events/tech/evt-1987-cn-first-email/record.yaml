@@ -1,0 +1,28 @@
+id: evt-1987-cn-first-email
+domain: tech
+date:
+  start: 1987-09-20
+  precision: day
+era: 1969-crt
+track: cn
+layer: protocol
+epistemic_tier: primary_fact
+title:
+  zh: “越过长城，走向世界”：中国第一封电子邮件
+  en: '"Across the Great Wall": China Sends Its First Email'
+summary:
+  zh: 北京计算机应用技术研究所向德国卡尔斯鲁厄大学发出中英双语邮件，推开了中国与全球计算机网络互联的第一道门缝。
+  en: The Institute for Computer Application in Beijing transmitted a bilingual
+    email to the University of Karlsruhe, marking China's inaugural message into
+    the global computer network.
+relations:
+  - target: evt-1995-shuimu-bbs
+    kind: built_on
+    note:
+      zh: 科研联网前奏 → 1994 专线与高校 BBS 爆发
+      en: Academic link precursor → 1994 TCP/IP line & campus BBS era
+artifacts:
+  - art-1987-canet-email
+curators_signed:
+  - "@curator-tech"
+  - "@curator-editorial"

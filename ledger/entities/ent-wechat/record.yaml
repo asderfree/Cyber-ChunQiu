@@ -5,20 +5,22 @@ name:
   en: WeChat (微信)
 summary:
   zh: 2011 年发布的移动社交与超级 App 生态，整合语音消息、朋友圈、公众号、移动支付与小程序，塑造了独立于开放移动 Web 的中国移动互联网范式。
-  en: Launched in 2011, the mobile super-app uniting voice messaging, Moments, Official Accounts, payments, and Mini Programs—forging a closed ecosystem paradigm distinct from the open mobile web.
+  en: Launched in 2011, the mobile super-app uniting voice messaging, Moments,
+    Official Accounts, payments, and Mini Programs—forging a closed ecosystem
+    paradigm distinct from the open mobile web.
 aliases:
-  - "微信"
-  - "Weixin"
-  - "Super-App"
+  - 微信
+  - Weixin
+  - Super-App
 era_span:
   start: 2011-skeuo
   end: 2024-ai
-  years: "2011 — Present"
+  years: 2011 — Present
 track: cn
 related_events:
   - evt-1999-qq-tianya-dialup
   - evt-2011-wechat-superapp
   - evt-2024-digital-rot
 curators_signed:
-  - "@curator-cn-mobile"
-  - "@curator-cn-culture"
+  - "@curator-products"
+  - "@curator-culture"

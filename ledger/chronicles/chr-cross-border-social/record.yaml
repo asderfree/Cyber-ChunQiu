@@ -1,17 +1,22 @@
 id: chr-cross-border-social
 title:
   zh: 从高校 BBS 到超级 App：中文互联网社交形态的跨洋演进与大分叉
-  en: "From Campus BBS to Super-Apps: The Cross-Border Evolution and Great Divergence of Chinese Social Networks"
+  en: "From Campus BBS to Super-Apps: The Cross-Border Evolution and Great
+    Divergence of Chinese Social Networks"
 subtitle:
   zh: 一条横跨三十年的社区迁徙史：Telnet 字符广场、56K 拨号企鹅、140 字微博客与移动端围墙花园
-  en: A thirty-year migration across Telnet ANSI squares, 56K dial-up penguins, 140-character public streams, and mobile walled gardens
+  en: A thirty-year migration across Telnet ANSI squares, 56K dial-up penguins,
+    140-character public streams, and mobile walled gardens
 summary:
-  zh: 梳理 1995 年水木清华 BBS 至今，中文互联网如何在引入 Usenet、ICQ、Twitter 等国际范式的同时，因网吧硬件条件、移动跨越式发展与超级 App 整合而走出截然不同的演进轨迹。
-  en: Traces how Chinese social networks absorbed global paradigms—Usenet, ICQ, and Twitter—yet diverged along a unique trajectory shaped by cybercafes, leapfrog mobile adoption, and the Super-App model.
+  zh: 梳理 1995 年水木清华 BBS 至今，中文互联网如何在引入 Usenet、ICQ、Twitter
+    等国际范式的同时，因网吧硬件条件、移动跨越式发展与超级 App 整合而走出截然不同的演进轨迹。
+  en: Traces how Chinese social networks absorbed global paradigms—Usenet, ICQ,
+    and Twitter—yet diverged along a unique trajectory shaped by cybercafes,
+    leapfrog mobile adoption, and the Super-App model.
 era_span:
   start: 1993-web1
   end: 2024-ai
-  years: "1995 — 2024"
+  years: 1995 — 2024
 track: both
 featured_events:
   - evt-1995-shuimu-bbs
@@ -26,6 +31,6 @@ featured_entities:
   - ent-rss
   - ent-wechat
 curators_signed:
-  - "@curator-cn-bbs"
-  - "@curator-cn-culture"
-  - "@curator-cn-mobile"
+  - "@curator-community"
+  - "@curator-culture"
+  - "@curator-products"

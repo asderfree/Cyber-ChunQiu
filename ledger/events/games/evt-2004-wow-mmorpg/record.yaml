@@ -1,0 +1,34 @@
+id: evt-2004-wow-mmorpg
+domain: games
+date:
+  start: 2004-11-23
+  precision: day
+era: 2006-web2
+track: both
+layer: entertainment
+epistemic_tier: primary_fact
+title:
+  zh: 《魔兽世界》上线：全球虚拟世界与玩家亚文化巅峰
+  en: "World of Warcraft Launches: Peak of Global Virtual Worlds"
+summary:
+  zh: 2004 年北美上线、2005 年进入中国，《魔兽世界》超越游戏本身，催生了公会语音（TS/YY）、NGA
+    玩家论坛、同人动画《我叫MT》以及席卷全网的破圈文化记忆。
+  en: Launching in North America in 2004 and China in 2005, World of Warcraft
+    transcended gaming—spawning guild voice chat (TeamSpeak/YY), NGA forums, fan
+    series, and viral cross-community memes.
+relations:
+  - target: evt-2001-legend-flash-games
+    kind: built_on
+    note:
+      zh: 网游生态跃升 ← 从网吧点卡启蒙走向 3D 虚拟社会
+      en: MMO evolution ← from early cybercafe RPGs to persistent 3D societies
+  - target: evt-2007-fanfou-weibo
+    kind: influenced
+    note:
+      zh: 玩家梗破圈外溢 → 深刻影响中文贴吧与微博大众文化
+      en: Gamer slang goes mainstream → shapes broader Chinese web culture
+artifacts:
+  - art-2004-wow-azeroth
+curators_signed:
+  - "@curator-games"
+  - "@curator-culture"

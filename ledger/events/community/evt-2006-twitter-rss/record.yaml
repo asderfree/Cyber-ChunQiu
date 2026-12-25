@@ -1,0 +1,33 @@
+id: evt-2006-twitter-rss
+domain: community
+date:
+  start: 2006-03-21
+  precision: day
+era: 2006-web2
+track: global
+layer: platform
+epistemic_tier: primary_fact
+title:
+  zh: Twitter 诞生 & RSS 开放订阅制的黄金时代
+  en: Twitter's First Tweet & the Golden Age of RSS
+summary:
+  zh: 140 字实时微内容与 Google Reader 驱动的 RSS 独立博客生态并存，代表了用户自主掌控时间线、开放 API 繁荣的 Web 2.0
+    理想主义巅峰。
+  en: 140-character real-time microblogging and RSS-powered independent blogs
+    marked the peak of user-controlled timelines and open Web 2.0 APIs.
+relations:
+  - target: evt-2007-fanfou-weibo
+    kind: localized_as
+    note:
+      zh: 跨洋本土化演变 → 饭否与新浪微博广场
+      en: Localized across borders → Fanfou & Sina Weibo
+  - target: evt-2013-greader-heartbleed
+    kind: replaced
+    note:
+      zh: 开放订阅退场 → Google Reader 关闭与中心化加速
+      en: Open syndication fades → Google Reader shutdown
+artifacts:
+  - art-2006-rss-twttr
+curators_signed:
+  - "@curator-community"
+  - "@curator-tech"

@@ -1,0 +1,27 @@
+id: evt-1998-google-pagerank
+domain: products
+date:
+  start: 1998-09-04
+  precision: day
+era: 1999-bbs
+track: global
+layer: platform
+epistemic_tier: primary_fact
+title:
+  zh: Google 成立：用超链接投票重构全网索引
+  en: "Google Founded: PageRank Reinvents Web Discovery"
+summary:
+  zh: Larry Page 与 Sergey Brin 将网页间的超链接视作学术引用投票，以极简的单一搜索框击败了堆满文字链的传统分类门户时代。
+  en: Treating hyperlinks as academic citations, Larry Page and Sergey Brin
+    replaced curated directory portals with a stark white search box.
+relations:
+  - target: evt-2022-chatgpt
+    kind: replaced
+    note:
+      zh: 统治入口 24 年后遭遇挑战 → 对话式 AI 入口
+      en: Challenged 24 years later → conversational AI interfaces
+artifacts:
+  - art-1998-google-prototype
+curators_signed:
+  - "@curator-products"
+  - "@curator-tech"

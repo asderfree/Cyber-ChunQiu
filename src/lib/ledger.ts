@@ -44,7 +44,7 @@ export interface LoadedEvent {
   date: { start: string; end?: string; precision: 'day' | 'month' | 'year' | 'circa' };
   era: EraId;
   track: 'global' | 'cn' | 'both';
-  layer: 'protocol' | 'hardware' | 'platform' | 'community' | 'culture';
+  layer: 'protocol' | 'hardware' | 'platform' | 'community' | 'culture' | 'entertainment';
   epistemic_tier: 'primary_fact' | 'oral_memory';
   title: { zh: string; en: string };
   summary: { zh: string; en: string };
@@ -103,7 +103,10 @@ export interface LoadedCuratorsRegistry {
   domains: Record<
     string,
     {
+      category: 'content' | 'editorial';
       name: { zh: string; en: string };
+      description?: { zh: string; en: string };
+      tags?: { zh: string[]; en: string[] };
       paths: string[];
       min_approvals: number;
       curators: string[];

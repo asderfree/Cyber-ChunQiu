@@ -1,0 +1,26 @@
+id: ent-flash-games
+kind: platform
+name:
+  zh: Flash 交互娱乐与早期网游生态
+  en: Flash Games & Early Online Worlds
+summary:
+  zh: 从浏览器里的 .swf 小游戏到千人同服的大型网游，构成了 2000 年代互联网最具生命力的数字娱乐与社群启蒙土壤。
+  en: From lightweight .swf browser games to persistent MMORPGs, this ecosystem
+    shaped 2000s digital entertainment and online friendships.
+aliases:
+  - Flash小游戏
+  - "4399"
+  - 闪客帝国
+  - MMORPG
+  - Ruffle
+era_span:
+  start: 1999-bbs
+  end: 2011-skeuo
+  years: 1999 — 2014
+track: both
+related_events:
+  - evt-2001-legend-flash-games
+  - evt-2004-wow-mmorpg
+curators_signed:
+  - "@curator-games"
+  - "@curator-editorial"

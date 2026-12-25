@@ -5,15 +5,17 @@ name:
   en: World Wide Web (WWW)
 summary:
   zh: Tim Berners-Lee 在 CERN 发明的开放超文本信息空间，以 URL、HTTP 与 HTML 三位一体构建了人人可发布、可链接的公共网络。
-  en: The open hypertext information space invented by Tim Berners-Lee at CERN, uniting URLs, HTTP, and HTML into a permissionless global publishing commons.
+  en: The open hypertext information space invented by Tim Berners-Lee at CERN,
+    uniting URLs, HTTP, and HTML into a permissionless global publishing
+    commons.
 aliases:
-  - "W3"
-  - "HTTP / HTML / URL"
-  - "Open Web"
+  - W3
+  - HTTP / HTML / URL
+  - Open Web
 era_span:
   start: 1993-web1
   end: 2024-ai
-  years: "1989 — Present"
+  years: 1989 — Present
 track: global
 related_events:
   - evt-1993-mosaic-www
@@ -22,5 +24,5 @@ related_events:
   - evt-2022-chatgpt
   - evt-2024-digital-rot
 curators_signed:
-  - "@curator-web-standards"
-  - "@curator-protocols"
+  - "@curator-tech"
+  - "@curator-editorial"

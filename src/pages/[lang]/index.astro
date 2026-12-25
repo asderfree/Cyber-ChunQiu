@@ -29,8 +29,14 @@ const eraClientMeta = Object.fromEntries(
   ])
 );
 
+const contentDomains = Object.entries(registry.domains).filter(([, d]) => d.category !== 'editorial');
+
 const domainReviewersClient = Object.fromEntries(
-  Object.entries(registry.domains).map(([k, v]) => [k, v.curators])
+  contentDomains.map(([k, v]) => [k, v.curators])
+);
+
+const domainDescClient = Object.fromEntries(
+  contentDomains.map(([k, v]) => [k, v.description?.[locale] || ''])
 );
 ---
 
@@ -109,6 +115,26 @@ const domainReviewersClient = Object.fromEntries(
       </div>
     </div>
 
+    <!-- Data-Driven Content Topic Filter Bar (reads directly from governance/curators.yaml) -->
+    <div class="mt-4 flex flex-wrap items-center gap-1.5 text-xs">
+      <span class="font-mono mr-1" style="color: var(--era-muted);">
+        {locale === 'zh' ? '按主题卷筛选:' : 'Topic:'}
+      </span>
+      <button data-domain-filter="all" type="button" class="domain-btn era-btn era-btn-active px-2.5 py-1 cursor-pointer">
+        {locale === 'zh' ? '全部主题' : 'All Topics'}
+      </button>
+      {contentDomains.map(([key, d]) => (
+        <button
+          data-domain-filter={key}
+          type="button"
+          class="domain-btn era-btn px-2.5 py-1 cursor-pointer"
+          title={d.description?.[locale] || d.name[locale]}
+        >
+          {d.name[locale]}
+        </button>
+      ))}
+    </div>
+
     <div class="hidden md:grid grid-cols-2 gap-6 mt-6 px-2 text-xs font-mono tracking-wider uppercase" style="color: var(--era-muted);">
       <div class="flex items-center gap-2">
         <span class="inline-block w-2.5 h-2.5" style="background: var(--era-accent);"></span>
@@ -156,12 +182,14 @@ const domainReviewersClient = Object.fromEntries(
             <div class="space-y-4">
               {globalEvents.map((evt) => {
                 const art = evt.artifacts[0] ? artifactsMap.get(evt.artifacts[0]) : undefined;
+                const domName = registry.domains[evt.domain]?.name[locale] ?? evt.domain;
                 return (
                   <article
                     id={`card-${evt.id}`}
                     data-event-card
                     data-track={evt.track}
                     data-tier={evt.epistemic_tier}
+                    data-domain={evt.domain}
                     data-era-owner={evt.era}
                     class="era-card overflow-hidden flex flex-col justify-between"
                   >
@@ -170,7 +198,7 @@ const domainReviewersClient = Object.fromEntries(
                         <div class="flex items-center gap-2 font-mono font-bold">
                           <span>{formatEventDate(evt.date)}</span>
                           <span class="opacity-60">·</span>
-                          <span class="opacity-85">{layerLabels[evt.layer] ?? evt.layer}</span>
+                          <span class="opacity-90">{domName}</span>
                         </div>
                         <div class="flex items-center gap-1.5">
                           <span class="era-badge-global text-xs px-1.5 py-0.5 font-mono">GLOBAL</span>
@@ -220,12 +248,14 @@ const domainReviewersClient = Object.fromEntries(
             <div class="space-y-4">
               {cnEvents.map((evt) => {
                 const art = evt.artifacts[0] ? artifactsMap.get(evt.artifacts[0]) : undefined;
+                const domName = registry.domains[evt.domain]?.name[locale] ?? evt.domain;
                 return (
                   <article
                     id={`card-${evt.id}`}
                     data-event-card
                     data-track={evt.track}
                     data-tier={evt.epistemic_tier}
+                    data-domain={evt.domain}
                     data-era-owner={evt.era}
                     class="era-card overflow-hidden flex flex-col justify-between"
                   >
@@ -234,7 +264,7 @@ const domainReviewersClient = Object.fromEntries(
                         <div class="flex items-center gap-2 font-mono font-bold">
                           <span>{formatEventDate(evt.date)}</span>
                           <span class="opacity-60">·</span>
-                          <span class="opacity-85">{layerLabels[evt.layer] ?? evt.layer}</span>
+                          <span class="opacity-90">{domName}</span>
                         </div>
                         <div class="flex items-center gap-1.5">
                           <span class="era-badge-cn text-xs px-1.5 py-0.5 font-mono">CN</span>
@@ -284,12 +314,14 @@ const domainReviewersClient = Object.fromEntries(
 
           {bothEvents.map((evt) => {
             const art = evt.artifacts[0] ? artifactsMap.get(evt.artifacts[0]) : undefined;
+            const domName = registry.domains[evt.domain]?.name[locale] ?? evt.domain;
             return (
               <article
                 id={`card-${evt.id}`}
                 data-event-card
                 data-track={evt.track}
                 data-tier={evt.epistemic_tier}
+                data-domain={evt.domain}
                 data-era-owner={evt.era}
                 class="era-card overflow-hidden"
               >
@@ -297,11 +329,11 @@ const domainReviewersClient = Object.fromEntries(
                   <div class="flex items-center gap-2 font-mono font-bold">
                     <span>{formatEventDate(evt.date)}</span>
                     <span class="opacity-60">·</span>
-                    <span>{layerLabels[evt.layer] ?? evt.layer}</span>
+                    <span>{domName}</span>
                   </div>
                   <div class="flex items-center gap-1.5">
                     <span class="era-badge-global text-xs px-1.5 py-0.5 font-mono">GLOBAL × CN</span>
-                    <span class="text-xs px-1.5 py-0.5 font-mono border border-dashed border-current">
+                    <span class:list={['text-xs px-1.5 py-0.5 font-mono', evt.epistemic_tier === 'oral_memory' ? 'border border-dashed border-current' : 'opacity-80']}>
                       {evt.epistemic_tier === 'oral_memory' ? t.oralBadge : t.primaryBadge}
                     </span>
                   </div>
@@ -361,16 +393,19 @@ const domainReviewersClient = Object.fromEntries(
             <input id="p-title-en" type="text" value="Xici Hutong & Early Chinese City Forums" class="w-full px-2.5 py-1.5 text-sm era-surface-alt bg-transparent" />
           </label>
           <label class="space-y-1 block">
-            <span class="text-xs font-mono" style="color: var(--era-muted);">Domain (CODEOWNERS)</span>
+            <span class="text-xs font-mono" style="color: var(--era-muted);">
+              {locale === 'zh' ? '主题卷 (Topic)' : 'Topic Domain'}
+            </span>
             <select id="p-domain" class="w-full px-2.5 py-1.5 text-sm era-surface-alt">
-              {Object.entries(registry.domains).map(([key, d]) => (
-                <option value={key} selected={key === 'cn-bbs'}>{key} — {d.name[locale]}</option>
+              {contentDomains.map(([key, d]) => (
+                <option value={key} selected={key === 'games'}>{d.name[locale]} ({key})</option>
               ))}
             </select>
+            <div id="p-domain-desc" class="text-xs leading-snug pt-0.5" style="color: var(--era-muted);"></div>
           </label>
           <label class="space-y-1 block">
             <span class="text-xs font-mono" style="color: var(--era-muted);">Date (YYYY-MM-DD)</span>
-            <input id="p-date" type="text" value="1998-04-01" class="w-full px-2.5 py-1.5 text-sm font-mono era-surface-alt bg-transparent" />
+            <input id="p-date" type="text" value="2005-06-06" class="w-full px-2.5 py-1.5 text-sm font-mono era-surface-alt bg-transparent" />
           </label>
         </div>
 
@@ -378,7 +413,7 @@ const domainReviewersClient = Object.fromEntries(
           <span class="text-xs font-mono" style="color: var(--era-muted);">
             {locale === 'zh' ? '一手史料外链（CI 将校验 Wayback 与本地快照）' : 'Primary Source URL (CI verifies Wayback & local archive)'}
           </span>
-          <input id="p-url" type="text" value="https://web.archive.org/web/20000511/http://www.xici.net/" class="w-full px-2.5 py-1.5 text-xs font-mono era-surface-alt bg-transparent" />
+          <input id="p-url" type="text" value="https://web.archive.org/web/20050606/http://www.wowchina.com/" class="w-full px-2.5 py-1.5 text-xs font-mono era-surface-alt bg-transparent" />
         </label>
 
         <div class="era-surface-alt p-3 space-y-2">
@@ -399,7 +434,7 @@ const domainReviewersClient = Object.fromEntries(
     </div>
   </div>
 
-  <script is:inline define:vars={{ eraClientMeta, domainReviewersClient }}>
+  <script is:inline define:vars={{ eraClientMeta, domainReviewersClient, domainDescClient }}>
     (() => {
       const app = document.getElementById('app');
       const eraIcon = document.getElementById('era-icon');
@@ -412,6 +447,7 @@ const domainReviewersClient = Object.fromEntries(
       let readerOn = false;
       let trackFilter = 'all';
       let tierFilter = 'all';
+      let domainFilter = 'all';
 
       const applyEra = (eraId) => {
         activeEra = eraId;
@@ -476,14 +512,16 @@ const domainReviewersClient = Object.fromEntries(
       );
       sentinels.forEach((s) => observer.observe(s));
 
-      // Filtering
+      // Filtering (Track + Source Tier + Extensible Topic Domain)
       const applyFilters = () => {
         document.querySelectorAll('[data-event-card]').forEach((card) => {
           const cTrack = card.dataset.track;
           const cTier = card.dataset.tier;
+          const cDomain = card.dataset.domain;
           const okTrack = trackFilter === 'all' || cTrack === trackFilter || cTrack === 'both';
           const okTier = tierFilter === 'all' || cTier === tierFilter;
-          card.style.display = okTrack && okTier ? '' : 'none';
+          const okDomain = domainFilter === 'all' || cDomain === domainFilter;
+          card.style.display = okTrack && okTier && okDomain ? '' : 'none';
         });
       };
 
@@ -503,6 +541,14 @@ const domainReviewersClient = Object.fromEntries(
         });
       });
 
+      document.querySelectorAll('.domain-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          domainFilter = btn.dataset.domainFilter;
+          document.querySelectorAll('.domain-btn').forEach((b) => b.classList.toggle('era-btn-active', b === btn));
+          applyFilters();
+        });
+      });
+
       // Cross-track jump
       document.querySelectorAll('[data-jump-target]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -512,6 +558,10 @@ const domainReviewersClient = Object.fromEntries(
           if (card.style.display === 'none') {
             trackFilter = 'all';
             tierFilter = 'all';
+            domainFilter = 'all';
+            document.querySelectorAll('.track-btn').forEach((b) => b.classList.toggle('era-btn-active', b.dataset.trackFilter === 'all'));
+            document.querySelectorAll('.tier-btn').forEach((b) => b.classList.toggle('era-btn-active', b.dataset.tierFilter === 'all'));
+            document.querySelectorAll('.domain-btn').forEach((b) => b.classList.toggle('era-btn-active', b.dataset.domainFilter === 'all'));
             applyFilters();
           }
           const ownerEra = card.dataset.eraOwner;
@@ -528,6 +578,7 @@ const domainReviewersClient = Object.fromEntries(
       const pTitleZh = document.getElementById('p-title-zh');
       const pTitleEn = document.getElementById('p-title-en');
       const pDomain = document.getElementById('p-domain');
+      const pDomainDesc = document.getElementById('p-domain-desc');
       const pDate = document.getElementById('p-date');
       const pUrl = document.getElementById('p-url');
       const pYaml = document.getElementById('p-yaml');
@@ -536,9 +587,11 @@ const domainReviewersClient = Object.fromEntries(
 
       const updateYaml = () => {
         const domain = pDomain.value;
-        const year = (pDate.value || '1999').slice(0, 4);
-        const reviewers = domainReviewersClient[domain] || ['@curator-protocols'];
+        const year = (pDate.value || '2001').slice(0, 4);
+        const reviewers = domainReviewersClient[domain] || ['@curator-tech'];
+        if (pDomainDesc) pDomainDesc.textContent = domainDescClient[domain] || '';
         pRev.textContent = `CODEOWNERS: ${reviewers.join(', ')}`;
+        const defaultLayer = domain === 'games' ? 'entertainment' : domain === 'tech' ? 'protocol' : domain === 'products' ? 'platform' : domain === 'community' ? 'community' : 'culture';
         pYaml.textContent = `# Path: ledger/events/${domain}/evt-${year}-proposal/record.yaml
 id: evt-${year}-proposal
 domain: ${domain}
@@ -547,7 +600,7 @@ date:
   precision: day
 era: "1999-bbs"
 track: cn
-layer: community
+layer: ${defaultLayer}
 epistemic_tier: primary_fact
 title:
   zh: "${pTitleZh.value.trim()}"

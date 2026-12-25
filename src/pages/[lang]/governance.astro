@@ -1,7 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { UI_TEXT, getAltLocale, withBase, type Locale } from '../../i18n/ui';
-import { loadCuratorsRegistry, loadEvents, loadArtifactsMap } from '../../lib/ledger';
+import {
+  loadArtifactsMap,
+  loadChronicles,
+  loadCuratorsRegistry,
+  loadEntities,
+  loadEvents,
+} from '../../lib/ledger';
 
 export function getStaticPaths() {
   return [{ params: { lang: 'zh' } }, { params: { lang: 'en' } }];
@@ -14,6 +20,16 @@ const altLocale = getAltLocale(locale);
 const registry = loadCuratorsRegistry();
 const events = loadEvents();
 const artifacts = loadArtifactsMap();
+const entities = loadEntities();
+const chronicles = loadChronicles();
+
+const contentDomains = Object.entries(registry.domains).filter(([, d]) => d.category !== 'editorial');
+const editorialDomains = Object.entries(registry.domains).filter(([, d]) => d.category === 'editorial');
+
+const eventCountByDomain = new Map<string, number>();
+for (const e of events) {
+  eventCountByDomain.set(e.domain, (eventCountByDomain.get(e.domain) || 0) + 1);
+}
 ---
 
 <BaseLayout
@@ -23,10 +39,10 @@ const artifacts = loadArtifactsMap();
   altPath={`/${altLocale}/governance/`}
   activeNav="governance"
 >
-  <section class="pt-6 space-y-6">
+  <section class="pt-6 space-y-8">
     <div class="era-card p-6 space-y-3">
       <div class="text-xs font-mono" style="color: var(--era-accent);">
-        GOVERNANCE v{registry.governance_version} · GITHUB CODEOWNERS + CURATORS.YAML
+        GOVERNANCE v{registry.governance_version} · DATA-DRIVEN EXTENSIBLE TOPICS · GITHUB CODEOWNERS
       </div>
       <h1 class="era-font-head text-2xl sm:text-3xl font-bold">{t.governanceTitle}</h1>
       <p class="text-sm leading-relaxed max-w-3xl" style="color: var(--era-muted);">
@@ -36,32 +52,83 @@ const artifacts = loadArtifactsMap();
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs font-mono">
         <div class="era-surface-alt p-3">
           <div style="color: var(--era-muted);">
-            {locale === 'zh' ? '信史最低审核签名' : 'Primary Fact Quorum'}
+            {locale === 'zh' ? '已考证史实最低审核' : 'Verified Fact Quorum'}
           </div>
           <div class="text-lg font-bold mt-1">{registry.approval_policy.primary_fact_min_approvals} Curators</div>
         </div>
         <div class="era-surface-alt p-3">
           <div style="color: var(--era-muted);">
-            {locale === 'zh' ? '口述记忆最低初审' : 'Oral Memory Quorum'}
+            {locale === 'zh' ? '亲历者口述最低初审' : 'Oral Memory Quorum'}
           </div>
           <div class="text-lg font-bold mt-1">{registry.approval_policy.oral_memory_min_approvals} Curator</div>
         </div>
         <div class="era-surface-alt p-3">
           <div style="color: var(--era-muted);">
-            {locale === 'zh' ? '新增/退任史官共识门槛' : 'Curator RFC Threshold'}
+            {locale === 'zh' ? '新增主题/史官共识门槛' : 'Topic / Curator RFC Quorum'}
           </div>
           <div class="text-lg font-bold mt-1">{Math.round(registry.approval_policy.curator_rfc_quorum * 100)}%</div>
         </div>
       </div>
     </div>
 
-    <!-- Domains & CODEOWNERS mapping -->
+    <!-- 6 Public Content Domains -->
+    <div class="space-y-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="era-font-head text-xl font-bold">
+          {locale === 'zh'
+            ? `六大内容主题卷（面向普通读者与投稿 · 共 ${contentDomains.length} 卷）`
+            : `Public Content Topics (${contentDomains.length} Extensible Domains)`}
+        </h2>
+        <span class="text-xs font-mono" style="color: var(--era-muted);">
+          {locale === 'zh' ? '修改 governance/curators.yaml 即可零代码扩展新主题' : 'Edit governance/curators.yaml to add new topics with zero code'}
+        </span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {contentDomains.map(([key, domain]) => {
+          const count = eventCountByDomain.get(key) || 0;
+          return (
+            <div class="era-card p-5 space-y-3 text-xs flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-base era-font-head">{domain.name[locale]}</strong>
+                  <span class="font-mono px-2 py-0.5 era-surface-alt">
+                    {key} · {count} {locale === 'zh' ? '条' : 'entries'} · ≥{domain.min_approvals}✓
+                  </span>
+                </div>
+                {domain.description && (
+                  <p class="text-sm leading-relaxed" style="color: var(--era-muted);">
+                    {domain.description[locale]}
+                  </p>
+                )}
+                {domain.tags && (
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    {domain.tags[locale].map((tag) => (
+                      <span class="px-2 py-0.5 era-surface-alt font-mono">#{tag}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <div class="pt-2 border-t flex flex-wrap items-center justify-between gap-2 font-mono" style="border-color: var(--era-border);">
+                <span style="color: var(--era-muted);">{domain.paths[0]}</span>
+                <div class="flex flex-wrap gap-1">
+                  {domain.curators.map((c) => (
+                    <span class="px-1.5 py-0.5 border border-current">{c}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- Behind-the-scenes Editorial & i18n Teams -->
     <div class="space-y-3">
       <h2 class="era-font-head text-xl font-bold">
-        {locale === 'zh' ? '分领域路径与自动审校路由（Domains）' : 'Domain Paths & Automated Review Routing'}
+        {locale === 'zh' ? '编委会与双语译校组（后台协作路由）' : 'Editorial & Bilingual Teams (Internal Routing)'}
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {Object.entries(registry.domains).map(([key, domain]) => (
+        {editorialDomains.map(([key, domain]) => (
           <div class="era-card p-4 space-y-2 text-xs">
             <div class="flex items-center justify-between gap-2">
               <strong class="text-sm">{domain.name[locale]}</strong>
@@ -69,7 +136,12 @@ const artifacts = loadArtifactsMap();
                 {key} · ≥{domain.min_approvals}✓
               </span>
             </div>
-            <div class="font-mono space-y-0.5" style="color: var(--era-muted);">
+            {domain.description && (
+              <p class="text-xs leading-relaxed" style="color: var(--era-muted);">
+                {domain.description[locale]}
+              </p>
+            )}
+            <div class="font-mono space-y-0.5 opacity-80" style="color: var(--era-muted);">
               {domain.paths.map((p) => (
                 <div>{p}</div>
               ))}
@@ -87,9 +159,9 @@ const artifacts = loadArtifactsMap();
     <!-- Active Curators Roster -->
     <div class="space-y-3">
       <h2 class="era-font-head text-xl font-bold">
-        {locale === 'zh' ? '在任史官名录（Curators Roster）' : 'Active Curators Roster'}
+        {locale === 'zh' ? '在任审校人名录（Curators Roster）' : 'Active Curators Roster'}
       </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {registry.curators.map((curator) => (
           <div class="era-card p-4 text-xs space-y-1.5">
             <div class="flex items-center justify-between gap-2">
@@ -100,8 +172,8 @@ const artifacts = loadArtifactsMap();
               {curator.id} · {curator.github}
             </div>
             <div style="color: var(--era-muted);">
-              {locale === 'zh' ? '负责领域：' : 'Domains: '}
-              {curator.domains.join(', ')}
+              {locale === 'zh' ? '负责：' : 'Scope: '}
+              {curator.domains.map((dk) => registry.domains[dk]?.name[locale] || dk).join(' / ')}
             </div>
             {curator.pgp_fingerprint && (
               <div class="font-mono opacity-75">PGP: {curator.pgp_fingerprint}</div>
@@ -118,8 +190,10 @@ const artifacts = loadArtifactsMap();
           {locale === 'zh' ? '开放可镜像数据包（Open Archive Bundle）' : 'Open Mirrorable Archive Bundle'}
         </div>
         <div style="color: var(--era-muted);" class="mt-1">
-          {events.length} {locale === 'zh' ? '条双语事件' : 'bilingual events'} · {artifacts.size}{' '}
-          {locale === 'zh' ? '件 SHA-256 校验数字文物' : 'SHA-256 verified artifacts'} · CC BY-SA 4.0
+          {events.length} {locale === 'zh' ? '条事件' : 'events'} · {entities.length}{' '}
+          {locale === 'zh' ? '个实体' : 'entities'} · {chronicles.length}{' '}
+          {locale === 'zh' ? '卷专题' : 'chronicles'} · {artifacts.size}{' '}
+          {locale === 'zh' ? '件 SHA-256 文物' : 'SHA-256 artifacts'} · CC BY-SA 4.0
         </div>
       </div>
       <a href={withBase('/archive/chronicle-bundle.json')} class="era-btn era-btn-active px-3.5 py-2 no-underline">

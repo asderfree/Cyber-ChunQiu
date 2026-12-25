@@ -1,43 +1,26 @@
 # 赛博春秋 · Cyber-ChunQiu (Chronicle of the Net)
 
-一部**全球技术史 × 中文互联网文化史双轨交织**、**基于 GitHub 分领域史官协同**、**抗数字腐烂**且**随滚动切换 6 大年代 UI** 的开源双语互联网史书。
+一部**全球技术史 × 中文互联网文化史双轨交织**、**基于 GitHub 分主题史官协同**、**抗数字腐烂**且**随滚动切换 6 大年代 UI** 的开源双语互联网史书。
 
-A bilingual (`ZH` / `EN`), Git-as-Ledger, anti-link-rot history of the Internet weaving global protocol evolution with Chinese cyber culture—rendered through a scroll-driven 6-era UI engine.
+在线预览 / Live Site: https://asderfree.github.io/Cyber-ChunQiu/zh/
 
-## 目录架构 / Repository Architecture
+## 六大内容主题卷（可扩展 · Extensible Content Domains）
 
-```text
-chronicle-of-the-net/
-├── governance/
-│   └── curators.yaml               # 分领域史官注册表与共识策略 / Domain curator governance
-├── .github/
-│   ├── CODEOWNERS                  # 由 curators.yaml 自动同步生成 / Auto-synced review routing
-│   ├── PULL_REQUEST_TEMPLATE.md    # 双语投稿核验清单 / Bilingual PR checklist
-│   └── workflows/
-│       └── verify-and-archive.yml  # Schema、SHA-256、防断链与静态构建 CI
-├── ledger/                         # 单一事实来源 (SSOT) / Plain-Text Ledger
-│   ├── artifacts/*.yaml            # 独立数字文物与 SHA-256 哈希
-│   └── events/<domain>/<id>/
-│       ├── record.yaml             # 语言无关的唯一事实元数据 + 双语标题摘要 + 跨洋关系
-│       ├── zh.md                   # 中文叙事正文
-│       └── en.md                   # 英文叙事正文
-├── scripts/
-│   ├── validate-ledger.mjs         # Zod 契约 + SHA-256 + CODEOWNERS 路径一致性校验
-│   ├── sync-codeowners.mjs         # governance/curators.yaml -> .github/CODEOWNERS
-│   ├── archive-check.mjs           # 外链防断链校验
-│   └── export-archive.mjs          # 导出 CC BY-SA 开放归档包 (chronicle-bundle.json)
-└── src/
-    ├── i18n/ui.ts                  # 双语界面词典与 6 大年代元数据
-    ├── schema/ledger.mjs           # 共享 Zod Schema 契约
-    ├── lib/ledger.ts               # 构建期账本加载器
-    ├── styles/era-tokens.css       # Zero-CLS 6 大年代视觉 Token 引擎 + 纯阅读模式
-    └── pages/
-        ├── index.astro             # 默认跳转 /zh/
-        └── [lang]/                 # /zh/ 与 /en/ 双语路由
-            ├── index.astro         # 双轨编年时间轴 + 滚动年代变身 + GitHub 提案生成器
-            ├── governance.astro    # 史官治理与开放镜像页
-            └── events/[id].astro   # 每个词条的独立双语永久页面
-```
+所有主题均以数据驱动定义在 `governance/curators.yaml` 中（`category: content`），前端筛选栏、投稿表单、治理页与 `.github/CODEOWNERS` 自动同步：
+
+| Domain ID | 中文主题卷 | English Topic | 涵盖范围 |
+| :--- | :--- | :--- | :--- |
+| `tech` | 技术与基建 | Tech & Infrastructure | 协议、网线专线、浏览器、开源底座、安全漏洞 |
+| `products` | 产品与工具 | Apps & Products | 搜索引擎、门户、超级 App、AI 应用、工具软件 |
+| `community` | 社区与社交 | Social & Communities | BBS、论坛、贴吧、豆瓣、博客、RSS、微博 |
+| `games` | 游戏与娱乐 | Games & Entertainment | 端游/网游、Flash 与页游、电竞、二次元、弹幕与直播 |
+| `culture` | 文化与记忆 | Culture & Memories | 拨号与网吧体感、热梗、表情包、早期网文与口述史 |
+| `society` | 公共与归档 | Society & Archives | 平台停服、数字腐烂抢救、隐私规则、行业大战 |
+
+### 如何 3 步新增一个主题卷（零改前端代码）
+1. 在 `governance/curators.yaml` 的 `domains:` 下新增一个 `category: content` 条目（配置 `name`、`description`、`tags`、`paths`、`curators`）。
+2. 运行 `npm run ledger:sync-codeowners` 自动更新 `.github/CODEOWNERS`。
+3. 在 `ledger/events/<new-domain>/<event-id>/` 下添加 `record.yaml`、`zh.md`、`en.md`，运行 `npm run build` 即可全站自动生效。
 
 ## 常用命令 / Commands
 
@@ -46,6 +29,6 @@ npm install
 npm run ledger:sync-codeowners   # 同步 governance/curators.yaml -> .github/CODEOWNERS
 npm run ledger:validate          # 校验 Zod 契约、SHA-256 摘要、引用完整性与双语覆盖
 npm run ledger:archive-check     # 防断链镜像检查
-npm run build                    # 校验 + 导出开放归档包 + 构建 /zh/ & /en/ 静态站点
-npm run dev                      # 启动本地开发预览
+npm run build                    # 校验 + 导出开放归档包 + Astro 构建 + Pagefind 双语索引
+npm run dev                      # 本地开发预览
 ```

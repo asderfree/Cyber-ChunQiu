@@ -1,0 +1,29 @@
+id: evt-1969-arpanet-lo
+domain: tech
+date:
+  start: 1969-10-29
+  precision: day
+era: 1969-crt
+track: global
+layer: protocol
+epistemic_tier: primary_fact
+title:
+  zh: ARPANET 发出第一条主机消息 “LO”
+  en: 'First ARPANET Host-to-Host Message: "LO"'
+summary:
+  zh: UCLA 学生 Charley Kline 向斯坦福研究院（SRI）发送登录指令 “LOGIN”，刚传完 “L” 和 “O”
+    对端主机即崩溃——互联网的第一句话成了一个意外的感叹词。
+  en: UCLA student Charley Kline attempted to transmit "LOGIN" to SRI; the remote
+    host crashed right after "L" and "O", making "LO" the first words of the
+    Internet.
+relations:
+  - target: evt-1987-cn-first-email
+    kind: built_on
+    note:
+      zh: 分组交换奠基 → 促成跨洋网络互联
+      en: Packet switching foundation → cross-border networking
+artifacts:
+  - art-1969-ucla-imp-log
+curators_signed:
+  - "@curator-tech"
+  - "@curator-editorial"

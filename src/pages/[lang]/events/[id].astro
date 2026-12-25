@@ -5,6 +5,7 @@ import {
   formatEventDate,
   getLocalizedBody,
   loadArtifactsMap,
+  loadCuratorsRegistry,
   loadEvents,
   type LoadedEvent,
 } from '../../../lib/ledger';
@@ -32,6 +33,8 @@ const { event } = Astro.props;
 const allEvents = loadEvents();
 const eventsById = new Map(allEvents.map((e) => [e.id, e]));
 const artifactsMap = loadArtifactsMap();
+const registry = loadCuratorsRegistry();
+const domainLabel = registry.domains[event.domain]?.name[locale] ?? event.domain;
 const eventArtifacts = event.artifacts
   .map((id) => artifactsMap.get(id))
   .filter((a): a is NonNullable<typeof a> => Boolean(a));
@@ -54,7 +57,7 @@ const bodyHtml = getLocalizedBody(event, locale);
         {t.backToTimeline}
       </a>
       <span style="color: var(--era-muted);">
-        {eraMeta.span} · {eraMeta.title[locale]} · [{event.domain}]
+        {eraMeta.span} · {eraMeta.title[locale]} · {domainLabel}
       </span>
     </div>
 

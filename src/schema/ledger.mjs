@@ -17,7 +17,7 @@ export const LocalizedStringSchema = z.object({
 
 export const EraIdSchema = z.enum(ERA_IDS);
 export const TrackSchema = z.enum(['global', 'cn', 'both']);
-export const LayerSchema = z.enum(['protocol', 'hardware', 'platform', 'community', 'culture']);
+export const LayerSchema = z.enum(['protocol', 'hardware', 'platform', 'community', 'culture', 'entertainment']);
 export const EpistemicTierSchema = z.enum(['primary_fact', 'oral_memory']);
 export const RelationKindSchema = z.enum([
   'built_on',
@@ -101,7 +101,15 @@ export const CuratorsRegistrySchema = z.object({
   domains: z.record(
     z.string(),
     z.object({
+      category: z.enum(['content', 'editorial']).default('content'),
       name: LocalizedStringSchema,
+      description: LocalizedStringSchema.optional(),
+      tags: z
+        .object({
+          zh: z.array(z.string().min(1)),
+          en: z.array(z.string().min(1)),
+        })
+        .optional(),
       paths: z.array(z.string().min(1)).min(1),
       min_approvals: z.number().int().min(1),
       curators: z.array(z.string().regex(/^@[a-z0-9-]+$/i)).min(1),

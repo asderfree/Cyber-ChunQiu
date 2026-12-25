@@ -1,0 +1,16 @@
+id: art-2001-mir2-flash
+title:
+  zh: 《热血传奇》比奇城登录屏与 2001 闪客帝国 Flash 时代档案
+  en: Legend of Mir II Login Screen & 2001 Chinese Flash Game Portal Archive
+kind: ui_capture
+original_url: https://web.archive.org/web/20011201000000/http://www.flashempire.com/
+wayback_url: https://web.archive.org/web/20011201000000/http://www.flashempire.com/
+r2_mirror: r2://chronicle-artifacts/2001/mir2-flash-era.txt
+ipfs_cid: bafybeig2001mir2flash0013
+captured_at: 2026-01-20
+preview: |-
+  [2001 网吧经典画面 · 1024x768 CRT]
+  > 桌面快捷方式: 热血传奇.exe | 浩方对战平台 | Flash Player 5
+  > 经典台词: "沙巴克攻城今晚 8 点，全网吧包夜连坐！"
+  > 浏览器展品: 闪客帝国 / 4399 经典 .swf 小游戏（未来可用 Ruffle WASM 直放）
+sha256: e2ed18b8429060d4ea0977556261a3dd9e34bdf57461ead80ca3c03cc804fa9b

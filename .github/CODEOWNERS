@@ -5,41 +5,33 @@
 /governance/curators.yaml @asderfree
 /.github/CODEOWNERS @asderfree
 
-# Domain: protocols (底层协议与基础设施 / Core Protocols & Infrastructure)
-/ledger/events/protocols/** @asderfree
-/ledger/artifacts/protocols/** @asderfree
+# Domain: tech (技术与基建 / Tech & Infrastructure)
+/ledger/events/tech/** @asderfree
 
-# Domain: web-standards (万维网标准与开放平台 / Web Standards & Open Platforms)
-/ledger/events/web-standards/** @asderfree
+# Domain: products (产品与工具 / Apps & Products)
+/ledger/events/products/** @asderfree
 
-# Domain: cn-early (中国互联网早期接入史 / Early Chinese Internet Connectivity)
-/ledger/events/cn-early/** @asderfree
+# Domain: community (社区与社交 / Social & Communities)
+/ledger/events/community/** @asderfree
 
-# Domain: cn-bbs (中文高校 BBS 与早期社区 / Chinese University BBS & Early Forums)
-/ledger/events/cn-bbs/** @asderfree
+# Domain: games (游戏与娱乐 / Games & Entertainment)
+/ledger/events/games/** @asderfree
 
-# Domain: cn-culture (中文互联网亚文化与口述记忆 / Chinese Cyber Culture & Oral History)
-/ledger/events/cn-culture/** @asderfree
+# Domain: culture (文化与记忆 / Culture & Memories)
+/ledger/events/culture/** @asderfree
 
-# Domain: cn-mobile (移动互联与超级 App 演化 / Mobile Era & Super-App Divergence)
-/ledger/events/cn-mobile/** @asderfree
+# Domain: society (公共与归档 / Society & Archives)
+/ledger/events/society/** @asderfree
 
-# Domain: security (网络安全与开源基础设施事件 / Security & Open-Source Infrastructure)
-/ledger/events/security/** @asderfree
-
-# Domain: ai-era (算法分发与生成式 AI 纪元 / Algorithmic Feeds & Generative AI Era)
-/ledger/events/ai-era/** @asderfree
-
-# Domain: entities (核心实体档案（协议/平台/社区/人物/梗） / Core Entities (Protocols, Platforms, Communities, People, Memes))
+# Domain: editorial (实体档案与专题编委会 / Entities & Chronicles Editorial)
 /ledger/entities/** @asderfree
-
-# Domain: chronicles (专题长篇通史与跨洋叙事 / Thematic Chronicles & Cross-Border Essays)
 /ledger/chronicles/** @asderfree
+/ledger/artifacts/** @asderfree
 
-# Domain: bilingual-i18n (中英双语译校 / ZH/EN Bilingual Editorial)
-/ledger/events/**/en.md @asderfree
+# Domain: bilingual-i18n (中英双语译校组 / Bilingual ZH/EN Editorial)
 /ledger/events/**/zh.md @asderfree
-/ledger/entities/**/en.md @asderfree
+/ledger/events/**/en.md @asderfree
 /ledger/entities/**/zh.md @asderfree
-/ledger/chronicles/**/en.md @asderfree
+/ledger/entities/**/en.md @asderfree
 /ledger/chronicles/**/zh.md @asderfree
+/ledger/chronicles/**/en.md @asderfree

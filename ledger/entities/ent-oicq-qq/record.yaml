@@ -5,20 +5,22 @@ name:
   en: OICQ / Tencent QQ
 summary:
   zh: 1999 年诞生的本土即时通讯软件，凭借服务器端漫游好友列表、极小安装包与网吧场景适配，成为一代中国网民的第一个数字身份号码。
-  en: Launched in 1999 as OICQ, Tencent's instant messenger won China's internet cafes with server-side buddy lists and compact clients, becoming a generation's first persistent digital ID.
+  en: Launched in 1999 as OICQ, Tencent's instant messenger won China's internet
+    cafes with server-side buddy lists and compact clients, becoming a
+    generation's first persistent digital ID.
 aliases:
-  - "OICQ 99"
-  - "Tencent QQ"
-  - "小企鹅"
+  - OICQ 99
+  - Tencent QQ
+  - 小企鹅
 era_span:
   start: 1999-bbs
   end: 2024-ai
-  years: "1999 — Present"
+  years: 1999 — Present
 track: cn
 related_events:
   - evt-1999-qq-tianya-dialup
   - evt-2011-wechat-superapp
   - evt-2024-digital-rot
 curators_signed:
-  - "@curator-cn-culture"
-  - "@curator-cn-mobile"
+  - "@curator-culture"
+  - "@curator-products"

@@ -5,15 +5,17 @@ name:
   en: TCP/IP Protocol Suite
 summary:
   zh: 支撑全球互联网互联互通的分组交换与端到端通信基石，由 Vint Cerf 与 Bob Kahn 设计并于 1983 年在 ARPANET 全面切换启用。
-  en: The packet-switching and end-to-end communication foundation of the global Internet, designed by Vint Cerf and Bob Kahn and adopted across ARPANET on January 1, 1983.
+  en: The packet-switching and end-to-end communication foundation of the global
+    Internet, designed by Vint Cerf and Bob Kahn and adopted across ARPANET on
+    January 1, 1983.
 aliases:
-  - "RFC 675 / RFC 791 / RFC 793"
-  - "Internet Protocol Suite"
-  - "网际互连协议"
+  - RFC 675 / RFC 791 / RFC 793
+  - Internet Protocol Suite
+  - 网际互连协议
 era_span:
   start: 1969-crt
   end: 2024-ai
-  years: "1974 — Present"
+  years: 1974 — Present
 track: global
 related_events:
   - evt-1969-arpanet-lo
@@ -21,5 +23,5 @@ related_events:
   - evt-1993-mosaic-www
   - evt-2013-greader-heartbleed
 curators_signed:
-  - "@curator-protocols"
-  - "@curator-early-net"
+  - "@curator-tech"
+  - "@curator-editorial"

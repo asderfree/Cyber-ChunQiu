@@ -1,240 +1,231 @@
-governance_version: "1.0.0"
+governance_version: "1.1.0"
 
 approval_policy:
   primary_fact_min_approvals: 2
   oral_memory_min_approvals: 1
   curator_rfc_quorum: 0.67
 
+# ==============================================================================
+# EXTENSIBLE DOMAIN TAXONOMY (Data-Driven — Zero Code Changes Needed to Expand!)
+# - category: "content"   -> Publicly browsable & selectable in submission forms
+# - category: "editorial" -> Behind-the-scenes editorial & translation workflows
+# To add a new domain (e.g. "hardware", "anime", "commerce"), add a block below
+# and run `npm run ledger:sync-codeowners`.
+# ==============================================================================
 domains:
-  protocols:
+  tech:
+    category: content
     name:
-      zh: "底层协议与基础设施"
-      en: "Core Protocols & Infrastructure"
+      zh: "技术与基建"
+      en: "Tech & Infrastructure"
+    description:
+      zh: "让互联网跑起来的底层硬核事：网线专线、协议标准、浏览器、开源底座、重大安全漏洞与 AI 技术突破。"
+      en: "The technical backbone of the Net: cables, protocols, browsers, open-source foundations, major security incidents, and AI breakthroughs."
+    tags:
+      zh: ["协议与标准", "国际专线", "浏览器", "开源底座", "网络安全"]
+      en: ["Protocols", "Connectivity", "Browsers", "Open Source", "Security"]
     paths:
-      - "/ledger/events/protocols/**"
-      - "/ledger/artifacts/protocols/**"
+      - "/ledger/events/tech/**"
     min_approvals: 2
     curators:
-      - "@curator-protocols"
-      - "@curator-early-net"
+      - "@curator-tech"
+      - "@curator-editorial"
 
-  web-standards:
+  products:
+    category: content
     name:
-      zh: "万维网标准与开放平台"
-      en: "Web Standards & Open Platforms"
+      zh: "产品与工具"
+      en: "Apps & Products"
+    description:
+      zh: "改变日常生活的网站、软件与科技产品：搜索引擎、门户、电商支付、超级 App 与对话式 AI 应用。"
+      en: "Websites, apps, and software that reshaped daily life: search engines, portals, super-apps, e-commerce, and AI interfaces."
+    tags:
+      zh: ["搜索引擎", "超级App", "AI应用", "电商与支付", "门户与工具"]
+      en: ["Search", "Super-Apps", "AI Apps", "E-Commerce", "Tools"]
     paths:
-      - "/ledger/events/web-standards/**"
+      - "/ledger/events/products/**"
     min_approvals: 2
     curators:
-      - "@curator-web-standards"
-      - "@curator-protocols"
+      - "@curator-products"
+      - "@curator-tech"
 
-  cn-early:
+  community:
+    category: content
     name:
-      zh: "中国互联网早期接入史"
-      en: "Early Chinese Internet Connectivity"
+      zh: "社区与社交"
+      en: "Social & Communities"
+    description:
+      zh: "人们在网上聊天、发帖、聚集和交朋友的地方：高校 BBS、论坛、贴吧、豆瓣、博客、RSS、Twitter 与微博。"
+      en: "Where people gathered to chat, post, and build public squares: campus BBS, forums, blogs, RSS, Twitter, and Weibo."
+    tags:
+      zh: ["高校BBS", "贴吧与豆瓣", "博客与RSS", "微博与广场", "即时通讯"]
+      en: ["Campus BBS", "Forums", "Blogs & RSS", "Microblogging", "Messaging"]
     paths:
-      - "/ledger/events/cn-early/**"
+      - "/ledger/events/community/**"
     min_approvals: 2
     curators:
-      - "@curator-cn-early"
-      - "@curator-protocols"
+      - "@curator-community"
+      - "@curator-culture"
 
-  cn-bbs:
+  games:
+    category: content
     name:
-      zh: "中文高校 BBS 与早期社区"
-      en: "Chinese University BBS & Early Forums"
+      zh: "游戏与娱乐"
+      en: "Games & Entertainment"
+    description:
+      zh: "网游、Flash 小游戏、页游、电竞、二次元、弹幕视频与直播等塑造几代人青春的数字娱乐史（可持续细分子领域）。"
+      en: "Online games, Flash classics, MMORPGs, esports, anime/ACG, danmaku video, and streaming culture (designed for ongoing sub-genre expansion)."
+    tags:
+      zh: ["端游与网游", "Flash与页游", "电竞与公会", "二次元与弹幕", "影音直播"]
+      en: ["MMORPGs", "Flash & Web Games", "Esports", "ACG & Danmaku", "Streaming"]
     paths:
-      - "/ledger/events/cn-bbs/**"
-    min_approvals: 2
-    curators:
-      - "@curator-cn-bbs"
-      - "@curator-cn-culture"
-
-  cn-culture:
-    name:
-      zh: "中文互联网亚文化与口述记忆"
-      en: "Chinese Cyber Culture & Oral History"
-    paths:
-      - "/ledger/events/cn-culture/**"
+      - "/ledger/events/games/**"
     min_approvals: 1
     curators:
-      - "@curator-cn-culture"
-      - "@curator-archive"
+      - "@curator-games"
+      - "@curator-culture"
 
-  cn-mobile:
+  culture:
+    category: content
     name:
-      zh: "移动互联与超级 App 演化"
-      en: "Mobile Era & Super-App Divergence"
+      zh: "文化与记忆"
+      en: "Culture & Memories"
+    description:
+      zh: "老网民的共同体感与流行文化：56K 拨号与网吧记忆、热梗、表情包、早期网文、个人主页与时代情绪。"
+      en: "Shared netizen memories and cyber folklore: 56K dial-up, cybercafes, memes, web fiction, personal homepages, and collective moods."
+    tags:
+      zh: ["拨号与网吧", "网络热梗", "表情包", "早期网文", "亲历者口述"]
+      en: ["Dial-Up & Cybercafes", "Memes", "Web Fiction", "Homepages", "Oral History"]
     paths:
-      - "/ledger/events/cn-mobile/**"
+      - "/ledger/events/culture/**"
+    min_approvals: 1
+    curators:
+      - "@curator-culture"
+      - "@curator-society"
+
+  society:
+    category: content
+    name:
+      zh: "公共与归档"
+      en: "Society & Archives"
+    description:
+      zh: "互联网与现实世界碰撞出的公共事件与存亡议题：平台停服、数字腐烂抢救、隐私监管、行业大战与开放生态。"
+      en: "Where the Net meets society: platform shutdowns, fighting link rot, digital preservation, privacy, regulation, and platform wars."
+    tags:
+      zh: ["数字腐烂抢救", "停服与归档", "隐私与规则", "开放vs封闭", "行业大战"]
+      en: ["Digital Preservation", "Shutdowns", "Privacy & Policy", "Open vs Closed", "Platform Wars"]
+    paths:
+      - "/ledger/events/society/**"
     min_approvals: 2
     curators:
-      - "@curator-cn-mobile"
-      - "@curator-cn-culture"
+      - "@curator-society"
+      - "@curator-tech"
 
-  security:
+  editorial:
+    category: editorial
     name:
-      zh: "网络安全与开源基础设施事件"
-      en: "Security & Open-Source Infrastructure"
-    paths:
-      - "/ledger/events/security/**"
-    min_approvals: 2
-    curators:
-      - "@curator-security"
-      - "@curator-protocols"
-
-  ai-era:
-    name:
-      zh: "算法分发与生成式 AI 纪元"
-      en: "Algorithmic Feeds & Generative AI Era"
-    paths:
-      - "/ledger/events/ai-era/**"
-    min_approvals: 2
-    curators:
-      - "@curator-ai-era"
-      - "@curator-web-standards"
-
-  entities:
-    name:
-      zh: "核心实体档案（协议/平台/社区/人物/梗）"
-      en: "Core Entities (Protocols, Platforms, Communities, People, Memes)"
+      zh: "实体档案与专题编委会"
+      en: "Entities & Chronicles Editorial"
+    description:
+      zh: "负责跨主题的人物/产品实体档案（纪传体）与长篇专题史卷（纪事本末）的统筹审校。"
+      en: "Coordinates cross-domain Entity profiles and long-form Chronicle essays."
     paths:
       - "/ledger/entities/**"
-    min_approvals: 2
-    curators:
-      - "@curator-protocols"
-      - "@curator-web-standards"
-      - "@curator-cn-culture"
-
-  chronicles:
-    name:
-      zh: "专题长篇通史与跨洋叙事"
-      en: "Thematic Chronicles & Cross-Border Essays"
-    paths:
       - "/ledger/chronicles/**"
+      - "/ledger/artifacts/**"
     min_approvals: 2
     curators:
-      - "@curator-web-standards"
-      - "@curator-cn-culture"
-      - "@curator-bilingual"
+      - "@curator-editorial"
+      - "@curator-society"
 
   bilingual-i18n:
+    category: editorial
     name:
-      zh: "中英双语译校"
-      en: "ZH/EN Bilingual Editorial"
+      zh: "中英双语译校组"
+      en: "Bilingual ZH/EN Editorial"
+    description:
+      zh: "负责中英文叙事正文的术语统一、译校与双语补全。"
+      en: "Maintains terminology consistency and bilingual narrative translations across ZH and EN."
     paths:
-      - "/ledger/events/**/en.md"
       - "/ledger/events/**/zh.md"
-      - "/ledger/entities/**/en.md"
+      - "/ledger/events/**/en.md"
       - "/ledger/entities/**/zh.md"
-      - "/ledger/chronicles/**/en.md"
+      - "/ledger/entities/**/en.md"
       - "/ledger/chronicles/**/zh.md"
+      - "/ledger/chronicles/**/en.md"
     min_approvals: 1
     curators:
       - "@curator-bilingual"
 
-
 curators:
-  - id: "@curator-protocols"
+  - id: "@curator-tech"
     github: "@asderfree"
     display_name:
-      zh: "协议史官组"
-      en: "Protocol Curators"
-    domains: ["protocols", "web-standards", "cn-early", "security", "entities"]
+      zh: "技术与基建审校"
+      en: "Tech & Infra Curator"
+    domains: ["tech", "products", "society"]
     pgp_fingerprint: "4A91 8C2E D710 3F21 90BC"
     role: "domain_curator"
     joined_at: "2026-01-01"
     status: "active"
 
-  - id: "@curator-early-net"
+  - id: "@curator-products"
     github: "@asderfree"
     display_name:
-      zh: "前万维网史官"
-      en: "Pre-Web Historian"
-    domains: ["protocols"]
-    pgp_fingerprint: "9C12 44FA 1039 8E22 7D01"
+      zh: "产品与工具审校"
+      en: "Apps & Products Curator"
+    domains: ["products"]
     role: "domain_curator"
     joined_at: "2026-01-01"
     status: "active"
 
-  - id: "@curator-web-standards"
+  - id: "@curator-community"
     github: "@asderfree"
     display_name:
-      zh: "开放网络史官"
-      en: "Open Web Historian"
-    domains: ["web-standards", "ai-era", "entities", "chronicles"]
+      zh: "社区与社交审校"
+      en: "Social & Communities Curator"
+    domains: ["community"]
     role: "domain_curator"
     joined_at: "2026-01-01"
     status: "active"
 
-  - id: "@curator-cn-early"
+  - id: "@curator-games"
     github: "@asderfree"
     display_name:
-      zh: "中文互联接入史官"
-      en: "Early CN Internet Curator"
-    domains: ["cn-early", "cn-bbs"]
+      zh: "游戏与娱乐审校"
+      en: "Games & Entertainment Curator"
+    domains: ["games"]
     role: "domain_curator"
     joined_at: "2026-01-01"
     status: "active"
 
-  - id: "@curator-cn-bbs"
+  - id: "@curator-culture"
     github: "@asderfree"
     display_name:
-      zh: "中文 BBS 史官"
-      en: "Chinese BBS Curator"
-    domains: ["cn-bbs"]
+      zh: "文化与记忆审校"
+      en: "Culture & Memories Curator"
+    domains: ["culture", "community", "games"]
     role: "domain_curator"
     joined_at: "2026-01-01"
     status: "active"
 
-  - id: "@curator-cn-culture"
+  - id: "@curator-society"
     github: "@asderfree"
     display_name:
-      zh: "中文赛博文化史官"
-      en: "Chinese Cyber Culture Curator"
-    domains: ["cn-culture", "cn-bbs", "cn-mobile", "entities", "chronicles"]
-    role: "domain_curator"
-    joined_at: "2026-01-01"
-    status: "active"
-
-  - id: "@curator-cn-mobile"
-    github: "@asderfree"
-    display_name:
-      zh: "移动互联史官"
-      en: "Mobile & Super-App Curator"
-    domains: ["cn-mobile"]
-    role: "domain_curator"
-    joined_at: "2026-01-01"
-    status: "active"
-
-  - id: "@curator-security"
-    github: "@asderfree"
-    display_name:
-      zh: "安全事件史官"
-      en: "Security Historian"
-    domains: ["security"]
-    role: "domain_curator"
-    joined_at: "2026-01-01"
-    status: "active"
-
-  - id: "@curator-ai-era"
-    github: "@asderfree"
-    display_name:
-      zh: "AI 纪元史官"
-      en: "AI Era Curator"
-    domains: ["ai-era"]
-    role: "domain_curator"
-    joined_at: "2026-01-01"
-    status: "active"
-
-  - id: "@curator-archive"
-    github: "@asderfree"
-    display_name:
-      zh: "数字文物归档官"
-      en: "Digital Archivist"
-    domains: ["cn-culture"]
+      zh: "公共与归档审校"
+      en: "Society & Archives Curator"
+    domains: ["society", "culture", "editorial"]
     role: "archivist"
+    joined_at: "2026-01-01"
+    status: "active"
+
+  - id: "@curator-editorial"
+    github: "@asderfree"
+    display_name:
+      zh: "实体与专题编委"
+      en: "Entities & Chronicles Editor"
+    domains: ["editorial", "tech"]
+    role: "domain_curator"
     joined_at: "2026-01-01"
     status: "active"
 
@@ -243,7 +234,7 @@ curators:
     display_name:
       zh: "中英双语译校组"
       en: "Bilingual Editorial Team"
-    domains: ["bilingual-i18n", "chronicles"]
+    domains: ["bilingual-i18n"]
     role: "bilingual_editor"
     joined_at: "2026-01-01"
     status: "active"

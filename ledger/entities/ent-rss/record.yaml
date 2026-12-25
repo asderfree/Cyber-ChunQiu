@@ -5,15 +5,17 @@ name:
   en: RSS (Really Simple Syndication)
 summary:
   zh: 基于 XML 的开放内容聚合标准，曾串联起独立博客、播客与 Google Reader 的黄金阅读生态，象征用户自主掌控信息流的理想主义。
-  en: An open XML web syndication standard that powered independent blogs, podcasts, and Google Reader—symbolizing user-controlled, algorithm-free reading.
+  en: An open XML web syndication standard that powered independent blogs,
+    podcasts, and Google Reader—symbolizing user-controlled, algorithm-free
+    reading.
 aliases:
-  - "RSS 2.0 / Atom"
-  - "Web Syndication"
-  - "简易信息聚合"
+  - RSS 2.0 / Atom
+  - Web Syndication
+  - 简易信息聚合
 era_span:
   start: 1999-bbs
   end: 2024-ai
-  years: "1999 — Present"
+  years: 1999 — Present
 track: both
 related_events:
   - evt-2006-twitter-rss
@@ -21,5 +23,5 @@ related_events:
   - evt-2013-greader-heartbleed
   - evt-2024-digital-rot
 curators_signed:
-  - "@curator-web-standards"
-  - "@curator-cn-culture"
+  - "@curator-tech"
+  - "@curator-culture"

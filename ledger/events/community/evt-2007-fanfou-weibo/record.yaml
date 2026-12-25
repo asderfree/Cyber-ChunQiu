@@ -1,0 +1,29 @@
+id: evt-2007-fanfou-weibo
+domain: community
+date:
+  start: 2007-05-12
+  precision: day
+era: 2006-web2
+track: cn
+layer: platform
+epistemic_tier: primary_fact
+title:
+  zh: 饭否上线 → 新浪微博重构中文公共舆论广场
+  en: "Fanfou to Sina Weibo: Reinventing the Chinese Public Square"
+summary:
+  zh: 饭否率先将微博客带入中文世界；2009 年新浪微博独创“楼层评论 + 带图转发”机制，与豆瓣、贴吧共同构成中文 UGC 最丰饶的黄金窗口。
+  en: Fanfou introduced microblogging to China in 2007; by 2009 Sina Weibo's
+    nested comments and reposts transformed microblogging into a nationwide
+    public plaza.
+relations:
+  - target: evt-2006-twitter-rss
+    kind: localized_as
+    note:
+      zh: 跨洋变异样本 ← 承袭 Twitter 140 字形态并发展出楼层评论
+      en: Cross-border mutation ← adapted Twitter's 140-char stream with threaded
+        comments
+artifacts:
+  - art-2007-fanfou-snapshot
+curators_signed:
+  - "@curator-community"
+  - "@curator-culture"

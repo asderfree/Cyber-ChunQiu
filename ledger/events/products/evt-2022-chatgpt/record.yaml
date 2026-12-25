@@ -1,0 +1,33 @@
+id: evt-2022-chatgpt
+domain: products
+date:
+  start: 2022-11-30
+  precision: day
+era: 2024-ai
+track: global
+layer: platform
+epistemic_tier: primary_fact
+title:
+  zh: ChatGPT 发布：自然语言成为新互联网交互界面
+  en: "ChatGPT Launches: Natural Language Becomes the New Web Interface"
+summary:
+  zh: 对话式大语言模型在五天内突破百万用户，延续三十年的“搜索框 + 点击网页”范式开始向“自然语言意图 + 智能体代理执行”演进。
+  en: Reaching one million users in five days, conversational LLMs began shifting
+    web interaction from keyword search and page browsing toward
+    natural-language synthesis and autonomous agents.
+relations:
+  - target: evt-1998-google-pagerank
+    kind: replaced
+    note:
+      zh: 动摇传统搜索框范式 ← 1998 PageRank 入口
+      en: Disrupts keyword search paradigm ← 1998 PageRank era
+  - target: evt-2024-digital-rot
+    kind: influenced
+    note:
+      zh: 合成内容激增 → 凸显一手人类历史语料的稀缺性
+      en: Synthetic text surge → elevates value of primary human archives
+artifacts:
+  - art-2022-chatgpt-launch
+curators_signed:
+  - "@curator-products"
+  - "@curator-tech"

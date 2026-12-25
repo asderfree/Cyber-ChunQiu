@@ -1,0 +1,34 @@
+id: evt-2001-legend-flash-games
+domain: games
+date:
+  start: 2001-09-28
+  precision: day
+era: 1999-bbs
+track: cn
+layer: entertainment
+epistemic_tier: primary_fact
+title:
+  zh: 《热血传奇》公测与 Flash 小游戏黄金时代
+  en: Legend of Mir II & China's Golden Age of Flash Games
+summary:
+  zh: 2001 年盛大引进《热血传奇》引爆中国第一代网吧点卡网游狂潮；同一时期，闪客帝国与 4399 等 Flash
+    动画与小游戏让整整一代人第一次在浏览器里玩到轻交互数字娱乐。
+  en: Shanda's 2001 launch of Legend of Mir II ignited China's first cybercafe
+    MMORPG boom, while Flash Empire and 4399 introduced a generation to
+    browser-based interactive games and animation.
+relations:
+  - target: evt-1999-qq-tianya-dialup
+    kind: influenced
+    note:
+      zh: 网吧生态共振 ← 与 QQ 和拨号/网吧时代共同塑形
+      en: Cybercafe synergy ← grew alongside QQ and early cybercafe culture
+  - target: evt-2004-wow-mmorpg
+    kind: influenced
+    note:
+      zh: 开启中国网游商业模式 → 铺垫魔兽世界与大型公会时代
+      en: Pioneered online game monetization → paved the way for WoW
+artifacts:
+  - art-2001-mir2-flash
+curators_signed:
+  - "@curator-games"
+  - "@curator-culture"
