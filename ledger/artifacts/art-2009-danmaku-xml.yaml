@@ -1,0 +1,17 @@
+id: art-2009-danmaku-xml
+title:
+  zh: Mikufans / 哔哩哔哩早期 XML 弹幕流结构归档（2009）
+  en: Early Mikufans / Bilibili XML Danmaku Stream Format Archive (2009)
+kind: log_excerpt
+original_url: https://www.bilibili.com/
+wayback_url: https://web.archive.org/web/20100301000000/http://www.mikufans.cn/
+r2_mirror: r2://chronicle-artifacts/2009/bilibili-danmaku-xml.txt
+ipfs_cid: bafybeig2009danmakuxml016
+captured_at: 2026-12-25
+preview: |-
+  <?xml version="1.0" encoding="UTF-8"?>
+  <i><!-- Mikufans / Bilibili Danmaku Comment Stream (2009) -->
+    <d p="12.40,1,25,16777215,1245988800,0,a1b2c3d4,1">前方高能预警 / 高能注意！</d>
+    <d p="15.80,5,25,16711680,1245988803,0,e5f6a7b8,2">野生字幕君辛苦了 (23333)</d>
+  </i>
+sha256: 03c29d6f30a03523737796c5a48aa7357e806939167543b803733db0330c5f99

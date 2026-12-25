@@ -1,0 +1,32 @@
+id: evt-2020-genshin-blackmyth
+domain: games
+date:
+  start: 2020-09-28
+  end: 2024-08-20
+  precision: day
+era: 2024-ai
+track: both
+layer: entertainment
+epistemic_tier: primary_fact
+title:
+  zh: 从《原神》到《黑神话：悟空》：中国跨平台二次元与买断制 3A 游戏出海破壁
+  en: "From Genshin Impact to Black Myth: Wukong: Chinese Cross-Platform ACG & AAA Games Go Global"
+summary:
+  zh: 2020 年米哈游《原神》以主机/PC/移动全平台同步席卷全球，2024 年游戏科学《黑神话：悟空》创下 Steam 逾 240 万同时在线纪录，标志着中国游戏工业完成从海外代理输入到全球高规格输出的二十年跨越。
+  en: "With miHoYo's Genshin Impact conquering global cross-platform play in 2020 and Game Science's Black Myth: Wukong surpassing 2.4 million concurrent Steam players in 2024, China's game industry completed a two-decade arc from foreign MMO importer to world-class global exporter."
+relations:
+  - target: evt-2004-wow-mmorpg
+    kind: built_on
+    note:
+      zh: 跨越二十年工业积累 ← 从代理运营海外网游走向自主研发全球级 3D 虚拟世界
+      en: Two decades of craft maturation ← moving from importing foreign MMOs to exporting flagship 3D worlds
+  - target: evt-2009-bilibili-danmaku
+    kind: built_on
+    note:
+      zh: 根植于 B 站等中文二次元与硬核玩家社群 ← 创作者宣发与同人文化助推全球破圈
+      en: Rooted in Bilibili's ACG & core gamer communities ← creator hype & fan remixes fueled global reach
+artifacts:
+  - art-2020-cn-global-games
+curators_signed:
+  - "@curator-games"
+  - "@curator-culture"

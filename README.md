@@ -32,3 +32,18 @@ npm run ledger:archive-check     # 防断链镜像检查
 npm run build                    # 校验 + 导出开放归档包 + Astro 构建 + Pagefind 双语索引
 npm run dev                      # 本地开发预览
 ```
+
+## 绑定自定义域名与 RSS 订阅 / Custom Domain (CNAME) & RSS Feeds
+
+### 1 文件自动切换自定义域名（1-File CNAME Setup）
+1. 在仓库根目录创建 `CNAME` 文件，仅写入目标域名（例如 `chronicle.example.com`，不要加 `https://`），提交并推送至 `main`。
+2. 在域名 DNS 服务商处添加指向 `<owner>.github.io` 的 `CNAME` 记录（根域名使用 GitHub Pages 的 `A`/`ALIAS` 记录），并在仓库 **Settings → Pages** 中确认 Custom domain 与 **Enforce HTTPS**。
+3. `.github/workflows/deploy-pages.yml` 会自动检测根目录 `CNAME`：
+   - **存在 `CNAME`**：自动设置 `SITE_URL="https://<domain>"`、`BASE_PATH="/"`，并在构建后复制 `CNAME` 至 `dist/CNAME`。
+   - **不存在 `CNAME`**：自动回退为 GitHub Pages 子路径 `https://<owner>.github.io/<repo>/`。
+
+### 双语 RSS 2.0 订阅源 / Bilingual RSS 2.0 Feeds
+每次静态构建都会自动生成包含全量校验词条、纪元/主题分类与双语摘要的标准 RSS 2.0 XML：
+- **中文 RSS 2.0**：`https://asderfree.github.io/Cyber-ChunQiu/zh/rss.xml`（绑定自定义域名后为 `https://<your-domain>/zh/rss.xml`）
+- **English RSS 2.0**：`https://asderfree.github.io/Cyber-ChunQiu/en/rss.xml`（自定义域名后为 `https://<your-domain>/en/rss.xml`）
+

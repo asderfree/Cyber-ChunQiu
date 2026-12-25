@@ -1,0 +1,16 @@
+id: art-2025-open-ai-agents
+title:
+  zh: 2025 开放权重推理模型与自主 AI 编程智能体浪潮归档
+  en: 2025 Open-Weight Reasoning Models & Autonomous AI Agents Archive
+kind: web_snapshot
+original_url: https://github.com/deepseek-ai/DeepSeek-R1
+wayback_url: https://web.archive.org/web/20250122000000/https://github.com/deepseek-ai/DeepSeek-R1
+r2_mirror: r2://chronicle-artifacts/2025/open-weights-agents.txt
+ipfs_cid: bafybeig2025openagent0024
+captured_at: 2026-12-25
+preview: |-
+  [Open-Weight Reasoning & Agentic Software Stack · 2025]
+  2025-01-20: DeepSeek-R1 (MIT License) open-weight reasoning release
+  Ecosystem: Open-weight models (DeepSeek / Qwen / Llama) + tool-use protocols (MCP)
+  Paradigm: Prompt-response chat -> autonomous repo-scale coding & multi-agent workflows
+sha256: 55b9b45cbe8534559f16a4a41fd7f48b844301077c48e17de38c6a812974c5d0

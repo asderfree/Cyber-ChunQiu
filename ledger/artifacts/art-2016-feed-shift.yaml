@@ -1,0 +1,16 @@
+id: art-2016-feed-shift
+title:
+  zh: 抖音 / TikTok 竖屏全屏算法信息流交互范式跃迁记录
+  en: Douyin / TikTok Fullscreen Algorithmic Swipe Feed Paradigm Archive
+kind: ui_capture
+original_url: https://www.douyin.com/
+wayback_url: https://web.archive.org/web/20170601000000/https://www.douyin.com/
+r2_mirror: r2://chronicle-artifacts/2016/douyin-tiktok-feed.txt
+ipfs_cid: bafybeig2016feedshift0021
+captured_at: 2026-12-25
+preview: |-
+  [Fullscreen Algorithmic Feed Architecture · 2016-2018]
+  UI Shift: Multi-column list & follow graph -> 9:16 single-card vertical swipe
+  Core Signals: Completion rate, rewatch ratio, dwell time, swipe-away velocity
+  Global Export: Douyin (2016-09) -> TikTok (2017) & Musical.ly merger (2018)
+sha256: d33cc5b18f0d8f916b39fd40449ee13068c8d70da4f645e6cb15351181955f43

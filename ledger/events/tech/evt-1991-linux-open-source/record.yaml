@@ -1,0 +1,36 @@
+id: evt-1991-linux-open-source
+domain: tech
+date:
+  start: "1991-08-25"
+  precision: day
+era: 1993-web1
+track: global
+layer: protocol
+epistemic_tier: primary_fact
+title:
+  zh: Linux 0.01 与 Usenet 发帖：开源协作重塑互联网底座
+  en: "Linux 0.01 on Usenet: Open-Source Collaboration Reshapes the Net's Foundation"
+summary:
+  zh: 1991 年 8 月，芬兰赫尔辛基大学学生林纳斯·托瓦兹在 Usenet 新闻组 comp.os.minix 发出一则谦逊的公告，宣布为 386 电脑编写一个“只是爱好的”自由操作系统内核。与 GNU 工具链结合后，Linux 成长为支撑全球互联网服务器的开源底座。
+  en: In August 1991, Helsinki student Linus Torvalds posted a modest note to the Usenet group comp.os.minix announcing a "just a hobby" free OS kernel for 386 PCs. Paired with the GNU toolchain and GPL, Linux grew into the open-source foundation powering the global Internet.
+relations:
+  - target: evt-1983-tcpip-flagday
+    kind: built_on
+    note:
+      zh: 借助早期互联网新闻组与 FTP 协作 → 跨国开源开发模式第一次成规模运转
+      en: Coordinated over TCP/IP Usenet & FTP → first planetary-scale open-source development
+  - target: evt-2005-git-github
+    kind: influenced
+    note:
+      zh: Linux 内核超大规模协同需求 → 十四年后直接催生 Git 分布式版本控制
+      en: Linux kernel scaling demands → directly sparked the creation of Git 14 years later
+  - target: evt-2013-greader-heartbleed
+    kind: influenced
+    note:
+      zh: 开源基础设施无处不在 → 2014 年 Heartbleed 凸显公共代码维护的脆弱与价值
+      en: Ubiquitous open-source stack → Heartbleed exposed both its reach and maintenance fragility
+artifacts:
+  - art-1991-linux-usenet
+curators_signed:
+  - "@curator-tech"
+  - "@curator-editorial"

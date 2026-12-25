@@ -1,0 +1,16 @@
+id: art-2013-lets-encrypt
+title:
+  zh: RFC 7258 全网加密共识与 Let's Encrypt 自动化证书体系档案
+  en: IETF RFC 7258 & Let's Encrypt Automated HTTPS Archive
+kind: rfc_doc
+original_url: https://datatracker.ietf.org/doc/html/rfc7258
+wayback_url: https://web.archive.org/web/20140601000000/https://datatracker.ietf.org/doc/html/rfc7258
+r2_mirror: r2://chronicle-artifacts/2013/rfc7258-letsencrypt.txt
+ipfs_cid: bafybeig2013letsencryp019
+captured_at: 2026-12-25
+preview: |-
+  [IETF RFC 7258 (2014-05) & ISRG Let's Encrypt (2015-2016)]
+  RFC 7258: "Pervasive Monitoring Is an Attack"
+  ACME Protocol: Automated, free, open X.509 TLS certificates
+  Global HTTPS page loads: ~25% (2013) -> >90% (2020s)
+sha256: 11dea62f05d695eb0c66731dcbd237a675822cfbb59596f969c5a75cbed778a2

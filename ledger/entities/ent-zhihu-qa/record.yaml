@@ -1,0 +1,25 @@
+id: ent-zhihu-qa
+kind: community
+name:
+  zh: 知乎与中文知识问答社区
+  en: Zhihu Chinese Knowledge Community
+summary:
+  zh: 2011 年以邀请制起步的中文网络问答社区，以话题图谱与赞同排序沉淀了十余年跨学科长文解答，是移动围墙花园时代少数保持公网可检索性的中文知识库。
+  en: Launched invite-only in 2011, China's flagship Q&A platform organized a decade of expert essays via topic graphs and upvote curation—remaining one of the few openly indexable Chinese knowledge archives in the app era.
+aliases:
+  - 知乎
+  - Zhihu
+  - 邀请制问答
+  - 中文问答社区
+era_span:
+  start: 2011-skeuo
+  end: 2024-ai
+  years: 2011 — Present
+track: cn
+related_events:
+  - evt-1995-shuimu-bbs
+  - evt-2011-zhihu-launch
+  - evt-2024-digital-rot
+curators_signed:
+  - "@curator-community"
+  - "@curator-editorial"

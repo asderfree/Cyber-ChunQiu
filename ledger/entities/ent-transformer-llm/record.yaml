@@ -1,0 +1,26 @@
+id: ent-transformer-llm
+kind: protocol
+name:
+  zh: Transformer 架构与大语言模型
+  en: Transformer & Foundation Models
+summary:
+  zh: 源自 2017 年自注意力论文的神经网络通用底座，借规模定律驱动生成式 AI、开放权重推理模型与自主软件智能体，正在重塑搜索、编程与人机交互的根本范式。
+  en: Originating in the 2017 self-attention paper, the universal neural architecture whose scaling laws power generative AI, open-weight reasoning models, and autonomous software agents—redefining search, coding, and human-computer interaction.
+aliases:
+  - Transformer
+  - Self-Attention
+  - LLM
+  - 大语言模型
+  - Foundation Models
+era_span:
+  start: 2024-ai
+  end: 2024-ai
+  years: 2017 — Present
+track: both
+related_events:
+  - evt-2017-transformer-paper
+  - evt-2022-chatgpt
+  - evt-2025-open-weights-agents
+curators_signed:
+  - "@curator-tech"
+  - "@curator-editorial"

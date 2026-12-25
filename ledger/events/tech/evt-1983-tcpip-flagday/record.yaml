@@ -1,0 +1,36 @@
+id: evt-1983-tcpip-flagday
+domain: tech
+date:
+  start: "1983-01-01"
+  precision: day
+era: 1969-crt
+track: global
+layer: protocol
+epistemic_tier: primary_fact
+title:
+  zh: TCP/IP 旗帜日：阿帕网全网切换与现代互联网的真正生日
+  en: "TCP/IP Flag Day: ARPANET's Switchover & the Birthday of the Modern Internet"
+summary:
+  zh: 1983 年 1 月 1 日，ARPANET 依据 RFC 801 正式停用旧协议 NCP，全网强制切换至 TCP/IP。这一“旗帜日”让异构网络第一次拥有了通用语言，标志着现代意义上“网络之网（Internet）”的诞生。
+  en: On January 1, 1983, ARPANET retired its legacy NCP protocol per RFC 801 and cut over completely to TCP/IP. This "Flag Day" gave disparate computer networks a shared lingua franca, marking the true birthday of the modern Internet.
+relations:
+  - target: evt-1969-arpanet-lo
+    kind: built_on
+    note:
+      zh: 从单一阿帕网演进 → 异构网络互联的通用协议栈
+      en: Evolved beyond single-network ARPANET → universal internetworking protocol suite
+  - target: evt-1993-mosaic-www
+    kind: influenced
+    note:
+      zh: 端到端分组传输基石 → 十年后托起万维网与 HTTP 爆发
+      en: End-to-end packet foundation → enabled the Web and HTTP boom a decade later
+  - target: evt-1994-cn-64k-line
+    kind: influenced
+    note:
+      zh: 全球 TCP/IP 标准定型 → 中国 1994 年全功能接入互联网所遵循的底层协议
+      en: Global TCP/IP standard → underlying protocol for China's 1994 full connectivity
+artifacts:
+  - art-1983-rfc801-tcpip
+curators_signed:
+  - "@curator-tech"
+  - "@curator-editorial"

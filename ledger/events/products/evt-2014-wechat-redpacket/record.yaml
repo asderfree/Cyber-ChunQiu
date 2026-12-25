@@ -1,0 +1,31 @@
+id: evt-2014-wechat-redpacket
+domain: products
+date:
+  start: 2014-01-27
+  precision: day
+era: 2011-skeuo
+track: cn
+layer: platform
+epistemic_tier: primary_fact
+title:
+  zh: 微信红包引爆移动支付：中国跳过信用卡时代，一步迈入二维码无现金社会
+  en: "WeChat Red Packet Ignites QR Payments: China Leapfrogs Credit Cards to Mobile Cashlessness"
+summary:
+  zh: 2014 年农历春节，微信推出“拼手气群红包”游戏化社交玩法，在数天内完成数千万张银行卡绑定，与支付宝共同引爆低成本二维码扫码支付，令中国率先跨越实体信用卡阶段。
+  en: During the 2014 Lunar New Year, WeChat's gamified group Red Packets bound tens of millions of bank cards within days—igniting a QR-code payment revolution alongside Alipay that let China leapfrog physical credit cards entirely.
+relations:
+  - target: evt-2011-wechat-superapp
+    kind: built_on
+    note:
+      zh: 依托微信熟人社交链 → 用民俗红包一夜打通金融支付闭环
+      en: Leveraged WeChat's social graph → turned festive gifting into instant payment onboarding
+  - target: evt-2007-iphone-mobile-web
+    kind: diverged_from
+    note:
+      zh: 廉价摄像头扫码替代高成本 POS 机与 NFC → 走出独特的亚洲移动支付路线
+      en: Zero-hardware paper QR codes bypassed POS terminals & NFC → a uniquely mobile-first leapfrog
+artifacts:
+  - art-2014-wechat-pay
+curators_signed:
+  - "@curator-products"
+  - "@curator-tech"

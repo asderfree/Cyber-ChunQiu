@@ -1,0 +1,36 @@
+id: evt-2003-baidu-tieba
+domain: community
+date:
+  start: "2003-12-03"
+  precision: day
+era: 1999-bbs
+track: cn
+layer: community
+epistemic_tier: primary_fact
+title:
+  zh: 百度贴吧上线：以关键词为锚点的中文草根社区大爆炸
+  en: "Baidu Tieba Launches: Keyword-Anchored Grassroots Forums & Chinese Meme Culture"
+summary:
+  zh: 2003 年 12 月 3 日，百度产品经理俞军主导的百度贴吧正式上线。凭借“搜什么词就能建什么吧”的极简机制，贴吧成为中国互联网最具草根生命力的亚文化策源地与中文热梗制造机。
+  en: On December 3, 2003, Baidu launched Tieba under product lead Yu Jun. By turning any search keyword into an instant forum, Tieba grew into the Chinese Internet's most vibrant grassroots incubator of subcultures and memes.
+relations:
+  - target: evt-1995-shuimu-bbs
+    kind: diverged_from
+    note:
+      zh: 打破高校 BBS 门槛与固定版块层级 → 任意关键词即刻生成开放兴趣吧
+      en: Broke past campus BBS gatekeeping → any keyword instantly spawned an open forum
+  - target: evt-1999-qq-tianya-dialup
+    kind: influenced
+    note:
+      zh: 与天涯、猫扑共同构成 2000 年代中文论坛亚文化与网络用语三驾马车
+      en: Alongside Tianya and Mop, formed the 2000s triad of Chinese forum folklore and slang
+  - target: evt-2024-digital-rot
+    kind: lagged_echo
+    note:
+      zh: 2019 年贴吧隐藏 2017 年前海量历史旧帖 → 成为中文互联网记忆断层的标志性警钟
+      en: Tieba's 2019 hiding of pre-2017 posts → became a stark emblem of Chinese digital amnesia
+artifacts:
+  - art-2003-baidu-tieba
+curators_signed:
+  - "@curator-community"
+  - "@curator-culture"

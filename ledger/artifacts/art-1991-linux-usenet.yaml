@@ -1,0 +1,19 @@
+id: art-1991-linux-usenet
+title:
+  zh: "Linus Torvalds 在 comp.os.minix 的 Linux 0.01 预告原帖（1991-08-25）"
+  en: "Linus Torvalds Usenet Post on comp.os.minix (Aug 25, 1991)"
+kind: log_excerpt
+original_url: https://groups.google.com/g/comp.os.minix/c/dlNtH7RRrGA
+wayback_url: https://web.archive.org/web/20230101000000/https://groups.google.com/g/comp.os.minix/c/dlNtH7RRrGA
+r2_mirror: r2://chronicle-artifacts/1991/linux-comp-os-minix.txt
+ipfs_cid: bafybeig1991linuxusenet0016
+captured_at: 2026-02-01
+preview: |-
+  From: torvalds@klaava.Helsinki.FI (Linus Benedict Torvalds)
+  Newsgroups: comp.os.minix
+  Subject: What would you like to see most in minix?
+  Date: 25 Aug 91 20:57:08 GMT
+
+  I'm doing a (free) operating system (just a hobby, won't be big and
+  professional like gnu) for 386(486) AT clones.
+sha256: 5ff891c49ac4be4b42c9c6bc4e21a16409853d59126ea494cfbfa720062a50b0

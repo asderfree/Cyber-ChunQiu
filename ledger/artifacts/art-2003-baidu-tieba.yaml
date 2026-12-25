@@ -1,0 +1,16 @@
+id: art-2003-baidu-tieba
+title:
+  zh: "2003 百度贴吧上线初期界面与关键词建吧快照"
+  en: "2003 Baidu Tieba Early Launch Interface & Keyword Bar Snapshot"
+kind: web_snapshot
+original_url: https://tieba.baidu.com/
+wayback_url: https://web.archive.org/web/20040201000000/http://post.baidu.com/
+r2_mirror: r2://chronicle-artifacts/2003/baidu-tieba-launch.txt
+ipfs_cid: bafybeig2003baidutieba0021
+captured_at: 2026-02-01
+preview: |-
+  [post.baidu.com · 百度贴吧 2003-12-03]
+  请输入吧名: [________________]  [进入贴吧]  [贴吧搜索]
+  > 规则: 全球最大的中文社区 —— 任何搜索关键词皆可即刻生成独立讨论吧
+  > 经典生态: 吧主自治 | 顶贴机制 | IP 匿名发帖 | 帝吧/魔兽/图拉丁亚文化
+sha256: 0c14a69a74d769a61af748e381d0533a70f7802e1ae47c59d10eddf8ace9a0a0

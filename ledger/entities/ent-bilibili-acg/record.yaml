@@ -1,0 +1,26 @@
+id: ent-bilibili-acg
+kind: community
+name:
+  zh: 哔哩哔哩与弹幕二次元文化
+  en: Bilibili & Danmaku ACG Culture
+summary:
+  zh: 2009 年发源于 Mikufans 的中文弹幕视频与创作者社区，将时间轴弹幕、二次元亚文化、鬼畜二创与泛知识视频编织为中国 Z 世代的数字公共剧场。
+  en: Born in 2009 as Mikufans, China's defining danmaku video and creator community uniting time-synced bullet comments, ACG fandom, remix folklore, and long-form knowledge video for a generation of youth.
+aliases:
+  - B站
+  - Bilibili
+  - Mikufans
+  - 弹幕视频
+  - Danmaku
+era_span:
+  start: 2006-web2
+  end: 2024-ai
+  years: 2009 — Present
+track: cn
+related_events:
+  - evt-2001-legend-flash-games
+  - evt-2009-bilibili-danmaku
+  - evt-2020-genshin-blackmyth
+curators_signed:
+  - "@curator-games"
+  - "@curator-culture"

@@ -1,0 +1,42 @@
+id: evt-1998-cn-three-portals
+domain: products
+date:
+  start: "1998-02"
+  end: "1998-12"
+  precision: month
+era: 1999-bbs
+track: cn
+layer: platform
+epistemic_tier: primary_fact
+title:
+  zh: 新浪、搜狐、网易崛起：中文互联网“三大门户”时代
+  en: "Sina, Sohu & NetEase: The Rise of China's Big Three Web Portals"
+summary:
+  zh: 1998 年，搜狐正式推出中文分类搜索引擎，网易凭 163 免费电子邮箱与个人主页引爆普及，四通利方与华渊合并成立新浪网；三大门户在千禧年前后登陆纳斯达克，塑造了第一代中国网民的“上网首页”。
+  en: In 1998, Sohu launched its Chinese web directory, NetEase scaled massively through free 163 email and homepage hosting, and SRS merged with Sinanet to form Sina. Listing on Nasdaq by 2000, the Big Three portals defined China's first mass-market web experience.
+relations:
+  - target: evt-1994-yahoo-geocities
+    kind: localized_as
+    note:
+      zh: 汲取雅虎门户与免费主页模式 → 结合中文新闻编辑室与本土免费邮箱完成本土化跃迁
+      en: Adapted Yahoo!'s portal playbook → localized via Chinese newsrooms and free email
+  - target: evt-1994-cn-64k-line
+    kind: built_on
+    note:
+      zh: 承接 1994 年联网与 163 公众拨号普及 → 首次把科研网转化为大众商业信息广场
+      en: Built atop China's 1994 link and 163 dial-up → turned academic wiring into a mass media square
+  - target: evt-2000-personal-homepages
+    kind: influenced
+    note:
+      zh: 网易 163 免费主页与搜狐导航 → 孵化出中国第一代草根个人站长生态
+      en: NetEase 163 free hosting & Sohu directories → nurtured China's first grassroots webmasters
+  - target: evt-2007-fanfou-weibo
+    kind: influenced
+    note:
+      zh: 新浪积累的媒体基因与名人博客资源 → 十年后直接托起新浪微博的爆发
+      en: Sina's media newsroom and celebrity blog ecosystem → propelled Sina Weibo a decade later
+artifacts:
+  - art-1998-cn-portals
+curators_signed:
+  - "@curator-products"
+  - "@curator-tech"

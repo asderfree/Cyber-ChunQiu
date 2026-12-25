@@ -1,0 +1,31 @@
+id: evt-2013-snowden-https
+domain: society
+date:
+  start: 2013-06-05
+  precision: day
+era: 2011-skeuo
+track: global
+layer: protocol
+epistemic_tier: primary_fact
+title:
+  zh: 斯诺登事件与全网 HTTPS 化：RFC 7258 与 Let's Encrypt 重塑传输加密底线
+  en: "Snowden Disclosures & HTTPS Everywhere: RFC 7258 and Let's Encrypt Encrypt the Web"
+summary:
+  zh: 2013 年 6 月斯诺登披露全球大规模明文网络监听计划，震撼互联网工程界，直接催生 IETF RFC 7258 原则与 Let's Encrypt 免费自动化证书，使全球网页在十年内从约 25% 加密跃升至默认全站 HTTPS。
+  en: Edward Snowden's June 2013 disclosures of global dragnet surveillance shook Internet engineering—spurring IETF RFC 7258 and Let's Encrypt's free automated certificates, pushing encrypted web traffic from ~25% to near-universal HTTPS.
+relations:
+  - target: evt-1969-arpanet-lo
+    kind: built_on
+    note:
+      zh: 补齐早期 TCP/IP 明文传输的历史安全债 ← 将端到端加密内嵌为网络默认层
+      en: Repaired cleartext debt from early TCP/IP ← made transport encryption the Web's default
+  - target: evt-2013-greader-heartbleed
+    kind: influenced
+    note:
+      zh: 与 Heartbleed 漏洞共振 → 共同推动 TLS 1.3 升级与免费自动签发基础设施普及
+      en: Reinforced by Heartbleed → drove TLS 1.3 and automated zero-cost CA infrastructure
+artifacts:
+  - art-2013-lets-encrypt
+curators_signed:
+  - "@curator-society"
+  - "@curator-tech"

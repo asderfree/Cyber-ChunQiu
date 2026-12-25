@@ -1,0 +1,31 @@
+id: evt-2025-open-weights-agents
+domain: tech
+date:
+  start: 2025-01-20
+  precision: day
+era: 2024-ai
+track: both
+layer: protocol
+epistemic_tier: primary_fact
+title:
+  zh: 开放权重模型与自主 AI 智能体浪潮：从闭源聊天框走向开源推理与代理式软件工程
+  en: "Open-Weight LLMs & Autonomous AI Agents: From Closed Chatboxes to Open Reasoning and Agentic Software"
+summary:
+  zh: 2025 年初 DeepSeek-R1 等中美开放权重推理模型打破闭源算力垄断，叠加 MCP 等工具调用协议与代码智能体普及，软件开发与网络交互加速从“人机问答”迈向“多智能体自主协作”。
+  en: Starting in early 2025, open-weight reasoning models like DeepSeek-R1—alongside Qwen, Llama, tool protocols such as MCP, and repo-scale coding agents—broke closed-API monopolies and shifted computing from chat boxes to autonomous agentic software workflows.
+relations:
+  - target: evt-2017-transformer-paper
+    kind: built_on
+    note:
+      zh: 混合专家（MoE）与强化学习推理 ← 在 Transformer 底座上大幅压缩训练与推理成本
+      en: MoE & RL reasoning architectures ← slashed training and inference costs atop Transformer foundations
+  - target: evt-2022-chatgpt
+    kind: forked_from
+    note:
+      zh: 从单一闭源对话 API 分叉 → 走向可本地部署的开放权重与自主工具执行智能体
+      en: Forked from closed chat APIs → toward locally runnable open weights and autonomous tool-using agents
+artifacts:
+  - art-2025-open-ai-agents
+curators_signed:
+  - "@curator-tech"
+  - "@curator-editorial"

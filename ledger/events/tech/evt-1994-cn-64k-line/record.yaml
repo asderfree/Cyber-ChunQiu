@@ -1,0 +1,41 @@
+id: evt-1994-cn-64k-line
+domain: tech
+date:
+  start: "1994-04-20"
+  precision: day
+era: 1993-web1
+track: cn
+layer: protocol
+epistemic_tier: primary_fact
+title:
+  zh: 中关村 64K 国际专线开通：中国全功能接入互联网
+  en: "Zhongguancun's 64K Line: China Achieves Full TCP/IP Internet Connectivity"
+summary:
+  zh: 1994 年 4 月 20 日，中关村地区教育与科研示范网络（NCFC）经由美国 Sprint 公司开通 64Kbps 国际专线，中国正式实现与国际互联网的全功能 TCP/IP 连接，成为全球第 77 个接入互联网的国家。
+  en: On April 20, 1994, the National Computing and Networking Facility of China (NCFC) in Zhongguancun activated a 64 Kbps international link via Sprint, achieving full TCP/IP connectivity and making China the 77th nation formally connected to the global Internet.
+relations:
+  - target: evt-1987-cn-first-email
+    kind: built_on
+    note:
+      zh: 从拨号转发电子邮件跨越 → 全功能 TCP/IP 实时互联时代
+      en: Leapfrogged dial-up email relays → full real-time TCP/IP internetworking
+  - target: evt-1983-tcpip-flagday
+    kind: built_on
+    note:
+      zh: 接入全球 TCP/IP 主干路由体系与 DNS 根域
+      en: Joined the global TCP/IP routing fabric and DNS root hierarchy
+  - target: evt-1995-shuimu-bbs
+    kind: influenced
+    note:
+      zh: 中关村三校一院骨干网贯通 → 次年水木清华等高校 BBS 竞相上线
+      en: Zhongguancun academic backbone → sparked campus BBS communities like SMTH a year later
+  - target: evt-1998-cn-three-portals
+    kind: influenced
+    note:
+      zh: 国际出口与 .cn 顶级域落地 → 为中国第一代商业门户与 ISP 铺设跑道
+      en: International gateway & .cn delegation → paved the runway for China's first commercial portals
+artifacts:
+  - art-1994-ncfc-64k
+curators_signed:
+  - "@curator-tech"
+  - "@curator-editorial"

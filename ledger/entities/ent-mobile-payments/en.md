@@ -1,0 +1,5 @@
+China's **QR mobile payments ecosystem** stands as the quintessential case of technological leapfrogging. Whereas Western retail remained anchored to legacy plastic credit-card rails and dedicated POS terminals, low card acceptance among China's small merchants in the early 2010s created open terrain for a software-first alternative.
+
+Building on Alipay's e-commerce escrow foundation and ignited nationwide by **WeChat Red Packets** during the 2014 Lunar New Year, both platforms converged on the humble **printed QR code**. Requiring nothing more than a smartphone camera and a laminated sheet of paper, QR rails brought instant digital settlement to street vendors, rural markets, and transit turnstiles alike.
+
+This frictionless payment layer unlocked China's boom in on-demand delivery, bike-sharing, ride-hailing, and live-stream commerce—while raising lasting public debates around interoperability, cash accessibility for seniors and visitors, and the governance of platform-run financial rails.

@@ -15,159 +15,169 @@
 
 /* 1. 1969–1990: ARPANET / VT100 Phosphor CRT Terminal */
 #app[data-era="1969-crt"] {
-  --era-bg: #050c06;
-  --era-bg-pattern: radial-gradient(circle at 50% 0%, rgba(40, 255, 100, 0.08), transparent 65%);
-  --era-surface: #09160b;
-  --era-surface-alt: #0d2111;
-  --era-fg: #39ff6a;
-  --era-muted: #1da844;
-  --era-accent: #7dff9b;
+  --era-bg: #040b06;
+  --era-bg-pattern: radial-gradient(circle at 50% 0%, rgba(74, 240, 120, 0.10), transparent 62%),
+                    radial-gradient(circle at 50% 100%, rgba(16, 84, 38, 0.14), transparent 55%);
+  --era-surface: #08150b;
+  --era-surface-alt: #0d2011;
+  --era-fg: #6ef590;
+  --era-muted: #45c46b;
+  --era-accent: #9bffb3;
   --era-accent-cn: #facc15;
-  --era-accent-fg: #041006;
-  --era-border: #1e6e31;
+  --era-accent-fg: #031105;
+  --era-border: #23783b;
   --era-border-style: dashed;
   --era-border-width: 1px;
   --era-radius: 0px;
-  --era-shadow: 0 0 18px rgba(57, 255, 106, 0.12);
+  --era-shadow: 0 0 20px rgba(82, 245, 126, 0.11), inset 0 0 24px rgba(57, 255, 106, 0.03);
   --era-font-body: "SFMono-Regular", Menlo, Monaco, Consolas, "Courier New", monospace;
   --era-font-head: "SFMono-Regular", Menlo, Monaco, Consolas, "Courier New", monospace;
-  --era-chrome-bg: #0b1f0e;
-  --era-chrome-fg: #39ff6a;
-  --era-scanline-opacity: 0.22;
-  --era-btn-bg: transparent;
-  --era-btn-border: #39ff6a;
+  --era-chrome-bg: rgba(9, 25, 12, 0.94);
+  --era-chrome-fg: #72f594;
+  --era-scanline-opacity: 0.16;
+  --era-btn-bg: rgba(18, 52, 26, 0.45);
+  --era-btn-border: #38b85c;
 }
 
 /* 2. 1991–1997: Mosaic / Classic Web 1.0 */
 #app[data-era="1993-web1"] {
   --era-bg: #c0c0c0;
-  --era-bg-pattern: none;
-  --era-surface: #efefef;
-  --era-surface-alt: #dfdfdf;
-  --era-fg: #111111;
-  --era-muted: #444444;
-  --era-accent: #0000ee;
+  --era-bg-pattern: linear-gradient(180deg, #c6c6c6 0%, #bcbcbc 100%);
+  --era-surface: #f4f4f4;
+  --era-surface-alt: #e4e4e4;
+  --era-fg: #121212;
+  --era-muted: #424242;
+  --era-accent: #0000cc;
   --era-accent-cn: #8b0000;
   --era-accent-fg: #ffffff;
-  --era-border: #7f7f7f;
+  --era-border: #767676;
   --era-border-style: outset;
   --era-border-width: 2px;
   --era-radius: 0px;
-  --era-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #808080;
+  --era-shadow: inset 1.5px 1.5px 0 #ffffff, inset -1.5px -1.5px 0 #6e6e6e, 1px 1px 0 rgba(0, 0, 0, 0.35);
   --era-font-body: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
   --era-font-head: Georgia, "Times New Roman", "Songti SC", serif;
   --era-chrome-bg: #d4d0c8;
-  --era-chrome-fg: #000000;
+  --era-chrome-fg: #111111;
   --era-scanline-opacity: 0;
-  --era-btn-bg: #dfdfdf;
-  --era-btn-border: #808080;
+  --era-btn-bg: #e2e0dc;
+  --era-btn-border: #7a7a7a;
 }
 
 /* 3. 1998–2004: Chinese Telnet BBS ANSI × Win98 Portal */
 #app[data-era="1999-bbs"] {
-  --era-bg: #001433;
-  --era-bg-pattern: linear-gradient(180deg, rgba(0, 64, 148, 0.25) 0%, rgba(0, 14, 38, 0) 320px);
-  --era-surface: #071e46;
-  --era-surface-alt: #0c295c;
-  --era-fg: #e2f1ff;
-  --era-muted: #8ab4e8;
+  --era-bg: #00122e;
+  --era-bg-pattern: linear-gradient(180deg, rgba(16, 98, 204, 0.28) 0%, rgba(0, 18, 46, 0) 340px);
+  --era-surface: #071d44;
+  --era-surface-alt: #0d2b61;
+  --era-fg: #eaf4ff;
+  --era-muted: #9bc3f2;
   --era-accent: #38bdf8;
-  --era-accent-cn: #facc15;
-  --era-accent-fg: #001433;
+  --era-accent-cn: #fde047;
+  --era-accent-fg: #00122e;
   --era-border: #3b82f6;
   --era-border-style: solid;
   --era-border-width: 2px;
   --era-radius: 2px;
-  --era-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+  --era-shadow: 4px 4px 0 rgba(0, 0, 0, 0.62), inset 1px 1px 0 rgba(147, 197, 253, 0.16);
   --era-font-body: "Tahoma", "MS Sans Serif", "PingFang SC", "Microsoft YaHei", sans-serif;
   --era-font-head: "SFMono-Regular", Consolas, "Courier New", monospace;
   --era-chrome-bg: linear-gradient(90deg, #000080 0%, #1084d0 100%);
   --era-chrome-fg: #ffffff;
-  --era-scanline-opacity: 0.06;
-  --era-btn-bg: #0c295c;
+  --era-scanline-opacity: 0.05;
+  --era-btn-bg: #0c2b63;
   --era-btn-border: #60a5fa;
 }
 
 /* 4. 2005–2010: Web 2.0 Glossy / Blog / RSS / Fanfou */
 #app[data-era="2006-web2"] {
-  --era-bg: #e8f1f8;
-  --era-bg-pattern: linear-gradient(180deg, #d7e8f7 0%, #f4f8fc 260px);
+  --era-bg: #e5eff8;
+  --era-bg-pattern: linear-gradient(180deg, #cfe5f8 0%, #edf4fb 280px, #f7fafd 100%);
   --era-surface: #ffffff;
-  --era-surface-alt: #f0f7fd;
-  --era-fg: #1f2d3d;
-  --era-muted: #52667a;
+  --era-surface-alt: #eef6fd;
+  --era-fg: #1b2a3a;
+  --era-muted: #4b6178;
   --era-accent: #0284c7;
-  --era-accent-cn: #f97316;
+  --era-accent-cn: #ea580c;
   --era-accent-fg: #ffffff;
-  --era-border: #b8d3e8;
+  --era-border: #b3d0e8;
   --era-border-style: solid;
   --era-border-width: 1px;
   --era-radius: 14px;
-  --era-shadow: 0 6px 18px rgba(15, 76, 129, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --era-shadow: 0 8px 22px rgba(14, 74, 128, 0.11), 0 2px 5px rgba(14, 74, 128, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.98);
   --era-font-body: "Lucida Grande", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
   --era-font-head: "Trebuchet MS", "Helvetica Neue", "PingFang SC", sans-serif;
-  --era-chrome-bg: linear-gradient(180deg, #ffffff 0%, #dcebf7 100%);
+  --era-chrome-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(218, 236, 250, 0.94) 100%);
   --era-chrome-fg: #0c4a6e;
   --era-scanline-opacity: 0;
-  --era-btn-bg: linear-gradient(180deg, #ffffff 0%, #e0effa 100%);
-  --era-btn-border: #93c5e6;
+  --era-btn-bg: linear-gradient(180deg, #ffffff 0%, #dceefb 100%);
+  --era-btn-border: #8ec1e6;
 }
 
 /* 5. 2011–2014: Mobile Dawn / Skeuomorphism Linen & Leather */
 #app[data-era="2011-skeuo"] {
-  --era-bg: #dfd6c7;
-  --era-bg-pattern: repeating-linear-gradient(
-    45deg,
-    rgba(92, 68, 44, 0.03) 0px,
-    rgba(92, 68, 44, 0.03) 2px,
-    transparent 2px,
-    transparent 6px
-  );
-  --era-surface: #f8f4ec;
-  --era-surface-alt: #ede5d8;
-  --era-fg: #2b2118;
-  --era-muted: #6b5947;
-  --era-accent: #2d6a4f;
+  --era-bg: #ded4c3;
+  --era-bg-pattern:
+    repeating-linear-gradient(
+      90deg,
+      rgba(92, 68, 44, 0.036) 0px,
+      rgba(92, 68, 44, 0.036) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(92, 68, 44, 0.036) 0px,
+      rgba(92, 68, 44, 0.036) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    radial-gradient(circle at 50% 0%, rgba(255, 250, 240, 0.48), transparent 65%);
+  --era-surface: #faf6ee;
+  --era-surface-alt: #eee6d8;
+  --era-fg: #281e15;
+  --era-muted: #5e4c3b;
+  --era-accent: #1f6347;
   --era-accent-cn: #9a3412;
   --era-accent-fg: #fffdf9;
-  --era-border: #bfa98e;
+  --era-border: #baa285;
   --era-border-style: solid;
   --era-border-width: 1px;
   --era-radius: 10px;
-  --era-shadow: 0 4px 10px rgba(43, 33, 24, 0.14), inset 0 1px 0 #ffffff;
+  --era-shadow: 0 5px 14px rgba(43, 33, 24, 0.14), 0 1px 2px rgba(43, 33, 24, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.92);
   --era-font-body: "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", sans-serif;
   --era-font-head: Georgia, "Songti SC", serif;
-  --era-chrome-bg: linear-gradient(180deg, #5c4028 0%, #3d2817 100%);
-  --era-chrome-fg: #f8efe4;
+  --era-chrome-bg: linear-gradient(180deg, #62442b 0%, #3d2716 100%);
+  --era-chrome-fg: #faf1e6;
   --era-scanline-opacity: 0;
-  --era-btn-bg: linear-gradient(180deg, #fbf8f2 0%, #e5dac9 100%);
-  --era-btn-border: #a89176;
+  --era-btn-bg: linear-gradient(180deg, #fcf9f4 0%, #e4d8c5 100%);
+  --era-btn-border: #a58d71;
 }
 
-/* 6. 2015–2026: Modern Minimalist / Algorithm & AI Stream */
+/* 6. 2015–2026: Modern Minimalist / Algorithm & AI Obsidian Glass */
 #app[data-era="2024-ai"] {
-  --era-bg: #09090d;
-  --era-bg-pattern: radial-gradient(circle at 20% 0%, rgba(139, 92, 246, 0.16), transparent 45%),
-                    radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.12), transparent 45%);
-  --era-surface: rgba(20, 20, 28, 0.9);
-  --era-surface-alt: rgba(30, 30, 42, 0.76);
-  --era-fg: #f4f4f6;
-  --era-muted: #a1a1b5;
+  --era-bg: #08080c;
+  --era-bg-pattern: radial-gradient(circle at 18% 0%, rgba(139, 92, 246, 0.18), transparent 44%),
+                    radial-gradient(circle at 82% 8%, rgba(56, 189, 248, 0.14), transparent 44%);
+  --era-surface: rgba(20, 20, 30, 0.86);
+  --era-surface-alt: rgba(31, 31, 45, 0.78);
+  --era-fg: #f5f5f8;
+  --era-muted: #a8a8be;
   --era-accent: #a78bfa;
   --era-accent-cn: #38bdf8;
-  --era-accent-fg: #09090d;
-  --era-border: rgba(255, 255, 255, 0.12);
+  --era-accent-fg: #08080c;
+  --era-border: rgba(255, 255, 255, 0.13);
   --era-border-style: solid;
   --era-border-width: 1px;
   --era-radius: 16px;
-  --era-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --era-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   --era-font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
   --era-font-head: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
-  --era-chrome-bg: rgba(14, 14, 20, 0.88);
-  --era-chrome-fg: #f4f4f6;
+  --era-chrome-bg: rgba(12, 12, 18, 0.86);
+  --era-chrome-fg: #f5f5f8;
   --era-scanline-opacity: 0;
-  --era-btn-bg: rgba(255, 255, 255, 0.06);
-  --era-btn-border: rgba(255, 255, 255, 0.16);
+  --era-btn-bg: rgba(255, 255, 255, 0.065);
+  --era-btn-border: rgba(255, 255, 255, 0.17);
 }
 
 /* Reader Safety Mode: Crisp accessible reading layout */
@@ -177,7 +187,7 @@
   --era-surface: #ffffff;
   --era-surface-alt: #f3f4f6;
   --era-fg: #18181b;
-  --era-muted: #52525b;
+  --era-muted: #4b5563;
   --era-accent: #2563eb;
   --era-accent-cn: #c2410c;
   --era-accent-fg: #ffffff;
@@ -188,7 +198,7 @@
   --era-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
   --era-font-body: system-ui, -apple-system, "PingFang SC", sans-serif;
   --era-font-head: system-ui, -apple-system, "PingFang SC", sans-serif;
-  --era-chrome-bg: rgba(255, 255, 255, 0.92);
+  --era-chrome-bg: rgba(255, 255, 255, 0.94);
   --era-chrome-fg: #18181b;
   --era-scanline-opacity: 0;
   --era-btn-bg: #f4f4f5;
@@ -208,8 +218,8 @@
   opacity: var(--era-scanline-opacity);
   background: repeating-linear-gradient(
     0deg,
-    rgba(0, 0, 0, 0.35) 0px,
-    rgba(0, 0, 0, 0.35) 1px,
+    rgba(0, 0, 0, 0.34) 0px,
+    rgba(0, 0, 0, 0.34) 1px,
     transparent 1px,
     transparent 3px
   );
@@ -220,8 +230,9 @@
   background: var(--era-chrome-bg);
   color: var(--era-chrome-fg);
   border-bottom: var(--era-border-width) var(--era-border-style) var(--era-border);
-  backdrop-filter: blur(10px);
-  transition: all 360ms ease;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 360ms ease, color 320ms ease, border-color 320ms ease;
 }
 
 .era-card {
@@ -237,25 +248,83 @@
   transform: translateY(-2px);
 }
 
+/* Era-specific tactile surface details (Zero-CLS: visual only) */
+#app[data-era="1969-crt"] .era-font-head {
+  text-shadow: 0 0 10px rgba(110, 245, 144, 0.24);
+}
+
+#app[data-era="1969-crt"] .era-card-header-strip {
+  background: rgba(16, 48, 22, 0.65);
+  border-bottom: 1px dashed var(--era-border);
+}
+
+#app[data-era="1993-web1"] .era-card-header-strip {
+  background: #dedcd7;
+  border-bottom: 2px groove #a6a6a6;
+}
+
 #app[data-era="1993-web1"] .era-card-title {
   text-decoration: underline;
   color: var(--era-accent);
 }
 
+#app[data-era="1993-web1"] .era-btn {
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #666666;
+}
+
+#app[data-era="1993-web1"] .era-btn:active {
+  box-shadow: inset 1px 1px 0 #666666, inset -1px -1px 0 #ffffff;
+}
+
 #app[data-era="1999-bbs"] .era-card-header-strip {
-  background: linear-gradient(90deg, #0b3b8c 0%, #1d64c2 100%);
+  background: linear-gradient(90deg, #001c64 0%, #106cc4 100%);
   color: #ffffff;
   border-bottom: 1px solid #60a5fa;
 }
 
+#app[data-era="1999-bbs"] .era-btn {
+  box-shadow: inset 1px 1px 0 rgba(147, 197, 253, 0.22);
+}
+
 #app[data-era="2006-web2"] .era-card-header-strip {
-  background: linear-gradient(180deg, #f7fbff 0%, #e5f2fc 100%);
-  border-bottom: 1px solid #cce2f4;
+  background: linear-gradient(180deg, #f8fcff 0%, #e1f0fc 100%);
+  border-bottom: 1px solid #c5dff2;
+}
+
+#app[data-era="2006-web2"] .era-btn {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 2px rgba(14, 74, 128, 0.08);
 }
 
 #app[data-era="2011-skeuo"] .era-card {
-  outline: 1px dashed rgba(139, 90, 43, 0.28);
+  outline: 1px dashed rgba(128, 86, 46, 0.28);
   outline-offset: -5px;
+}
+
+#app[data-era="2011-skeuo"] .era-card-header-strip {
+  background: linear-gradient(180deg, #f5efe3 0%, #e8dcc8 100%);
+  border-bottom: 1px solid #cbb699;
+}
+
+#app[data-era="2011-skeuo"] .era-btn {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px rgba(43, 33, 24, 0.12);
+}
+
+#app[data-era="2011-skeuo"] .era-chrome {
+  box-shadow: 0 3px 10px rgba(32, 20, 10, 0.34), inset 0 -1px 0 rgba(255, 232, 200, 0.14);
+}
+
+#app[data-era="2024-ai"] .era-card {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+#app[data-era="2024-ai"] .era-card:hover {
+  border-color: rgba(167, 139, 250, 0.34);
+}
+
+#app[data-era="2024-ai"] .era-card-header-strip {
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 .era-btn {
@@ -263,7 +332,8 @@
   color: var(--era-fg);
   border: 1px solid var(--era-btn-border);
   border-radius: calc(var(--era-radius) * 0.6);
-  transition: all 220ms ease;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, filter 160ms ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .era-btn:hover {
@@ -275,6 +345,20 @@
   color: var(--era-accent-fg) !important;
   border-color: var(--era-accent) !important;
   font-weight: 600;
+}
+
+/* Keep chrome buttons crisp over dark leather/navy headers */
+#app[data-era="2011-skeuo"] .era-chrome .era-btn:not(.era-btn-active) {
+  background: rgba(255, 247, 236, 0.14);
+  color: #faf1e6;
+  border-color: rgba(248, 231, 206, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+#app[data-era="1999-bbs"] .era-chrome .era-btn:not(.era-btn-active) {
+  background: rgba(4, 24, 70, 0.65);
+  color: #f0f8ff;
+  border-color: rgba(147, 197, 253, 0.55);
 }
 
 .era-badge-global {
@@ -299,9 +383,34 @@
   font-family: var(--era-font-head);
 }
 
+/* Smooth horizontal scroll rail for mobile navigation & era pills */
+.era-scroll-strip {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+
+.era-scroll-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.era-scroll-strip > * {
+  scroll-snap-align: start;
+}
+
+/* Accessible keyboard focus indicator across every era */
+#app a:focus-visible,
+#app button:focus-visible,
+#app input:focus-visible,
+#app select:focus-visible {
+  outline: 2px solid var(--era-accent);
+  outline-offset: 2px;
+}
+
 .chronicle-prose p {
   margin-bottom: 1rem;
-  line-height: 1.75;
+  line-height: 1.78;
 }
 
 .chronicle-prose blockquote {
@@ -329,3 +438,34 @@
 .cursor-blink {
   animation: blink 1s steps(1) infinite;
 }
+
+/* Mobile typography & performance polish (Zero-CLS) */
+@media (max-width: 639px) {
+  .era-bg-layer {
+    background-attachment: scroll;
+  }
+
+  .era-card:hover {
+    transform: none;
+  }
+
+  .chronicle-prose p {
+    line-height: 1.72;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app,
+  .era-chrome,
+  .era-card,
+  .era-btn,
+  .crt-overlay {
+    transition: none !important;
+  }
+
+  .card-pulse,
+  .cursor-blink {
+    animation: none !important;
+  }
+}
+

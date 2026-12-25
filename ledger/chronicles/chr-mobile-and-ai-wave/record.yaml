@@ -1,0 +1,33 @@
+id: chr-mobile-and-ai-wave
+title:
+  zh: 移动跃迁、算法洪流与智能体纪元：2007—2026 的双轨范式大变局
+  en: "Mobile Leapfrog, Algorithmic Feeds, and the Agentic Wave: Twin-Track Paradigm Shifts (2007–2026)"
+subtitle:
+  zh: 从一块触控玻璃与一张纸质收款码，到 9:16 兴趣流逆向出海，再到开放权重与自主 AI 智能体改写软件世界
+  en: From capacitive glass and paper QR codes to 9:16 algorithmic feeds going global—and open-weight models turning AI into autonomous software agents
+summary:
+  zh: 串联初代 iPhone、微信超级 App、二维码红包支付、抖音 / TikTok 全屏算法、中国游戏出海，直至 Transformer、ChatGPT 与 2025 开放权重智能体浪潮，全景回顾二十年间中美双轨互联网从“单向跟随”走向“双向共振”的结构剧变。
+  en: Traces twenty years of twin-track evolution across the iPhone, WeChat super-apps, QR Red Packet payments, Douyin/TikTok fullscreen feeds, global Chinese games, Transformers, ChatGPT, and 2025 open-weight agents—charting how the Internet moved from one-way diffusion to reciprocal global reinvention.
+era_span:
+  start: 2006-web2
+  end: 2024-ai
+  years: 2007 — 2026
+track: both
+featured_events:
+  - evt-2007-iphone-mobile-web
+  - evt-2011-wechat-superapp
+  - evt-2014-wechat-redpacket
+  - evt-2016-douyin-tiktok
+  - evt-2017-transformer-paper
+  - evt-2020-genshin-blackmyth
+  - evt-2022-chatgpt
+  - evt-2025-open-weights-agents
+featured_entities:
+  - ent-wechat
+  - ent-mobile-payments
+  - ent-bilibili-acg
+  - ent-transformer-llm
+curators_signed:
+  - "@curator-editorial"
+  - "@curator-products"
+  - "@curator-tech"

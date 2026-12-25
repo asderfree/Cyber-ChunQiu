@@ -1,0 +1,14 @@
+id: art-2000-homepage-oral
+title:
+  zh: "2000 个人主页黄金年代：163 免费空间与跑马灯代码口述史 #024"
+  en: "Oral History #024: 163 Free Hosting, <marquee> & Early Webmasters (c. 2000)"
+kind: oral_transcript
+r2_mirror: r2://chronicle-artifacts/2000/oral-024-personal-homepages.txt
+ipfs_cid: bafybeig2000homepage0020
+captured_at: 2026-02-01
+preview: |-
+  [CuteFTP -> ftp.163.net / index.htm]
+  <marquee scrollamount="3">★ 欢迎光临小宇的星空小屋 ★ 您是第 000428 位访客</marquee>
+  <bgsound src="laputa.mid" loop="-1">
+  > 口述者 @webmaster-2000: "半夜11点电话费半价才敢拨号上传，最开心的是早上看到留言簿多了三条友情链接。"
+sha256: 8369f4f48d66366d172d1797d5a33c66153e63bcf078d940602bbc2867dd4f43

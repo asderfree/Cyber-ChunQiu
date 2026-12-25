@@ -1,0 +1,32 @@
+id: evt-2003-taobao-alipay
+domain: products
+date:
+  start: "2003-05-10"
+  end: "2003-10-15"
+  precision: day
+era: 1999-bbs
+track: cn
+layer: platform
+epistemic_tier: primary_fact
+title:
+  zh: 淘宝网与支付宝担保交易：破解中国网络信任死结
+  en: "Taobao & Alipay Escrow: Solving the Online Trust Problem in China"
+summary:
+  zh: 2003 年“非典”隔离期间，阿里巴巴秘密孵化 C2C 平台淘宝网，并于同年 10 月上线支付宝担保交易功能，用“买家付款—卖家发货—确认收货再放款”的制度设计，一举打通陌生人网上交易的信任瓶颈。
+  en: Secretly incubated during the 2003 SARS lockdown, Alibaba launched C2C marketplace Taobao in May and Alipay escrow in October—bridging the trust gap between strangers online by holding funds until delivery was confirmed.
+relations:
+  - target: evt-1998-cn-three-portals
+    kind: diverged_from
+    note:
+      zh: 跳出广告驱动的门户媒体范式 → 开创中国 C2C 电商与信用担保基础设施
+      en: Diverged from ad-driven media portals → pioneered C2C commerce and trust infrastructure
+  - target: evt-2011-wechat-superapp
+    kind: influenced
+    note:
+      zh: 支付宝培养出全民线上支付习惯 → 为十年后移动支付与微信红包大战奠定基础
+      en: Alipay normalized digital payments nationwide → laid the groundwork for mobile payment wars
+artifacts:
+  - art-2003-alipay-escrow
+curators_signed:
+  - "@curator-products"
+  - "@curator-tech"

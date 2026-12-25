@@ -44,7 +44,9 @@ const GRAPH_COPY = {
     zoomOut: '缩小',
     zoomReset: '重置视图',
     clearSelection: '清除选中',
-    canvasHint: '拖拽平移 · 滚轮缩放 · 点击节点检验上下游因果',
+    eraJumpLabel: '纪元定位',
+    mobileInspectCta: '查看脉络 ↓',
+    canvasHint: '拖拽平移 · 滚轮/双指缩放 · 点击节点检验上下游因果',
     showingNodes: '节点',
     showingEdges: '连线',
     inspectorOverviewEyebrow: 'LINEAGE INSPECTOR · 脉络检验器',
@@ -71,7 +73,7 @@ const GRAPH_COPY = {
     eyebrow: 'CAUSAL CONSTELLATION · 6 ERAS × DUAL-TRACK LINEAGE MAP',
     pageTitle: 'Evolution Lineage Graph',
     pageSubtitle:
-      'Chronological eras flow left to right; Global Tech occupies the upper lane, Cross-Track sits in the middle, and Chinese Internet runs along the lower lane. Drag to pan, scroll to zoom, and click any node to inspect its causal neighborhood.',
+      'Chronological eras flow left to right; Global Tech occupies the upper lane, Cross-Track sits in the middle, and Chinese Internet runs along the lower lane. Drag to pan, scroll or pinch to zoom, and tap any node to inspect its causal neighborhood.',
     statNodes: 'Events',
     statEdges: 'Causal Links',
     statEras: 'Historical Eras',
@@ -88,7 +90,9 @@ const GRAPH_COPY = {
     zoomOut: 'Zoom out',
     zoomReset: 'Reset',
     clearSelection: 'Clear',
-    canvasHint: 'Drag to pan · Scroll to zoom · Click a node to inspect lineage',
+    eraJumpLabel: 'Era',
+    mobileInspectCta: 'Inspect ↓',
+    canvasHint: 'Drag to pan · Wheel/Pinch zoom · Tap a node to inspect lineage',
     showingNodes: 'nodes',
     showingEdges: 'edges',
     inspectorOverviewEyebrow: 'LINEAGE INSPECTOR',
@@ -193,6 +197,10 @@ const clientGraphData = {
   altLocale,
   width: layout.width,
   height: layout.height,
+  columns: layout.columns.map((c) => ({
+    eraId: c.eraId,
+    centerX: c.centerX,
+  })),
   nodes: layout.nodes.map((n) => {
     const era = eraMap.get(n.era);
     return {
@@ -296,8 +304,8 @@ const activeRelationKinds = layout.relationKinds.filter(
     </div>
 
     <!-- Filter & Camera Controls Bar -->
-    <div class="era-card p-3 sm:p-4 space-y-3 text-xs">
-      <div class="flex flex-wrap items-center justify-between gap-2.5">
+    <div class="era-card p-3 sm:p-4 space-y-2.5 text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <!-- Track Filter -->
         <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label={copy.trackLabel}>
           <span class="font-mono uppercase tracking-wider mr-1" style="color: var(--era-muted);">
@@ -372,20 +380,20 @@ const activeRelationKinds = layout.relationKinds.filter(
         </div>
       </div>
 
-      <!-- Relation Kind Filter Strip -->
+      <!-- Relation Kind Filter Strip (horizontal scroll on mobile, wrapped on desktop) -->
       <div
-        class="flex flex-wrap items-center gap-1.5 pt-2 border-t"
+        class="era-scroll-strip flex flex-nowrap sm:flex-wrap items-center gap-1.5 pt-2 border-t"
         style="border-color: var(--era-border);"
         role="group"
         aria-label={copy.relationLabel}
       >
-        <span class="font-mono uppercase tracking-wider mr-1" style="color: var(--era-muted);">
+        <span class="font-mono uppercase tracking-wider mr-1 shrink-0" style="color: var(--era-muted);">
           {copy.relationLabel}:
         </span>
         <button
           type="button"
           data-graph-rel="all"
-          class="graph-rel-btn era-btn era-btn-active px-2.5 py-1 cursor-pointer"
+          class="graph-rel-btn era-btn era-btn-active px-2.5 py-1 cursor-pointer whitespace-nowrap shrink-0"
         >
           {copy.relationAll}
           <span class="opacity-70 font-mono ml-1">{layout.edges.length}</span>
@@ -400,7 +408,7 @@ const activeRelationKinds = layout.relationKinds.filter(
             <button
               type="button"
               data-graph-rel={kind}
-              class="graph-rel-btn era-btn px-2.5 py-1 cursor-pointer inline-flex items-center gap-1.5"
+              class="graph-rel-btn era-btn px-2.5 py-1 cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
             >
               <span
                 class="inline-block w-2.5 h-2.5 rounded-full shrink-0"
@@ -412,6 +420,28 @@ const activeRelationKinds = layout.relationKinds.filter(
           );
         })}
       </div>
+
+      <!-- Era Column Quick-Jump Strip (ideal for 34+ nodes & mobile touch navigation) -->
+      <div
+        class="era-scroll-strip flex items-center gap-1.5 pt-2 border-t"
+        style="border-color: var(--era-border);"
+        role="group"
+        aria-label={copy.eraJumpLabel}
+      >
+        <span class="font-mono uppercase tracking-wider mr-1 shrink-0" style="color: var(--era-muted);">
+          {copy.eraJumpLabel}:
+        </span>
+        {ERAS.map((era, idx) => (
+          <button
+            type="button"
+            data-focus-era={era.id}
+            class="graph-era-btn era-btn px-2 py-1 cursor-pointer whitespace-nowrap shrink-0 font-mono"
+          >
+            <span class="opacity-65 mr-1">0{idx + 1}</span>
+            <span>{era.short[locale]}</span>
+          </button>
+        ))}
+      </div>
     </div>
 
     <!-- Main Constellation Canvas + Inspector Workspace -->
@@ -420,7 +450,7 @@ const activeRelationKinds = layout.relationKinds.filter(
       <div class="era-card overflow-hidden relative graph-canvas-shell">
         <div
           id="graph-stage"
-          class="relative w-full h-[460px] sm:h-[540px] lg:h-[620px] select-none overflow-hidden cursor-grab active:cursor-grabbing"
+          class="relative w-full h-[430px] sm:h-[560px] lg:h-[660px] select-none overflow-hidden cursor-grab active:cursor-grabbing"
           style="touch-action: none;"
         >
           <svg
@@ -557,6 +587,18 @@ const activeRelationKinds = layout.relationKinds.filter(
                         : 'var(--era-muted)';
                   return (
                     <g>
+                      <rect
+                        x={84}
+                        y={lane.y}
+                        width={layout.width - 108}
+                        height={lane.height}
+                        rx="10"
+                        fill={laneColor}
+                        fill-opacity="0.035"
+                        stroke={laneColor}
+                        stroke-opacity="0.12"
+                        stroke-width="1"
+                      />
                       <line
                         x1={84}
                         y1={lane.centerY}
@@ -828,8 +870,36 @@ const activeRelationKinds = layout.relationKinds.filter(
             <div id="edge-tooltip-note" class="mt-1 leading-relaxed" style="color: var(--era-muted);"></div>
           </div>
 
+          <!-- Mobile Selected Node Quick Bar -->
+          <div
+            id="graph-mobile-bar"
+            class="hidden lg:hidden absolute inset-x-2.5 bottom-2.5 z-20 era-card px-3 py-2 text-xs flex items-center justify-between gap-2 shadow-lg"
+          >
+            <div class="min-w-0">
+              <div id="graph-mobile-meta" class="font-mono text-[10px] truncate" style="color: var(--era-accent);"></div>
+              <div id="graph-mobile-title" class="font-bold truncate"></div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                id="btn-mobile-inspect"
+                type="button"
+                class="era-btn px-2 py-1 cursor-pointer whitespace-nowrap"
+              >
+                {copy.mobileInspectCta}
+              </button>
+              <a
+                id="graph-mobile-entry"
+                href={withBase(`/${locale}/`)}
+                class="era-btn era-btn-active px-2 py-1 no-underline whitespace-nowrap"
+              >
+                {locale === 'zh' ? '词条 →' : 'Entry →'}
+              </a>
+            </div>
+          </div>
+
           <!-- Bottom-left Interaction Hint -->
           <div
+            id="graph-canvas-hint"
             class="pointer-events-none absolute left-3 bottom-3 px-2.5 py-1 text-[11px] font-mono era-surface-alt backdrop-blur-sm opacity-90"
             style="color: var(--era-muted);"
           >
@@ -841,7 +911,7 @@ const activeRelationKinds = layout.relationKinds.filter(
       <!-- Bilingual Inspector Panel (Side on Desktop, Bottom on Mobile) -->
       <aside
         id="graph-inspector"
-        class="era-card p-4 sm:p-5 space-y-4 lg:max-h-[620px] lg:overflow-y-auto"
+        class="era-card p-4 sm:p-5 space-y-4 lg:max-h-[660px] lg:overflow-y-auto"
         aria-live="polite"
       >
         <!-- Empty / Overview State -->
@@ -1111,9 +1181,10 @@ const activeRelationKinds = layout.relationKinds.filter(
       let selectedId = null;
 
       // Camera transform in SVG viewBox coordinates
-      const MIN_SCALE = 0.55;
-      const MAX_SCALE = 2.6;
+      const MIN_SCALE = 0.45;
+      const MAX_SCALE = 3.2;
       const cam = { x: 0, y: 0, scale: 1 };
+      const columnByEra = new Map((clientGraphData.columns || []).map((c) => [c.eraId, c]));
 
       const applyCamera = () => {
         viewport.setAttribute(
@@ -1160,33 +1231,84 @@ const activeRelationKinds = layout.relationKinds.filter(
       const focusNodeInCamera = (nodeId) => {
         const node = nodeById.get(nodeId);
         if (!node) return;
-        const targetScale = Math.max(cam.scale, 1.18);
-        cam.scale = Math.min(MAX_SCALE, targetScale);
+        const minTarget = window.innerWidth < 640 ? 1.65 : 1.2;
+        cam.scale = Math.min(MAX_SCALE, Math.max(cam.scale, minTarget));
         cam.x = clientGraphData.width / 2 - node.x * cam.scale;
         cam.y = clientGraphData.height / 2 - node.y * cam.scale;
         applyCamera();
       };
 
-      // Pan via pointer drag with click-vs-drag disambiguation
-      let dragging = false;
+      const focusEraInCamera = (eraId) => {
+        const col = columnByEra.get(eraId);
+        if (!col) return;
+        const targetScale = window.innerWidth < 640 ? 1.8 : 1.25;
+        cam.scale = Math.min(MAX_SCALE, targetScale);
+        cam.x = clientGraphData.width / 2 - col.centerX * cam.scale;
+        cam.y = clientGraphData.height / 2 - (clientGraphData.height / 2) * cam.scale;
+        applyCamera();
+      };
+
+      // Multi-touch pinch-to-zoom + 1-finger pan with click-vs-drag disambiguation
+      const activePointers = new Map();
       let dragMoved = false;
       let dragStartClient = { x: 0, y: 0 };
       let dragStartSvg = { x: 0, y: 0 };
       let dragStartCam = { x: 0, y: 0 };
+      let pinchStartDist = 0;
+      let pinchStartScale = 1;
+      let pinchStartMidSvg = { x: 0, y: 0 };
+      let pinchStartCam = { x: 0, y: 0 };
+
+      const startSingleDrag = (pt) => {
+        dragStartClient = { x: pt.clientX, y: pt.clientY };
+        dragStartSvg = clientToSvgPoint(pt.clientX, pt.clientY);
+        dragStartCam = { x: cam.x, y: cam.y };
+      };
+
+      const startPinch = () => {
+        const pts = Array.from(activePointers.values());
+        if (pts.length < 2) return;
+        const [a, b] = pts;
+        pinchStartDist = Math.max(10, Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY));
+        pinchStartScale = cam.scale;
+        pinchStartMidSvg = clientToSvgPoint((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+        pinchStartCam = { x: cam.x, y: cam.y };
+        dragMoved = true;
+      };
 
       stage.addEventListener('pointerdown', (e) => {
-        if (e.button !== 0) return;
-        dragging = true;
-        dragMoved = false;
-        dragStartClient = { x: e.clientX, y: e.clientY };
-        dragStartSvg = clientToSvgPoint(e.clientX, e.clientY);
-        dragStartCam = { x: cam.x, y: cam.y };
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        if (e.target && e.target.closest && e.target.closest('#graph-mobile-bar')) return;
+
+        activePointers.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY });
+        if (activePointers.size === 1) {
+          dragMoved = false;
+          startSingleDrag(e);
+        } else if (activePointers.size === 2) {
+          startPinch();
+        }
       });
 
       window.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY });
+
+        if (activePointers.size >= 2) {
+          const pts = Array.from(activePointers.values());
+          const [a, b] = pts;
+          const dist = Math.max(10, Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY));
+          const midSvg = clientToSvgPoint((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+          const nextScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, pinchStartScale * (dist / pinchStartDist)));
+          const ratio = nextScale / pinchStartScale;
+          cam.scale = nextScale;
+          cam.x = midSvg.x - (pinchStartMidSvg.x - pinchStartCam.x) * ratio;
+          cam.y = midSvg.y - (pinchStartMidSvg.y - pinchStartCam.y) * ratio;
+          applyCamera();
+          return;
+        }
+
         const dist = Math.hypot(e.clientX - dragStartClient.x, e.clientY - dragStartClient.y);
-        if (dist >= 5) dragMoved = true;
+        if (dist >= 6) dragMoved = true;
         if (!dragMoved) return;
         const curSvg = clientToSvgPoint(e.clientX, e.clientY);
         cam.x = dragStartCam.x + (curSvg.x - dragStartSvg.x);
@@ -1194,9 +1316,17 @@ const activeRelationKinds = layout.relationKinds.filter(
         applyCamera();
       });
 
-      window.addEventListener('pointerup', () => {
-        dragging = false;
-      });
+      const releasePointer = (e) => {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.delete(e.pointerId);
+        if (activePointers.size === 1) {
+          const remaining = Array.from(activePointers.values())[0];
+          startSingleDrag(remaining);
+        }
+      };
+
+      window.addEventListener('pointerup', releasePointer);
+      window.addEventListener('pointercancel', releasePointer);
 
       // Wheel zoom anchored at cursor
       stage.addEventListener(
@@ -1210,7 +1340,7 @@ const activeRelationKinds = layout.relationKinds.filter(
         { passive: false }
       );
 
-      // Zoom buttons
+      // Zoom & Era Quick-Jump buttons
       document.getElementById('btn-zoom-in')?.addEventListener('click', () => {
         zoomAtPoint(cam.scale * 1.22, clientGraphData.width / 2, clientGraphData.height / 2);
       });
@@ -1218,6 +1348,12 @@ const activeRelationKinds = layout.relationKinds.filter(
         zoomAtPoint(cam.scale / 1.22, clientGraphData.width / 2, clientGraphData.height / 2);
       });
       document.getElementById('btn-zoom-reset')?.addEventListener('click', resetCamera);
+      document.querySelectorAll('[data-focus-era]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const eraId = btn.dataset.focusEra;
+          if (eraId) focusEraInCamera(eraId);
+        });
+      });
 
       // Helper to check whether a node matches active track filter
       const matchesTrack = (track) =>
@@ -1342,16 +1478,34 @@ const activeRelationKinds = layout.relationKinds.filter(
         return btn;
       };
 
+      const mobileBar = document.getElementById('graph-mobile-bar');
+      const mobileMeta = document.getElementById('graph-mobile-meta');
+      const mobileTitle = document.getElementById('graph-mobile-title');
+      const mobileEntry = document.getElementById('graph-mobile-entry');
+      const canvasHint = document.getElementById('graph-canvas-hint');
+      const inspectorPanel = document.getElementById('graph-inspector');
+
+      document.getElementById('btn-mobile-inspect')?.addEventListener('click', () => {
+        inspectorPanel?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
       const renderInspector = () => {
         if (!selectedId || !nodeById.has(selectedId)) {
           inspectorEmpty?.classList.remove('hidden');
           inspectorDetail?.classList.add('hidden');
+          mobileBar?.classList.add('hidden');
+          canvasHint?.classList.remove('hidden');
           return;
         }
 
         const node = nodeById.get(selectedId);
         inspectorEmpty?.classList.add('hidden');
         inspectorDetail?.classList.remove('hidden');
+        if (mobileBar) mobileBar.classList.remove('hidden');
+        if (mobileMeta) mobileMeta.textContent = `${node.dateLabel} · ${node.eraShort}`;
+        if (mobileTitle) mobileTitle.textContent = node.title;
+        if (mobileEntry) mobileEntry.setAttribute('href', node.href);
+        if (canvasHint && window.innerWidth < 1024) canvasHint.classList.add('hidden');
 
         const insEra = document.getElementById('ins-era');
         const insTrack = document.getElementById('ins-track');

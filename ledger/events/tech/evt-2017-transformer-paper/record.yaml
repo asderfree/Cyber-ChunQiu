@@ -1,0 +1,31 @@
+id: evt-2017-transformer-paper
+domain: tech
+date:
+  start: 2017-06-12
+  precision: day
+era: 2024-ai
+track: global
+layer: protocol
+epistemic_tier: primary_fact
+title:
+  zh: 《Attention Is All You Need》发表：Transformer 架构奠定大模型算力基石
+  en: '"Attention Is All You Need" Published: The Transformer Architecture Ignites the LLM Era'
+summary:
+  zh: 2017 年 6 月，Google 八位研究者在 arXiv 发表 Transformer 论文，以纯自注意力机制取代循环神经网络（RNN），释放大规模 GPU 并行训练潜力，成为此后几乎所有大语言模型与多模态 AI 的共同底座。
+  en: In June 2017, eight Google researchers published the Transformer paper on arXiv, replacing sequential RNNs with pure self-attention—unlocking massive GPU parallelism and forming the shared architectural bedrock of nearly all modern LLMs and multimodal AI.
+relations:
+  - target: evt-1998-google-pagerank
+    kind: built_on
+    note:
+      zh: 诞生于 Google 工程与研究土壤 ← 从网页超链接图谱计算跃向语义注意力矩阵
+      en: Born inside Google Research ← shifting massive-scale computing from hyperlink graphs to semantic attention
+  - target: evt-2022-chatgpt
+    kind: influenced
+    note:
+      zh: 高度可并行架构 + Scaling Laws → 直接催生 GPT 系列与 2022 年生成式 AI 爆发
+      en: Parallelizable architecture + scaling laws → directly enabled GPT models and the 2022 generative AI explosion
+artifacts:
+  - art-2017-arxiv-transformer
+curators_signed:
+  - "@curator-tech"
+  - "@curator-editorial"

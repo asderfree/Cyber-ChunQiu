@@ -1,0 +1,16 @@
+id: art-2011-zhihu-invite
+title:
+  zh: 知乎 2011 年邀请制内测启动页与社区准则快照
+  en: Zhihu 2011 Invite-Only Launch & Community Mechanics Snapshot
+kind: web_snapshot
+original_url: https://www.zhihu.com/
+wayback_url: https://web.archive.org/web/20110202000000/http://www.zhihu.com/
+r2_mirror: r2://chronicle-artifacts/2011/zhihu-invite.txt
+ipfs_cid: bafybeig2011zhihuinv00018
+captured_at: 2026-12-25
+preview: |-
+  [知乎内测邀请函 · 2011-01-26 · zhihu.com]
+  Slogan: "与世界分享你的知识、经验和见解"
+  机制: 实名制 + 邀请码准入 + 赞同/反对投票排序
+  早期提问示例: "谢邀，人在北京，刚下飞机..." / "如何评价互联网产品设计？"
+sha256: 7d043237c3fec9bfd036260faffc24499e5e417fb5992c0a624c34195b4368f3

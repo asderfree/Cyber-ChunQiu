@@ -1,0 +1,37 @@
+id: evt-2005-git-github
+domain: tech
+date:
+  start: "2005-04-07"
+  end: "2008-04-10"
+  precision: day
+era: 2006-web2
+track: global
+layer: protocol
+epistemic_tier: primary_fact
+title:
+  zh: Git 诞生与 GitHub 社会化编程：分布式版本控制重塑全球软件协作
+  en: "Git & GitHub: Distributed Version Control and the Rise of Social Coding"
+summary:
+  zh: 2005 年 4 月，林纳斯·托瓦兹因 BitKeeper 授权中止，在两周内写出分布式版本控制系统 Git；2008 年 4 月 GitHub 上线，将 Pull Request 与 Fork 变为全球数千万开发者的开源协作语法。
+  en: In April 2005, after BitKeeper revoked its free license for Linux kernel work, Linus Torvalds wrote the distributed version control system Git in two weeks; in April 2008, GitHub turned Forks and Pull Requests into the universal grammar of global software collaboration.
+relations:
+  - target: evt-1991-linux-open-source
+    kind: built_on
+    note:
+      zh: 直接脱胎于 Linux 内核数千名贡献者的补丁合并与信任校验难题
+      en: Born directly from scaling patch merges and cryptographic integrity for the Linux kernel
+  - target: evt-2013-greader-heartbleed
+    kind: influenced
+    note:
+      zh: 全球开源依赖图谱高度聚合 → 推动现代软件供应链审计与安全响应协作
+      en: Global open-source dependency graphs → shaped modern supply-chain security and patching
+  - target: evt-2024-digital-rot
+    kind: influenced
+    note:
+      zh: Git 基于内容寻址的哈希账本模型 → 启发“Git-as-Ledger”抗篡改数字史志与北极代码库归档
+      en: Git's content-addressed hash ledger → inspired immutable Git-as-Ledger archives and the Arctic Code Vault
+artifacts:
+  - art-2005-git-commit
+curators_signed:
+  - "@curator-tech"
+  - "@curator-editorial"

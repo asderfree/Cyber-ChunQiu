@@ -1,0 +1,16 @@
+id: art-2003-alipay-escrow
+title:
+  zh: "2003 淘宝网与支付宝首笔担保交易档案（富士数码相机订单）"
+  en: "2003 Taobao & Alipay First Escrow Transaction Record (Fujifilm Camera)"
+kind: ui_capture
+original_url: https://www.taobao.com/
+wayback_url: https://web.archive.org/web/20031018000000/http://www.taobao.com/
+r2_mirror: r2://chronicle-artifacts/2003/taobao-alipay-escrow.txt
+ipfs_cid: bafybeig2003alipayescrow0022
+captured_at: 2026-02-01
+preview: |-
+  [淘宝安全交易 · 支付宝担保流程 2003-10-18]
+  订单商品: 二手富士数码相机 | 成交金额: RMB 750.00
+  状态流转: [1.买家付款至支付宝] -> [2.卖家发货] -> [3.买家验货确认] -> [4.放款卖家]
+  > 历史注记: 陌生人线上交易的第一座信任桥梁，开启中国全民网购时代。
+sha256: f2e2c550bcae9a1d5952a44aab202fe28a784e1b3925a510b42d42f50c2b8884

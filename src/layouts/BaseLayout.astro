@@ -26,6 +26,12 @@ const initialEraMeta = ERAS.find((e) => e.id === initialEra) ?? ERAS[0];
 const shouldIndexPage = activeNav !== 'search';
 const resolvedAltPath = withBase(altPath);
 
+const rssPath = withBase(`/${locale}/rss.xml`);
+const rssTitle =
+  locale === 'zh'
+    ? `${t.siteTitle} · 中文 RSS 2.0 订阅`
+    : `${t.siteTitle} · English RSS 2.0 Feed`;
+
 const navItems: Array<{ id: NonNullable<Props['activeNav']>; href: string; label: string }> = [
   { id: 'timeline', href: withBase(`/${locale}/`), label: t.navTimeline },
   { id: 'graph', href: withBase(`/${locale}/graph/`), label: t.navGraph },
@@ -44,30 +50,31 @@ const navItems: Array<{ id: NonNullable<Props['activeNav']>; href: string; label
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="alternate" hreflang={altLocale} href={resolvedAltPath} />
+    <link rel="alternate" type="application/rss+xml" title={rssTitle} href={rssPath} />
   </head>
   <body class="p-0 m-0 antialiased">
     <div id="app" data-era={initialEra} data-initial-era={initialEra} class="era-bg-layer">
       <div class="crt-overlay" aria-hidden="true"></div>
 
       <header class="era-chrome sticky top-0 z-40" data-pagefind-ignore>
-        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5">
           <div class="flex items-center justify-between gap-2">
-            <a href={withBase(`/${locale}/`)} class="flex items-center gap-2.5 min-w-0 no-underline text-current">
-              <span id="era-icon" class="text-sm font-mono font-bold px-2 py-0.5 border border-current shrink-0">
+            <a href={withBase(`/${locale}/`)} class="flex items-center gap-2 sm:gap-2.5 min-w-0 no-underline text-current">
+              <span id="era-icon" class="text-xs sm:text-sm font-mono font-bold px-1.5 sm:px-2 py-0.5 border border-current shrink-0">
                 {initialEraMeta.icon}
               </span>
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
                   <span class="era-font-head font-bold text-sm sm:text-base truncate">{t.siteTitle}</span>
-                  <span class="hidden sm:inline-block text-xs opacity-75 font-mono">M1</span>
+                  <span class="hidden sm:inline-block text-xs opacity-75 font-mono">M1.5</span>
                 </div>
-                <div id="era-address-bar" class="text-xs font-mono opacity-80 truncate">
+                <div id="era-address-bar" class="text-[11px] sm:text-xs font-mono opacity-80 truncate">
                   {initialEraMeta.address}
                 </div>
               </div>
             </a>
 
-            <div class="flex items-center gap-1.5 shrink-0 text-xs">
+            <div class="flex items-center gap-1 sm:gap-1.5 shrink-0 text-xs">
               <nav
                 aria-label={locale === 'zh' ? '主导航' : 'Primary navigation'}
                 class="hidden lg:flex items-center gap-1"
@@ -89,7 +96,7 @@ const navItems: Array<{ id: NonNullable<Props['activeNav']>; href: string; label
               <button
                 id="btn-reader-mode"
                 type="button"
-                class="era-btn px-2.5 py-1.5 cursor-pointer whitespace-nowrap"
+                class="era-btn px-2 sm:px-2.5 py-1 sm:py-1.5 cursor-pointer whitespace-nowrap"
                 data-label-on={t.readerModeOn}
                 data-label-off={t.readerModeOff}
               >
@@ -97,7 +104,7 @@ const navItems: Array<{ id: NonNullable<Props['activeNav']>; href: string; label
               </button>
               <a
                 href={resolvedAltPath}
-                class="era-btn px-2.5 py-1.5 font-mono font-bold no-underline whitespace-nowrap"
+                class="era-btn px-2 sm:px-2.5 py-1 sm:py-1.5 font-mono font-bold no-underline whitespace-nowrap"
                 title={locale === 'zh' ? 'Switch to English' : '切换至中文'}
               >
                 {locale === 'zh' ? 'EN' : '中文'}
@@ -107,7 +114,8 @@ const navItems: Array<{ id: NonNullable<Props['activeNav']>; href: string; label
 
           <nav
             aria-label={locale === 'zh' ? '移动端导航' : 'Mobile navigation'}
-            class="lg:hidden flex items-center gap-1.5 overflow-x-auto max-w-full mt-2 pt-2 border-t border-current/20 text-xs"
+            class="lg:hidden era-scroll-strip flex items-center gap-1.5 max-w-full mt-1.5 pt-1.5 pr-5 border-t border-current/20 text-xs"
+            style="mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 18px), transparent 100%); -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 18px), transparent 100%);"
           >
             {navItems.map((item) => (
               <a
@@ -136,12 +144,23 @@ const navItems: Array<{ id: NonNullable<Props['activeNav']>; href: string; label
       </main>
 
       <footer class="max-w-6xl mx-auto px-3 sm:px-6 pb-12" data-pagefind-ignore>
-        <div class="era-card p-5 text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="era-card p-4 sm:p-5 text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div class="space-y-1">
             <div class="font-mono font-bold">{t.siteTitle}</div>
             <div style="color: var(--era-muted);">{t.footerLicense}</div>
           </div>
           <div class="flex flex-wrap items-center gap-2 font-mono shrink-0">
+            <a
+              href={rssPath}
+              class="era-btn px-2.5 py-1 no-underline inline-flex items-center gap-1.5"
+              title={rssTitle}
+            >
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="6.18" cy="17.82" r="2.18" />
+                <path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56zm0 5.66v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.47-4.43-9.9-9.9-9.9z" />
+              </svg>
+              <span>RSS 2.0</span>
+            </a>
             <a href={withBase('/archive/chronicle-bundle.json')} class="era-btn px-2.5 py-1 no-underline">
               {t.navArchiveJson} (.json)
             </a>

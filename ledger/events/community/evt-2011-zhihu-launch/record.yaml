@@ -1,0 +1,31 @@
+id: evt-2011-zhihu-launch
+domain: community
+date:
+  start: 2011-01-26
+  precision: day
+era: 2011-skeuo
+track: cn
+layer: community
+epistemic_tier: primary_fact
+title:
+  zh: 知乎邀请制上线：中文互联网专业问答与长文知识社区的黄金序幕
+  en: "Zhihu Launches Invite-Only: Golden Era of Chinese Long-Form Q&A Communities"
+summary:
+  zh: 2011 年 1 月，知乎以严格邀请制与实名声誉机制上线，聚集首批科技创业者与各行业从业者，在微博 140 字碎片化浪潮之外辟出一片结构化中文长文问答高地。
+  en: Launching in January 2011 under strict invite-only registration and real-name reputation signals, Zhihu gathered tech founders and domain specialists to build China's premier structured long-form Q&A commons outside microblogging's 140-character stream.
+relations:
+  - target: evt-1995-shuimu-bbs
+    kind: influenced
+    note:
+      zh: 承接高校 BBS 深度理性讨论气质 ← 向 Web 2.0 主题图谱问答演进
+      en: Inherited campus BBS long-form discourse ← restructured into topic-graph Q&A
+  - target: evt-2007-fanfou-weibo
+    kind: diverged_from
+    note:
+      zh: 逆 140 字实时广场而行 → 以赞同投票沉淀可检索的长文知识库
+      en: Diverged from 140-char real-time feeds → prioritized upvote-ranked, searchable essays
+artifacts:
+  - art-2011-zhihu-invite
+curators_signed:
+  - "@curator-community"
+  - "@curator-culture"

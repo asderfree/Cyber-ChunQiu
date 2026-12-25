@@ -1,0 +1,26 @@
+id: ent-mobile-payments
+kind: platform
+name:
+  zh: 中国二维码移动支付生态
+  en: Chinese QR Mobile Payments Ecosystem
+summary:
+  zh: 由支付宝担保交易起步、经 2014 年微信红包全面引爆的二维码扫码支付基础设施，令中国跨越实体信用卡普及阶段，率先进入覆盖市井微商业的无现金移动社会。
+  en: Pioneered by Alipay escrow and propelled nationwide by WeChat's 2014 Red Packet surge, China's QR-code payment stack leapfrogged plastic credit cards to digitize everyday transactions down to street-side micro-commerce.
+aliases:
+  - 移动支付
+  - 扫码支付
+  - WeChat Pay
+  - Alipay
+  - QR Payments
+era_span:
+  start: 2011-skeuo
+  end: 2024-ai
+  years: 2011 — Present
+track: cn
+related_events:
+  - evt-2007-iphone-mobile-web
+  - evt-2011-wechat-superapp
+  - evt-2014-wechat-redpacket
+curators_signed:
+  - "@curator-products"
+  - "@curator-editorial"

@@ -1,0 +1,16 @@
+id: art-2005-douban-home
+title:
+  zh: "2005 豆瓣网早期首页：书影音评分与兴趣小组快照"
+  en: "2005 Early Douban Homepage: Books, Film, Music & Groups Snapshot"
+kind: web_snapshot
+original_url: https://www.douban.com/
+wayback_url: https://web.archive.org/web/20050401000000/http://www.douban.com/
+r2_mirror: r2://chronicle-artifacts/2005/douban-early-home.txt
+ipfs_cid: bafybeig2005doubanhome0023
+captured_at: 2026-02-01
+preview: |-
+  [douban.com · 豆瓣 2005-03-06]
+  导航: 首页 | 读书 | 电影 | 音乐 | 小组 | 同城
+  > 理念: 发现好书、好电影、好音乐，与品味相投的陌生人相遇
+  > 核心特征: 素雅白底绿字 | 民间标签云 (Folksonomy) | 协同过滤推荐
+sha256: 900bfb17124acea80970722670c29cba8ef2550d18b8d6a2fff21d2e08ae4393

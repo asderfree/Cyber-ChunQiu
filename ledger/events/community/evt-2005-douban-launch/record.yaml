@@ -1,0 +1,36 @@
+id: evt-2005-douban-launch
+domain: community
+date:
+  start: "2005-03-06"
+  precision: day
+era: 2006-web2
+track: cn
+layer: community
+epistemic_tier: primary_fact
+title:
+  zh: 豆瓣网上线：书影音条目、品味算法与中文 Web 2.0 精神角落
+  en: "Douban Launches: Books, Film, Music & the Spiritual Corner of Chinese Web 2.0"
+summary:
+  zh: 2005 年 3 月 6 日，杨勃（阿北）在北京胡同咖啡馆独自写完代码的豆瓣网上线。它以书影音条目评分、用户自定义标签（Folksonomy）与兴趣小组为核心，成为中文互联网最具人文气质的 Web 2.0 社区标杆。
+  en: On March 6, 2005, Yang Bo ("Abei") launched Douban after coding it solo in Beijing cafes. Centered on user-rated books, films, and music, community tags, and interest groups, Douban became the defining cultural sanctuary of Chinese Web 2.0.
+relations:
+  - target: evt-2003-baidu-tieba
+    kind: diverged_from
+    note:
+      zh: 告别贴吧喧嚣草根气质 → 以克制留白的设计与书影音品味聚合“精神角落”
+      en: Contrasted with Tieba's rowdy sprawl → cultivated a quiet, taste-anchored cultural commons
+  - target: evt-2006-twitter-rss
+    kind: influenced
+    note:
+      zh: 与全球 Web 2.0 浪潮同频共振 → 率先在中文世界实践标签云、推荐算法与 UGC 百科
+      en: Resonated with global Web 2.0 → pioneered folksonomy tags, recommendations, and UGC in China
+  - target: evt-2007-fanfou-weibo
+    kind: influenced
+    note:
+      zh: 早期文艺青年与独立意见领袖社群 → 构成后来饭否与微博初代活跃种子用户
+      en: Early indie readers and cultural critics → seeded the initial communities of Fanfou and Weibo
+artifacts:
+  - art-2005-douban-home
+curators_signed:
+  - "@curator-community"
+  - "@curator-culture"

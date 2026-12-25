@@ -1,0 +1,21 @@
+id: art-1983-rfc801-tcpip
+title:
+  zh: "RFC 801：NCP/TCP 迁移计划与 1983 年旗帜日公告节选"
+  en: "RFC 801: NCP/TCP Transition Plan & 1983 Flag Day Excerpt"
+kind: rfc_doc
+original_url: https://datatracker.ietf.org/doc/html/rfc801
+wayback_url: https://web.archive.org/web/20230101000000/https://datatracker.ietf.org/doc/html/rfc801
+r2_mirror: r2://chronicle-artifacts/1983/rfc801-tcpip-flagday.txt
+ipfs_cid: bafybeig1983rfc801tcpip0015
+captured_at: 2026-02-01
+preview: |-
+  Network Working Group                                          J. Postel
+  Request for Comments: 801                                            ISI
+                                                             November 1981
+
+                           NCP/TCP TRANSITION PLAN
+
+  > Cutover Date: 1 January 1983 (ARPANET Flag Day)
+  > Mandate: All ARPANET hosts must switch from NCP to TCP/IP (RFC 791/793).
+  > Note: Non-compliant IMP links will be disabled after the transition.
+sha256: 9f0b05055b32572014f8cd666b22d270420e431fbfa0dda17114b8e29890f5f5

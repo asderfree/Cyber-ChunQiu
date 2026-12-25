@@ -1,0 +1,17 @@
+id: art-2017-arxiv-transformer
+title:
+  zh: arXiv:1706.03762《Attention Is All You Need》论文摘要归档
+  en: arXiv:1706.03762 "Attention Is All You Need" Paper Archive
+kind: web_snapshot
+original_url: https://arxiv.org/abs/1706.03762
+wayback_url: https://web.archive.org/web/20170615000000/https://arxiv.org/abs/1706.03762
+r2_mirror: r2://chronicle-artifacts/2017/arxiv-1706-03762.txt
+ipfs_cid: bafybeig2017transform0022
+captured_at: 2026-12-25
+preview: |-
+  arXiv:1706.03762 [cs.CL] · Submitted 12 Jun 2017
+  Title: Attention Is All You Need
+  Authors: Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit,
+           Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin
+  Core Formula: Attention(Q, K, V) = softmax(QK^T / sqrt(d_k)) V
+sha256: daca75d9527423eece275dc2edea275c2c0a0228d9c516c7e82511522a4af4c0

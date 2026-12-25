@@ -206,17 +206,15 @@ export function computeGraphLayout(
   events: LoadedEvent[],
   options: GraphLayoutOptions = {}
 ): GraphLayout {
-  const nodeWidth = options.nodeWidth ?? 202;
-  const nodeHeight = options.nodeHeight ?? 84;
-  const columnWidth = options.columnWidth ?? 236;
-  const columnGap = options.columnGap ?? 26;
-  const paddingLeft = options.paddingLeft ?? 96;
-  const paddingRight = options.paddingRight ?? 48;
-  const headerHeight = options.headerHeight ?? 72;
-  const topArcSpace = options.topArcSpace ?? 104;
-  const bottomArcSpace = options.bottomArcSpace ?? 104;
-  const laneGap = options.laneGap ?? 54;
-  const stackGap = options.stackGap ?? 22;
+  const nodeWidth = options.nodeWidth ?? 208;
+  const nodeHeight = options.nodeHeight ?? 86;
+  const columnWidth = options.columnWidth ?? 254;
+  const columnGap = options.columnGap ?? 40;
+  const paddingLeft = options.paddingLeft ?? 100;
+  const paddingRight = options.paddingRight ?? 56;
+  const headerHeight = options.headerHeight ?? 76;
+  const laneGap = options.laneGap ?? 68;
+  const stackGap = options.stackGap ?? 26;
 
   const eraIndexMap = new Map<EraId, number>(ERA_ORDER.map((id, i) => [id, i]));
   const trackOrder: TrackId[] = ['global', 'both', 'cn'];
@@ -233,6 +231,7 @@ export function computeGraphLayout(
   // Group into (era, track) cells to calculate dynamic lane heights without overlap
   const cellMap = new Map<string, LoadedEvent[]>();
   const maxPerLane: Record<TrackId, number> = { global: 1, both: 1, cn: 1 };
+  const eventByIdRaw = new Map<string, LoadedEvent>(sortedEvents.map((e) => [e.id, e]));
 
   for (const evt of sortedEvents) {
     const key = `${evt.era}::${evt.track}`;
@@ -243,6 +242,27 @@ export function computeGraphLayout(
       maxPerLane[evt.track] = bucket.length;
     }
   }
+
+  // Estimate long-range same-lane arches so top/bottom corridors scale dynamically with dense ledgers (34+ events)
+  let topLongArchCount = 0;
+  let bottomLongArchCount = 0;
+  for (const evt of sortedEvents) {
+    const srcCol = eraIndexMap.get(evt.era) ?? 0;
+    for (const rel of evt.relations) {
+      const target = eventByIdRaw.get(rel.target);
+      if (!target || target.id === evt.id) continue;
+      const dstCol = eraIndexMap.get(target.era) ?? 0;
+      if (target.track === evt.track && Math.abs(dstCol - srcCol) >= 2) {
+        if (evt.track === 'global') topLongArchCount += 1;
+        if (evt.track === 'cn') bottomLongArchCount += 1;
+      }
+    }
+  }
+
+  const topArcSpace =
+    options.topArcSpace ?? Math.min(220, Math.max(118, 92 + Math.min(topLongArchCount, 6) * 20));
+  const bottomArcSpace =
+    options.bottomArcSpace ?? Math.min(220, Math.max(118, 92 + Math.min(bottomLongArchCount, 6) * 20));
 
   // Compute column bounds
   const columns: GraphColumnLayout[] = ERA_ORDER.map((eraId, index) => {
@@ -256,13 +276,13 @@ export function computeGraphLayout(
     };
   });
 
-  // Compute lane bounds dynamically so multi-event cells never overlap
+  // Compute lane bounds dynamically so multi-event cells (5-7+ events/era) never overlap
   const lanes: GraphLaneLayout[] = [];
   let cursorY = headerHeight + topArcSpace;
   for (const track of trackOrder) {
     const count = maxPerLane[track];
-    const minBandHeight = track === 'both' ? nodeHeight + 24 : nodeHeight + 28;
-    const neededHeight = count * nodeHeight + Math.max(0, count - 1) * stackGap + 24;
+    const minBandHeight = track === 'both' ? nodeHeight + 32 : nodeHeight + 36;
+    const neededHeight = count * nodeHeight + Math.max(0, count - 1) * stackGap + 32;
     const height = Math.max(minBandHeight, neededHeight);
     lanes.push({
       track,
@@ -279,9 +299,10 @@ export function computeGraphLayout(
 
   const laneByTrack = new Map<TrackId, GraphLaneLayout>(lanes.map((l) => [l.track, l]));
 
-  // Place nodes deterministically
+  // Place nodes deterministically inside each (era, track) cell
   const nodes: GraphNode[] = [];
   const nodeById = new Map<string, GraphNode>();
+  const cellPosById = new Map<string, { index: number; total: number }>();
 
   for (const col of columns) {
     for (const track of trackOrder) {
@@ -292,11 +313,11 @@ export function computeGraphLayout(
       const totalStackHeight =
         bucket.length * nodeHeight + Math.max(0, bucket.length - 1) * stackGap;
       const startCenterY = lane.centerY - totalStackHeight / 2 + nodeHeight / 2;
+      const maxStagger = Math.min(8, (columnWidth - nodeWidth) / 4);
 
       bucket.forEach((evt, idx) => {
-        // Subtle deterministic horizontal stagger if multiple nodes share the exact same cell
-        const staggerX =
-          bucket.length > 1 ? (idx % 2 === 0 ? -1 : 1) * Math.min(10, (columnWidth - nodeWidth) / 3) : 0;
+        // Subtle deterministic horizontal stagger if multiple nodes share the same cell
+        const staggerX = bucket.length > 1 ? (idx % 2 === 0 ? -1 : 1) * maxStagger : 0;
         const cx = round1(col.centerX + staggerX);
         const cy = round1(startCenterY + idx * (nodeHeight + stackGap));
 
@@ -325,8 +346,17 @@ export function computeGraphLayout(
         };
         nodes.push(node);
         nodeById.set(node.id, node);
+        cellPosById.set(node.id, { index: idx, total: bucket.length });
       });
     }
+  }
+
+  // Group nodes by column for vertical obstacle detection
+  const nodesByCol = new Map<number, GraphNode[]>();
+  for (const n of nodes) {
+    const list = nodesByCol.get(n.eraIndex) ?? [];
+    list.push(n);
+    nodesByCol.set(n.eraIndex, list);
   }
 
   // Collect all valid directed edges and group by unordered endpoint pair to separate reciprocal/parallel curves
@@ -375,6 +405,11 @@ export function computeGraphLayout(
     });
   }
 
+  // Track long-range corridor slots so stacked arches separate cleanly without colliding or clipping
+  let globalArchSlot = 0;
+  let cnArchSlot = 0;
+  const colByIndex = new Map<number, GraphColumnLayout>(columns.map((c) => [c.index, c]));
+
   // Generate smooth, non-overlapping Bezier curves for every directed edge
   const edges: GraphEdge[] = rawEdges.map((item, globalIdx) => {
     const { source: s, target: t, kind, note, pairKey } = item;
@@ -401,50 +436,104 @@ export function computeGraphLayout(
     let p3: Point;
 
     if (colDiff === 0) {
-      // Case A: Same Era column (vertical cross-track link)
+      // Case A: Same Era column (same-cell stack link or vertical cross-track link)
       const goingDown = t.y > s.y;
-      const anchorXOffset = siblingCount > 1 ? slot * 34 : 0;
-      const bowX = siblingCount > 1 ? slot * 82 : 18;
+      const minY = Math.min(s.y, t.y);
+      const maxY = Math.max(s.y, t.y);
+      const colNodes = nodesByCol.get(s.eraIndex) ?? [];
+      const hasInterveningNode = colNodes.some(
+        (n) => n.id !== s.id && n.id !== t.id && n.y > minY + hh && n.y < maxY - hh
+      );
 
-      p0 = {
-        x: s.x + anchorXOffset,
-        y: goingDown ? s.y + hh + pad : s.y - hh - pad,
-      };
-      p3 = {
-        x: t.x + anchorXOffset,
-        y: goingDown ? t.y - hh - pad : t.y + hh + pad,
-      };
-      const dy = p3.y - p0.y;
-      p1 = { x: p0.x + bowX, y: p0.y + dy * 0.34 };
-      p2 = { x: p3.x + bowX, y: p0.y + dy * 0.66 };
+      if (hasInterveningNode) {
+        // Route cleanly around the stack through the inter-column gap instead of cutting across nodes
+        const col = colByIndex.get(s.eraIndex);
+        const sideDir = siblingCount > 1 && siblingPos % 2 === 1 ? -1 : 1;
+        const corridorX = col
+          ? sideDir > 0
+            ? col.x + col.width + 18 + Math.abs(slot) * 14
+            : col.x - 18 - Math.abs(slot) * 14
+          : s.x + sideDir * (hw + 38);
+
+        p0 = {
+          x: s.x + sideDir * (hw + pad),
+          y: s.y + (goingDown ? 10 : -10),
+        };
+        p3 = {
+          x: t.x + sideDir * (hw + pad),
+          y: t.y + (goingDown ? -10 : 10),
+        };
+        const dy = p3.y - p0.y;
+        p1 = { x: corridorX, y: p0.y + dy * 0.25 };
+        p2 = { x: corridorX, y: p0.y + dy * 0.75 };
+      } else {
+        const anchorXOffset = siblingCount > 1 ? slot * 32 : 0;
+        const bowX = siblingCount > 1 ? slot * 72 : 18;
+
+        p0 = {
+          x: s.x + anchorXOffset,
+          y: goingDown ? s.y + hh + pad : s.y - hh - pad,
+        };
+        p3 = {
+          x: t.x + anchorXOffset,
+          y: goingDown ? t.y - hh - pad : t.y + hh + pad,
+        };
+        const dy = p3.y - p0.y;
+        p1 = { x: p0.x + bowX, y: p0.y + dy * 0.34 };
+        p2 = { x: p3.x + bowX, y: p0.y + dy * 0.66 };
+      }
     } else if (sameLane && colSpan >= 2) {
-      // Case B: Long-range horizontal jump within the same lane -> arch cleanly outside the lane
+      // Case B: Long-range horizontal jump within the same lane -> arch cleanly through outer lane corridor
+      const lane = laneByTrack.get(s.track)!;
       const archUp = s.track === 'global' || (s.track === 'both' && slot <= 0);
       const dir = archUp ? -1 : 1;
       const goingRight = t.x > s.x;
 
-      // Distinct nested arches for reciprocal/parallel long jumps so neither overlaps
-      const tier = siblingCount > 1 ? siblingPos : 0;
-      const anchorXShift = (goingRight ? 1 : -1) * (18 + tier * 16);
-      const lift = 46 + colSpan * 8 + tier * 28;
+      const sPos = cellPosById.get(s.id) ?? { index: 0, total: 1 };
+      const tPos = cellPosById.get(t.id) ?? { index: 0, total: 1 };
 
-      p0 = {
-        x: s.x + anchorXShift,
-        y: s.y + dir * (hh + pad),
-      };
-      p3 = {
-        x: t.x - anchorXShift,
-        y: t.y + dir * (hh + pad),
-      };
+      const sOuterClear = archUp ? sPos.index === 0 : sPos.index === sPos.total - 1;
+      const tOuterClear = archUp ? tPos.index === 0 : tPos.index === tPos.total - 1;
+
+      const tier = siblingCount > 1 ? siblingPos : 0;
+      const laneArchIdx =
+        s.track === 'global'
+          ? globalArchSlot++
+          : s.track === 'cn'
+            ? cnArchSlot++
+            : tier;
+
+      // Compute safe corridor Y inside [headerHeight + 22, totalHeight - 24]
+      let controlY: number;
+      if (s.track === 'global') {
+        const rawY = lane.y - (32 + (laneArchIdx % 5) * 20 + colSpan * 4);
+        controlY = Math.max(headerHeight + 22, rawY);
+      } else if (s.track === 'cn') {
+        const rawY = lane.y + lane.height + (32 + (laneArchIdx % 5) * 20 + colSpan * 4);
+        controlY = Math.min(totalHeight - 24, rawY);
+      } else {
+        // Middle ("both") lane arches cleanly into the adjacent inter-lane gap
+        controlY = archUp
+          ? lane.y - laneGap * 0.5 - tier * 14
+          : lane.y + lane.height + laneGap * 0.5 + tier * 14;
+      }
+
+      const anchorXShift = (goingRight ? 1 : -1) * (16 + tier * 14);
+      p0 = sOuterClear
+        ? { x: s.x + anchorXShift, y: s.y + dir * (hh + pad) }
+        : { x: s.x + (goingRight ? hw + pad : -(hw + pad)), y: s.y + dir * 16 };
+      p3 = tOuterClear
+        ? { x: t.x - anchorXShift, y: t.y + dir * (hh + pad) }
+        : { x: t.x + (goingRight ? -(hw + pad) : hw + pad), y: t.y + dir * 16 };
 
       const dx = p3.x - p0.x;
-      p1 = { x: p0.x + dx * 0.24, y: p0.y + dir * lift };
-      p2 = { x: p3.x - dx * 0.24, y: p3.y + dir * lift };
+      p1 = { x: p0.x + dx * 0.22, y: controlY };
+      p2 = { x: p3.x - dx * 0.22, y: controlY };
     } else if (sameLane && colSpan === 1) {
       // Case C: Adjacent Era in the same lane -> smooth horizontal curve
       const goingRight = t.x > s.x;
-      const anchorYOffset = siblingCount > 1 ? slot * 24 : 0;
-      const archY = siblingCount > 1 ? slot * 46 : 0;
+      const anchorYOffset = siblingCount > 1 ? slot * 22 : 0;
+      const archY = siblingCount > 1 ? slot * 44 : 0;
 
       p0 = {
         x: goingRight ? s.x + hw + pad : s.x - hw - pad,
@@ -461,7 +550,7 @@ export function computeGraphLayout(
       // Case D: Cross-lane & cross-era diagonal link
       const goingRight = t.x > s.x;
       const goingDown = t.y > s.y;
-      const anchorYOffset = siblingCount > 1 ? slot * 18 : 0;
+      const anchorYOffset = siblingCount > 1 ? slot * 16 : 0;
 
       // Connect from horizontal sides for smooth S-curves, nudged slightly toward target lane
       const sideBiasY = (goingDown ? 1 : -1) * 12;
@@ -480,10 +569,10 @@ export function computeGraphLayout(
       const len = Math.hypot(vx, vy) || 1;
       const nx = -vy / len;
       const ny = vx / len;
-      const sep = siblingCount > 1 ? slot * 42 : 0;
+      const sep = siblingCount > 1 ? slot * 40 : 0;
 
-      // For multi-column diagonal jumps (e.g. cn col 2 -> both col 5), route smoothly via middle corridor
-      const midLift = colSpan >= 2 ? (goingDown ? 18 : -22) : 0;
+      // For multi-column diagonal jumps, route smoothly via middle corridor
+      const midLift = colSpan >= 2 ? (goingDown ? 20 : -22) : 0;
 
       p1 = {
         x: p0.x + vx * 0.36 + nx * sep,

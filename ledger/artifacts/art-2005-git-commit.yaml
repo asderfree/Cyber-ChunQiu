@@ -1,0 +1,19 @@
+id: art-2005-git-commit
+title:
+  zh: "Git 首个历史提交 e83c5163（2005-04-07）与 GitHub 协作日志"
+  en: "Git Initial Commit e83c5163 (Apr 7, 2005) & GitHub Social Coding Log"
+kind: log_excerpt
+original_url: https://github.com/git/git/commit/e83c5163316f89bfbde7d9ab23ca2e25604af290
+wayback_url: https://web.archive.org/web/20230101000000/https://github.com/git/git/commit/e83c5163316f89bfbde7d9ab23ca2e25604af290
+r2_mirror: r2://chronicle-artifacts/2005/git-initial-commit.txt
+ipfs_cid: bafybeig2005gitcommit0024
+captured_at: 2026-02-01
+preview: |-
+  commit e83c5163316f89bfbde7d9ab23ca2e25604af290
+  Author: Linus Torvalds <torvalds@ppc970.osdl.org>
+  Date:   Thu Apr 7 15:13:13 2005 -0700
+
+      Initial revision of "git", the information manager from hell
+
+  > 2008-04-10: GitHub launches public social coding (Fork + Pull Request).
+sha256: 7f0969101296e9f1f6e9dbfa13ef8d40bab1a526e1f06c05a369cdf3336382d0

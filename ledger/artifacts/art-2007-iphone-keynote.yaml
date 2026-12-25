@@ -1,0 +1,17 @@
+id: art-2007-iphone-keynote
+title:
+  zh: 2007 Macworld 初代 iPhone 发布会实录与移动网页交互档案
+  en: 2007 Macworld Original iPhone Keynote & Mobile Web Archive
+kind: ui_capture
+original_url: https://www.apple.com/pr/library/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html
+wayback_url: https://web.archive.org/web/20070112000000/https://www.apple.com/pr/library/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html
+r2_mirror: r2://chronicle-artifacts/2007/iphone-keynote.txt
+ipfs_cid: bafybeig2007iphonekey0015
+captured_at: 2026-12-25
+preview: |-
+  [Macworld Expo · San Francisco · 2007-01-09]
+  "An iPod, a phone, and an Internet communicator...
+   These are not three separate devices, this is one device,
+   and we are calling it iPhone."
+  Display: 3.5-inch Multi-Touch capacitive | Browser: Mobile Safari (full HTML)
+sha256: 1b475e291378be29e9918d2464b7d9a0df0581581ddc24c74ccd688d0c2b3328

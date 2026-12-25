@@ -1,0 +1,31 @@
+id: evt-2016-douyin-tiktok
+domain: products
+date:
+  start: 2016-09-20
+  precision: day
+era: 2024-ai
+track: both
+layer: platform
+epistemic_tier: primary_fact
+title:
+  zh: 抖音与 TikTok 崛起：全屏算法推荐流逆向输出全球，终结关注关系主导时代
+  en: "Douyin & TikTok Rise: Fullscreen Algorithmic Feeds Go Global, Ending the Follow-Graph Era"
+summary:
+  zh: 2016 年字节跳动上线抖音，随后借 TikTok 与 Musical.ly 整合席卷全球。9:16 单列全屏上滑与兴趣图谱算法彻底取代了传统社交关注流，迫使 YouTube、Instagram 等全球巨头全面效仿。
+  en: Launched by ByteDance in September 2016 and expanded worldwide via TikTok, the 9:16 fullscreen swipe feed powered by interest-graph recommendations dethroned follower-based social feeds—forcing YouTube and Instagram to redesign around short video.
+relations:
+  - target: evt-2006-twitter-rss
+    kind: replaced
+    note:
+      zh: 纯兴趣算法全屏流 → 取代用户主动订阅与时间线关注范式
+      en: Pure interest-graph swipe feed → displaced user-curated subscriptions and follow timelines
+  - target: evt-2011-wechat-superapp
+    kind: diverged_from
+    note:
+      zh: 陌生人内容娱乐算法 ← 迥异于微信熟人社交关系链，且首次实现中国移动产品范式全球反哺
+      en: Stranger-driven entertainment algorithm ← diverged from WeChat's social graph and exported a Chinese UI paradigm globally
+artifacts:
+  - art-2016-feed-shift
+curators_signed:
+  - "@curator-products"
+  - "@curator-culture"

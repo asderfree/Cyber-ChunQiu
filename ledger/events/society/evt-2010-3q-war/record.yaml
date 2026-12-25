@@ -1,0 +1,31 @@
+id: evt-2010-3q-war
+domain: society
+date:
+  start: 2010-11-03
+  precision: day
+era: 2006-web2
+track: cn
+layer: culture
+epistemic_tier: primary_fact
+title:
+  zh: “3Q 大战”爆发：桌面端“二选一”引爆中国互联网开放与反垄断反思
+  en: 'The "3Q War" Erupts: Desktop "Pick One of Two" Forces Reckoning on Platform Openness'
+summary:
+  zh: 2010 年 11 月，腾讯与奇虎 360 的桌面安全与客户端之争升级为要求数亿网民在 QQ 与 360 间“二选一”的公共事件，最终在监管介入下平息，并深刻改写了中国互联网的开放平台战略与反垄断判例。
+  en: In November 2010, an escalating clash between Tencent and Qihoo 360 culminated in Tencent forcing hundreds of millions of PC users to choose between QQ and 360—triggering regulatory intervention, landmark antitrust litigation, and a strategic pivot toward open platforms.
+relations:
+  - target: evt-1999-qq-tianya-dialup
+    kind: controversy
+    note:
+      zh: QQ 桌面霸权与安全软件正面碰撞 ← 十年封闭扩张积怨集中爆发
+      en: QQ's decade of desktop dominance collides with Qihoo 360 ← breaking point of closed expansion
+  - target: evt-2011-wechat-superapp
+    kind: influenced
+    note:
+      zh: 惨痛舆情反思 → 倒逼腾讯启动“开放战略”与移动产品彻底自我革新
+      en: Public backlash & reflection → drove Tencent's open-platform pivot and mobile reinvention
+artifacts:
+  - art-2010-3q-notice
+curators_signed:
+  - "@curator-society"
+  - "@curator-tech"

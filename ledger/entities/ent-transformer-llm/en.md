@@ -1,0 +1,5 @@
+If TCP/IP served as the universal transport protocol connecting the world's computers, the **Transformer architecture**—introduced in 2017's *"Attention Is All You Need"*—became the universal substrate for compressing and synthesizing human knowledge. By replacing sequential recurrence with parallelizable self-attention, it unlocked empirical scaling laws across compute, parameters, and web-scale text.
+
+In late 2022, **ChatGPT** translated that architectural leap into a mainstream natural-language interface that challenged decades of keyword search. By 2025, open-weight reasoning models such as **DeepSeek-R1**, Qwen, and Llama—paired with tool-calling standards and autonomous coding agents—pushed foundation models beyond closed chat portals directly into open-source infrastructure and software engineering workflows.
+
+Yet as foundation models train on decades of human web writing and generate synthetic text at unprecedented scale, they sharpen a paradox for digital history: the easier it becomes to synthesize prose, the more irreplaceable verifiable, primary-source human archives become.

@@ -1,0 +1,16 @@
+id: art-1998-cn-portals
+title:
+  zh: "1998 新浪、搜狐、网易三大中文门户首页文字链快照"
+  en: "1998 Sina, Sohu & NetEase Chinese Web Portals Snapshot"
+kind: web_snapshot
+original_url: https://www.sina.com.cn/
+wayback_url: https://web.archive.org/web/19981205000000/http://www.sina.com.cn/
+r2_mirror: r2://chronicle-artifacts/1998/cn-three-portals.txt
+ipfs_cid: bafybeig1998cnportals0019
+captured_at: 2026-02-01
+preview: |-
+  [1998 中文三大门户 · 800x600 IE4 首页档案]
+  > 搜狐 (sohu.com): 出门靠地图，上网找搜狐 —— 18 大类中文网站分类目录
+  > 网易 (163.com): 免费中文电子邮局 + 20MB 免费个人主页空间
+  > 新浪 (sina.com.cn): 四通利方与华渊合并成立，24 小时滚动新闻与体育沙龙
+sha256: d5f0f6f1bfbdf3a7f44ec26c860d1ddb8b143b55568a4e37fa362b30ebcf04c5

@@ -1,0 +1,16 @@
+id: art-1994-ncfc-64k
+title:
+  zh: "1994 年中关村 NCFC 64K 国际专线开通与 .cn 根域回国记录"
+  en: "1994 NCFC 64K International TCP/IP Link & .cn Root Delegation Log"
+kind: log_excerpt
+original_url: https://www.cnnic.net.cn/n4/2022/0416/c224-1197.html
+wayback_url: https://web.archive.org/web/20230420000000/https://www.cnnic.net.cn/
+r2_mirror: r2://chronicle-artifacts/1994/ncfc-64k-line-log.txt
+ipfs_cid: bafybeig1994ncfc64kline0017
+captured_at: 2026-02-01
+preview: |-
+  [NCFC Zhongguancun Backbone · 1994-04-20]
+  > Link: Beijing (CAS / Tsinghua / PKU) <--> Sprint USA, 64 Kbps TCP/IP
+  > Milestone: China becomes the 77th country with full Internet connectivity.
+  > Follow-up (1994-05-21): .cn ccTLD primary server relocated from Karlsruhe to Beijing.
+sha256: 0a1e62547fe1182780070e9bc546ff40e850ecc0a0609a665eb9051bfed6ba98

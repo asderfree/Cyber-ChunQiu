@@ -1,0 +1,41 @@
+id: evt-2000-personal-homepages
+domain: culture
+date:
+  start: "2000"
+  precision: circa
+era: 1999-bbs
+track: cn
+layer: culture
+epistemic_tier: oral_memory
+title:
+  zh: 个人主页黄金年代：163 免费空间、跑马灯与初代草根站长记忆
+  en: "The Golden Age of Personal Homepages: 163 Free Hosting, <marquee> & Early Webmasters"
+summary:
+  zh: 【含亲历者口述】千禧年前后，借助网易 163、51.net 与 GeoCities 等免费主页空间，无数中国中学生与大学生用 FrontPage、Dreamweaver、`<marquee>` 滚动文字、背景 MIDI 音乐和访客计数器，亲手搭建起千姿百态的个人数字客厅。
+  en: "[Includes Oral History] Around 2000, using free hosting from NetEase 163, 51.net, and GeoCities, countless Chinese students built idiosyncratic personal homepages with FrontPage, Dreamweaver, `<marquee>` banners, looping MIDI music, and hit counters."
+relations:
+  - target: evt-1994-yahoo-geocities
+    kind: lagged_echo
+    note:
+      zh: 全球 GeoCities 街区 DIY 精神在中文互联网的炽热回响
+      en: Vibrant Chinese echo of GeoCities' grassroots DIY webpage ethos
+  - target: evt-1998-cn-three-portals
+    kind: built_on
+    note:
+      zh: 依托网易 163 20MB 免费空间与门户个人主页评选大赛走向大众
+      en: Powered by NetEase's free 20MB hosting and portal webmaster contests
+  - target: evt-1999-qq-tianya-dialup
+    kind: influenced
+    note:
+      zh: 与 56K 拨号网吧、QQ 号共同构成千禧一代最早的网络身份名片
+      en: Alongside 56K dial-up and QQ numbers, formed an early netizen's digital calling card
+  - target: evt-2024-digital-rot
+    kind: lagged_echo
+    note:
+      zh: 随着免费主页服务陆续关停 → 数百万个手写 HTML 青春站点湮灭于数字腐烂
+      en: Free hosts eventually shut down → millions of hand-coded youth sites lost to digital rot
+artifacts:
+  - art-2000-homepage-oral
+curators_signed:
+  - "@curator-culture"
+  - "@curator-society"

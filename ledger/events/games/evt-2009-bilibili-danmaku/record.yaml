@@ -1,0 +1,31 @@
+id: evt-2009-bilibili-danmaku
+domain: games
+date:
+  start: 2009-06-26
+  precision: day
+era: 2006-web2
+track: cn
+layer: entertainment
+epistemic_tier: primary_fact
+title:
+  zh: Mikufans（哔哩哔哩）创立：中国弹幕视频与二次元创作者文化起航
+  en: "Mikufans (Bilibili) Founded: Rise of Chinese Danmaku Video & ACG Culture"
+summary:
+  zh: 2009 年 6 月，徐逸创立弹幕视频站 Mikufans（2010 年更名 Bilibili），通过将观众评论以时间轴 XML 叠印于画面之上，开创了中国极具凝聚力的二次元与青年亚文化社区。
+  en: Founded in June 2009 as Mikufans and renamed Bilibili in 2010, the platform overlaid time-synced XML comments directly onto video frames—forging China's most influential ACG and youth creator community.
+relations:
+  - target: evt-2001-legend-flash-games
+    kind: built_on
+    note:
+      zh: 依托 Flash 播放器与 ActionScript 弹幕引擎 ← 延续早期闪客同人创作基因
+      en: Built on Flash Player & ActionScript danmaku engines ← inheriting early Flash creator culture
+  - target: evt-2020-genshin-blackmyth
+    kind: influenced
+    note:
+      zh: 二次元社群与二创生态 → 孕育中国新一代高品质游戏受众与内容传播阵地
+      en: ACG fandom & remix culture → nurtured audiences and hype engines for China's global game wave
+artifacts:
+  - art-2009-danmaku-xml
+curators_signed:
+  - "@curator-games"
+  - "@curator-culture"

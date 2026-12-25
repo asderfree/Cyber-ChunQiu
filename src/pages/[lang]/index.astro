@@ -38,6 +38,23 @@ const domainReviewersClient = Object.fromEntries(
 const domainDescClient = Object.fromEntries(
   contentDomains.map(([k, v]) => [k, v.description?.[locale] || ''])
 );
+
+const eraShortById = Object.fromEntries(ERAS.map((e) => [e.id, e.short[locale]]));
+const onThisDayEvents = events.map((evt) => ({
+  id: evt.id,
+  dateStart: evt.date.start,
+  dateLabel: formatEventDate(evt.date),
+  precision: evt.date.precision,
+  era: evt.era,
+  eraShort: eraShortById[evt.era] ?? evt.era,
+  track: evt.track,
+  domainName: registry.domains[evt.domain]?.name[locale] ?? evt.domain,
+  title: evt.title[locale],
+  summary: evt.summary[locale],
+  href: withBase(`/${locale}/events/${evt.id}/`),
+}));
+
+const defaultOtd = onThisDayEvents[0];
 ---
 
 <BaseLayout
@@ -49,35 +66,55 @@ const domainDescClient = Object.fromEntries(
   activeNav="timeline"
 >
   <!-- Subbar Controls slotted into sticky header -->
-  <div slot="subbar" class="flex flex-wrap items-center justify-between gap-2 mt-2.5 pt-2 border-t border-current/20 text-xs">
-    <div class="flex items-center gap-1.5 overflow-x-auto max-w-full py-0.5">
-      <button
-        id="btn-timemachine"
-        type="button"
-        class="era-btn era-btn-active px-2 py-1 shrink-0 cursor-pointer"
-        data-label-on={t.timeMachineOn}
-        data-label-off={t.timeMachineOff}
+  <div slot="subbar" class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-1.5 sm:gap-2 mt-1.5 sm:mt-2 pt-1.5 sm:pt-2 border-t border-current/20 text-xs">
+    <div class="flex items-center gap-1.5 min-w-0">
+      <div
+        class="era-scroll-strip flex items-center gap-1.5 min-w-0 flex-1 py-0.5 pr-4"
+        style="mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 14px), transparent 100%); -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 14px), transparent 100%);"
       >
-        {t.timeMachineOn}
-      </button>
-      {ERAS.map((era, idx) => (
         <button
+          id="btn-timemachine"
           type="button"
-          data-era-pill={era.id}
-          class:list={['era-pill era-btn px-2 py-1 shrink-0 cursor-pointer whitespace-nowrap', idx === 0 && 'era-btn-active']}
+          class="era-btn era-btn-active px-2 py-1 shrink-0 cursor-pointer whitespace-nowrap"
+          data-label-on={t.timeMachineOn}
+          data-label-off={t.timeMachineOff}
         >
-          {era.short[locale]}
+          {t.timeMachineOn}
         </button>
-      ))}
+        {ERAS.map((era, idx) => (
+          <button
+            type="button"
+            data-era-pill={era.id}
+            class:list={['era-pill era-btn px-2 py-1 shrink-0 cursor-pointer whitespace-nowrap', idx === 0 && 'era-btn-active']}
+          >
+            {era.short[locale]}
+          </button>
+        ))}
+      </div>
+
+      <button
+        id="btn-mobile-filters"
+        type="button"
+        aria-expanded="false"
+        aria-controls="subbar-secondary-filters"
+        class="sm:hidden era-btn px-2 py-1 shrink-0 cursor-pointer whitespace-nowrap inline-flex items-center gap-1 font-mono"
+      >
+        <span>{locale === 'zh' ? '筛选' : 'Filter'}</span>
+        <span id="mobile-filter-badge" class="hidden px-1 text-[10px] font-bold border border-current">0</span>
+        <span id="mobile-filter-chevron" aria-hidden="true">▾</span>
+      </button>
     </div>
 
-    <div class="flex flex-wrap items-center gap-1.5">
+    <div
+      id="subbar-secondary-filters"
+      class="hidden sm:flex flex-wrap items-center gap-1.5 pt-1.5 sm:pt-0 border-t sm:border-t-0 border-current/15"
+    >
       <div class="flex items-center gap-1">
         <button data-track-filter="all" class="track-btn era-btn era-btn-active px-2 py-1 cursor-pointer">{t.filterAllTracks}</button>
         <button data-track-filter="global" class="track-btn era-btn px-2 py-1 cursor-pointer">{t.filterGlobal}</button>
         <button data-track-filter="cn" class="track-btn era-btn px-2 py-1 cursor-pointer">{t.filterCn}</button>
       </div>
-      <span class="opacity-40">|</span>
+      <span class="hidden sm:inline opacity-40">|</span>
       <div class="flex items-center gap-1">
         <button data-tier-filter="all" class="tier-btn era-btn era-btn-active px-2 py-1 cursor-pointer">{t.filterAllTiers}</button>
         <button data-tier-filter="primary_fact" class="tier-btn era-btn px-2 py-1 cursor-pointer">{t.filterPrimary}</button>
@@ -90,8 +127,8 @@ const domainDescClient = Object.fromEntries(
   </div>
 
   <!-- Hero Section -->
-  <section class="pt-6 pb-4">
-    <div class="era-card p-5 sm:p-7">
+  <section class="pt-5 sm:pt-6 pb-4">
+    <div class="era-card p-4 sm:p-7">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div class="space-y-2 max-w-3xl">
           <div class="text-xs font-mono" style="color: var(--era-muted);">{t.heroEyebrow}</div>
@@ -115,24 +152,98 @@ const domainDescClient = Object.fromEntries(
       </div>
     </div>
 
+    <!-- On This Day in Cyber History + Random Jump Card -->
+    {defaultOtd && (
+      <div
+        id="on-this-day-card"
+        class="era-card mt-3.5 overflow-hidden"
+        data-pagefind-ignore
+      >
+        <div class="era-card-header-strip px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-2 font-mono">
+            <span class="font-bold" style="color: var(--era-accent);">
+              {locale === 'zh' ? '赛博史上的今天' : 'On This Day in Cyber History'}
+            </span>
+            <span class="opacity-50">·</span>
+            <span id="otd-today-label" class="opacity-90">
+              {locale === 'zh' ? '历年档案匹配' : 'Calendar Archive Match'}
+            </span>
+          </div>
+          <span
+            id="otd-match-badge"
+            class="text-[11px] font-mono px-2 py-0.5 border"
+            style="border-color: var(--era-border); color: var(--era-muted);"
+          >
+            {defaultOtd.dateLabel}
+          </span>
+        </div>
+
+        <div class="p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="min-w-0 space-y-1 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-mono">
+              <strong id="otd-event-date" style="color: var(--era-accent);">{defaultOtd.dateLabel}</strong>
+              <span class="opacity-50">·</span>
+              <span id="otd-event-era" class="px-1.5 py-0.5 era-surface-alt">{defaultOtd.eraShort}</span>
+              <span id="otd-event-domain" style="color: var(--era-muted);">{defaultOtd.domainName}</span>
+            </div>
+            <h2 class="era-font-head text-base sm:text-lg font-bold leading-snug">
+              <a id="otd-event-title" href={defaultOtd.href} class="no-underline text-current hover:underline">
+                {defaultOtd.title}
+              </a>
+            </h2>
+            <p id="otd-event-summary" class="text-xs sm:text-sm leading-relaxed line-clamp-2" style="color: var(--era-muted);">
+              {defaultOtd.summary}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0 text-xs">
+            <button
+              id="btn-otd-locate"
+              type="button"
+              data-otd-id={defaultOtd.id}
+              class="era-btn px-2.5 py-1.5 cursor-pointer whitespace-nowrap"
+            >
+              {locale === 'zh' ? '↓ 定位到编年' : '↓ Locate'}
+            </button>
+            <button
+              id="btn-random-jump"
+              type="button"
+              class="era-btn era-btn-active px-3 py-1.5 cursor-pointer whitespace-nowrap"
+            >
+              {locale === 'zh' ? '✦ 随机穿越' : '✦ Random Jump'}
+            </button>
+            <a
+              id="otd-entry-link"
+              href={defaultOtd.href}
+              class="era-btn px-2.5 py-1.5 no-underline whitespace-nowrap"
+            >
+              {t.inspectDetail}
+            </a>
+          </div>
+        </div>
+      </div>
+    )}
+
     <!-- Data-Driven Content Topic Filter Bar (reads directly from governance/curators.yaml) -->
-    <div class="mt-4 flex flex-wrap items-center gap-1.5 text-xs">
-      <span class="font-mono mr-1" style="color: var(--era-muted);">
-        {locale === 'zh' ? '按主题卷筛选:' : 'Topic:'}
+    <div class="mt-3.5 sm:mt-4 flex items-center gap-1.5 text-xs">
+      <span class="font-mono mr-0.5 shrink-0" style="color: var(--era-muted);">
+        {locale === 'zh' ? '主题卷:' : 'Topic:'}
       </span>
-      <button data-domain-filter="all" type="button" class="domain-btn era-btn era-btn-active px-2.5 py-1 cursor-pointer">
-        {locale === 'zh' ? '全部主题' : 'All Topics'}
-      </button>
-      {contentDomains.map(([key, d]) => (
-        <button
-          data-domain-filter={key}
-          type="button"
-          class="domain-btn era-btn px-2.5 py-1 cursor-pointer"
-          title={d.description?.[locale] || d.name[locale]}
-        >
-          {d.name[locale]}
+      <div class="era-scroll-strip flex sm:flex-wrap items-center gap-1.5 min-w-0 py-0.5">
+        <button data-domain-filter="all" type="button" class="domain-btn era-btn era-btn-active px-2.5 py-1 shrink-0 cursor-pointer whitespace-nowrap">
+          {locale === 'zh' ? '全部主题' : 'All Topics'}
         </button>
-      ))}
+        {contentDomains.map(([key, d]) => (
+          <button
+            data-domain-filter={key}
+            type="button"
+            class="domain-btn era-btn px-2.5 py-1 shrink-0 cursor-pointer whitespace-nowrap"
+            title={d.description?.[locale] || d.name[locale]}
+          >
+            {d.name[locale]}
+          </button>
+        ))}
+      </div>
     </div>
 
     <div class="hidden md:grid grid-cols-2 gap-6 mt-6 px-2 text-xs font-mono tracking-wider uppercase" style="color: var(--era-muted);">
@@ -434,13 +545,17 @@ const domainDescClient = Object.fromEntries(
     </div>
   </div>
 
-  <script is:inline define:vars={{ eraClientMeta, domainReviewersClient, domainDescClient }}>
+  <script is:inline define:vars={{ locale, eraClientMeta, domainReviewersClient, domainDescClient, onThisDayEvents }}>
     (() => {
       const app = document.getElementById('app');
       const eraIcon = document.getElementById('era-icon');
       const eraAddr = document.getElementById('era-address-bar');
       const heroEra = document.getElementById('hero-current-era');
       const btnTimeMachine = document.getElementById('btn-timemachine');
+      const btnMobileFilters = document.getElementById('btn-mobile-filters');
+      const secondaryFilters = document.getElementById('subbar-secondary-filters');
+      const mobileFilterBadge = document.getElementById('mobile-filter-badge');
+      const mobileFilterChevron = document.getElementById('mobile-filter-chevron');
 
       let activeEra = '1969-crt';
       let autoTimeMachine = true;
@@ -448,6 +563,8 @@ const domainDescClient = Object.fromEntries(
       let trackFilter = 'all';
       let tierFilter = 'all';
       let domainFilter = 'all';
+      let mobileFiltersOpen = false;
+      let lastRandomJumpId = null;
 
       const applyEra = (eraId) => {
         activeEra = eraId;
@@ -468,6 +585,30 @@ const domainDescClient = Object.fromEntries(
           pill.classList.toggle('era-btn-active', !readerOn && pill.dataset.eraPill === eraId);
         });
       };
+
+      const syncMobileFilterUi = () => {
+        const activeCount = (trackFilter !== 'all' ? 1 : 0) + (tierFilter !== 'all' ? 1 : 0);
+        if (mobileFilterBadge) {
+          mobileFilterBadge.textContent = String(activeCount);
+          mobileFilterBadge.classList.toggle('hidden', activeCount === 0);
+        }
+        if (btnMobileFilters) {
+          btnMobileFilters.classList.toggle('era-btn-active', mobileFiltersOpen || activeCount > 0);
+          btnMobileFilters.setAttribute('aria-expanded', String(mobileFiltersOpen));
+        }
+        if (mobileFilterChevron) {
+          mobileFilterChevron.textContent = mobileFiltersOpen ? '▴' : '▾';
+        }
+        if (secondaryFilters) {
+          secondaryFilters.classList.toggle('hidden', !mobileFiltersOpen);
+          secondaryFilters.classList.toggle('flex', mobileFiltersOpen);
+        }
+      };
+
+      btnMobileFilters?.addEventListener('click', () => {
+        mobileFiltersOpen = !mobileFiltersOpen;
+        syncMobileFilterUi();
+      });
 
       window.addEventListener('chronicle:readerchange', (e) => {
         readerOn = Boolean(e.detail?.readerOn);
@@ -523,6 +664,27 @@ const domainDescClient = Object.fromEntries(
           const okDomain = domainFilter === 'all' || cDomain === domainFilter;
           card.style.display = okTrack && okTier && okDomain ? '' : 'none';
         });
+        syncMobileFilterUi();
+      };
+
+      const jumpToEventCard = (targetId) => {
+        const card = document.getElementById(`card-${targetId}`);
+        if (!card) return;
+        if (card.style.display === 'none') {
+          trackFilter = 'all';
+          tierFilter = 'all';
+          domainFilter = 'all';
+          document.querySelectorAll('.track-btn').forEach((b) => b.classList.toggle('era-btn-active', b.dataset.trackFilter === 'all'));
+          document.querySelectorAll('.tier-btn').forEach((b) => b.classList.toggle('era-btn-active', b.dataset.tierFilter === 'all'));
+          document.querySelectorAll('.domain-btn').forEach((b) => b.classList.toggle('era-btn-active', b.dataset.domainFilter === 'all'));
+          applyFilters();
+        }
+        const ownerEra = card.dataset.eraOwner;
+        if (ownerEra && autoTimeMachine) applyEra(ownerEra);
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.remove('card-pulse');
+        void card.offsetWidth;
+        card.classList.add('card-pulse');
       };
 
       document.querySelectorAll('.track-btn').forEach((btn) => {
@@ -553,25 +715,152 @@ const domainDescClient = Object.fromEntries(
       document.querySelectorAll('[data-jump-target]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const targetId = btn.dataset.jumpTarget;
-          const card = document.getElementById(`card-${targetId}`);
-          if (!card) return;
-          if (card.style.display === 'none') {
-            trackFilter = 'all';
-            tierFilter = 'all';
-            domainFilter = 'all';
-            document.querySelectorAll('.track-btn').forEach((b) => b.classList.toggle('era-btn-active', b.dataset.trackFilter === 'all'));
-            document.querySelectorAll('.tier-btn').forEach((b) => b.classList.toggle('era-btn-active', b.dataset.tierFilter === 'all'));
-            document.querySelectorAll('.domain-btn').forEach((b) => b.classList.toggle('era-btn-active', b.dataset.domainFilter === 'all'));
-            applyFilters();
-          }
-          const ownerEra = card.dataset.eraOwner;
-          if (ownerEra && autoTimeMachine) applyEra(ownerEra);
-          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          card.classList.remove('card-pulse');
-          void card.offsetWidth;
-          card.classList.add('card-pulse');
+          if (targetId) jumpToEventCard(targetId);
         });
       });
+
+      // On This Day in Cyber History + Random Jump
+      const initOnThisDay = () => {
+        if (!Array.isArray(onThisDayEvents) || onThisDayEvents.length === 0) return;
+
+        const CUM_DAYS = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+        const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const toDoy = (m, d) => CUM_DAYS[Math.max(0, Math.min(11, m - 1))] + Math.max(1, Math.min(31, d));
+        const circularDist = (a, b) => {
+          const diff = Math.abs(a - b);
+          return Math.min(diff, 365 - diff);
+        };
+
+        const parseDateParts = (str) => {
+          const match = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(String(str || ''));
+          if (!match) return null;
+          return {
+            year: Number(match[1]),
+            month: match[2] ? Number(match[2]) : null,
+            day: match[3] ? Number(match[3]) : null,
+          };
+        };
+
+        const now = new Date();
+        const todayYear = now.getFullYear();
+        const todayMonth = now.getMonth() + 1;
+        const todayDay = now.getDate();
+        const todayDoy = toDoy(todayMonth, todayDay);
+
+        const todayLabelEl = document.getElementById('otd-today-label');
+        const matchBadgeEl = document.getElementById('otd-match-badge');
+        const dateEl = document.getElementById('otd-event-date');
+        const eraEl = document.getElementById('otd-event-era');
+        const domainEl = document.getElementById('otd-event-domain');
+        const titleEl = document.getElementById('otd-event-title');
+        const summaryEl = document.getElementById('otd-event-summary');
+        const locateBtn = document.getElementById('btn-otd-locate');
+        const randomBtn = document.getElementById('btn-random-jump');
+        const entryLink = document.getElementById('otd-entry-link');
+
+        if (todayLabelEl) {
+          todayLabelEl.textContent =
+            locale === 'zh'
+              ? `${todayMonth}月${todayDay}日`
+              : `${EN_MONTHS[todayMonth - 1]} ${todayDay}`;
+        }
+
+        // Rank events: exact day match first, then closest calendar day with day precision, then month precision
+        let best = null;
+        let bestScore = Infinity;
+        let bestDist = Infinity;
+        let bestExact = false;
+        let bestParts = null;
+
+        for (const evt of onThisDayEvents) {
+          const parts = parseDateParts(evt.dateStart);
+          if (!parts || parts.month === null) continue;
+          const hasDay = parts.day !== null;
+          const doy = toDoy(parts.month, hasDay ? parts.day : 15);
+          const dist = circularDist(todayDoy, doy);
+          const isExact = hasDay && parts.month === todayMonth && parts.day === todayDay;
+          // Strongly prefer exact matches, then day-precision close matches
+          const score = isExact ? 0 : dist + (hasDay ? 0.1 : 12);
+          if (score < bestScore) {
+            bestScore = score;
+            bestDist = dist;
+            bestExact = isExact;
+            best = evt;
+            bestParts = parts;
+          }
+        }
+
+        const chosen = best || onThisDayEvents[0];
+        let spotlightId = chosen.id;
+
+        const renderSpotlight = (evt, badgeText, highlightBadge = false) => {
+          spotlightId = evt.id;
+          if (dateEl) dateEl.textContent = evt.dateLabel;
+          if (eraEl) eraEl.textContent = evt.eraShort;
+          if (domainEl) domainEl.textContent = evt.domainName;
+          if (titleEl) {
+            titleEl.textContent = evt.title;
+            titleEl.setAttribute('href', evt.href);
+          }
+          if (summaryEl) summaryEl.textContent = evt.summary;
+          if (locateBtn) locateBtn.dataset.otdId = evt.id;
+          if (entryLink) entryLink.setAttribute('href', evt.href);
+          if (matchBadgeEl) {
+            matchBadgeEl.textContent = badgeText;
+            if (highlightBadge) {
+              matchBadgeEl.style.borderColor = 'var(--era-accent)';
+              matchBadgeEl.style.color = 'var(--era-accent)';
+            } else {
+              matchBadgeEl.style.borderColor = 'var(--era-border)';
+              matchBadgeEl.style.color = 'var(--era-muted)';
+            }
+          }
+        };
+
+        const yearsAgo = bestParts ? Math.max(1, todayYear - bestParts.year) : null;
+        let initialBadge;
+        if (bestExact && yearsAgo !== null) {
+          initialBadge =
+            locale === 'zh'
+              ? `★ 历史上的今天 · ${yearsAgo} 年前`
+              : `★ On This Day · ${yearsAgo} yrs ago`;
+        } else if (bestParts && bestParts.month !== null) {
+          const dayStr =
+            locale === 'zh'
+              ? `${bestParts.month}月${bestParts.day ?? 15}日`
+              : `${EN_MONTHS[bestParts.month - 1]} ${bestParts.day ?? 15}`;
+          initialBadge =
+            locale === 'zh'
+              ? `≈ 历年最近 · ${dayStr}（相差 ${bestDist} 天）`
+              : `≈ Closest Date · ${dayStr} (${bestDist}d away)`;
+        } else {
+          initialBadge = chosen.dateLabel;
+        }
+
+        renderSpotlight(chosen, initialBadge, bestExact);
+
+        locateBtn?.addEventListener('click', () => {
+          if (spotlightId) jumpToEventCard(spotlightId);
+        });
+
+        randomBtn?.addEventListener('click', () => {
+          const pool =
+            onThisDayEvents.length > 1
+              ? onThisDayEvents.filter((e) => e.id !== lastRandomJumpId)
+              : onThisDayEvents;
+          const picked = pool[Math.floor(Math.random() * pool.length)];
+          if (!picked) return;
+          lastRandomJumpId = picked.id;
+          const jumpBadge =
+            locale === 'zh'
+              ? `✦ 随机穿越 · ${picked.eraShort}`
+              : `✦ Random Jump · ${picked.eraShort}`;
+          renderSpotlight(picked, jumpBadge, true);
+          jumpToEventCard(picked.id);
+        });
+      };
+
+      initOnThisDay();
 
       // Proposal Modal
       const modal = document.getElementById('proposal-modal');

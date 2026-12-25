@@ -1,0 +1,42 @@
+id: evt-1994-yahoo-geocities
+domain: products
+date:
+  start: "1994-01"
+  end: "1994-11"
+  precision: month
+era: 1993-web1
+track: global
+layer: platform
+epistemic_tier: primary_fact
+title:
+  zh: Yahoo! 分类目录与 GeoCities：Web 1.0 的门户与“虚拟街区”
+  en: "Yahoo! Directory & GeoCities: Portals and Virtual Neighborhoods of Web 1.0"
+summary:
+  zh: 1994 年，斯坦福博士生杨致远与大卫·费罗创办人工分类目录 Yahoo!，同年 GeoCities 以“虚拟社区街区”模式提供免费个人主页空间，共同定义了 Web 1.0 时代“目录导航 + 个人建站”的互联网图景。
+  en: In 1994, Stanford PhD candidates Jerry Yang and David Filo launched the human-curated Yahoo! directory, while GeoCities pioneered themed virtual "neighborhoods" for free personal websites—together defining the Web 1.0 landscape.
+relations:
+  - target: evt-1993-mosaic-www
+    kind: built_on
+    note:
+      zh: 图形浏览器普及之后 → 急需“上网第一站”目录与普通人建站工具
+      en: Following graphical browsers → answered the need for web directories and personal publishing
+  - target: evt-1998-google-pagerank
+    kind: replaced
+    note:
+      zh: 人工树状目录难以跟上网页爆炸 → 被 Google 算法搜索与 PageRank 取代
+      en: Human-edited directories couldn't scale → superseded by Google's PageRank search
+  - target: evt-1998-cn-three-portals
+    kind: localized_as
+    note:
+      zh: 门户与分类导航范式传入中国 → 启发搜狐、新浪、网易三大中文门户
+      en: Portal & directory model localized in China → inspired Sohu, Sina, and NetEase
+  - target: evt-2000-personal-homepages
+    kind: influenced
+    note:
+      zh: 免费个人主页与街区文化 → 成为全球及中国第一代个人站长的精神母体
+      en: Free personal hosting & neighborhood ethos → inspired early webmasters worldwide and in China
+artifacts:
+  - art-1994-geocities-web1
+curators_signed:
+  - "@curator-products"
+  - "@curator-tech"
