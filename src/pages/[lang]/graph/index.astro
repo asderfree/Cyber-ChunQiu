@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { ERAS, LAYER_LABELS, UI_TEXT, getAltLocale, type Locale } from '../../../i18n/ui';
+import { ERAS, LAYER_LABELS, UI_TEXT, getAltLocale, type Locale, withBase } from '../../../i18n/ui';
 import { loadEvents } from '../../../lib/ledger';
 import {
   CORE_RELATION_KINDS,
@@ -215,7 +215,7 @@ const clientGraphData = {
       artifactCount: n.artifactCount,
       x: n.x,
       y: n.y,
-      href: `/${locale}/events/${n.id}/`,
+      href: withBase(`/${locale}/events/${n.id}/`),
     };
   }),
   edges: layout.edges.map((e) => ({
@@ -949,7 +949,7 @@ const activeRelationKinds = layout.relationKinds.filter(
           <div>
             <a
               id="ins-entry-link"
-              href={`/${locale}/`}
+              href={withBase(`/${locale}/`)}
               class="era-btn era-btn-active w-full block text-center text-xs sm:text-sm px-3.5 py-2 no-underline"
             >
               {copy.openEntryCta}

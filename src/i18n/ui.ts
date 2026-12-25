@@ -233,3 +233,13 @@ export const LAYER_LABELS: Record<Locale, Record<string, string>> = {
 export function getAltLocale(locale: Locale): Locale {
   return locale === 'zh' ? 'en' : 'zh';
 }
+
+export const BASE_URL = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+
+export function withBase(path: string): string {
+  if (!path.startsWith('/')) return path;
+  if (!BASE_URL) return path;
+  if (path === BASE_URL || path.startsWith(`${BASE_URL}/`)) return path;
+  return `${BASE_URL}${path}`;
+}
+

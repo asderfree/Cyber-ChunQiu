@@ -1,6 +1,6 @@
 ---
 import '../styles/era-tokens.css';
-import { ERAS, UI_TEXT, getAltLocale, type Locale } from '../i18n/ui';
+import { ERAS, UI_TEXT, getAltLocale, withBase, type Locale } from '../i18n/ui';
 
 interface Props {
   locale: Locale;
@@ -24,14 +24,15 @@ const t = UI_TEXT[locale];
 const altLocale = getAltLocale(locale);
 const initialEraMeta = ERAS.find((e) => e.id === initialEra) ?? ERAS[0];
 const shouldIndexPage = activeNav !== 'search';
+const resolvedAltPath = withBase(altPath);
 
 const navItems: Array<{ id: NonNullable<Props['activeNav']>; href: string; label: string }> = [
-  { id: 'timeline', href: `/${locale}/`, label: t.navTimeline },
-  { id: 'graph', href: `/${locale}/graph/`, label: t.navGraph },
-  { id: 'entities', href: `/${locale}/entities/`, label: t.navEntities },
-  { id: 'chronicles', href: `/${locale}/chronicles/`, label: t.navChronicles },
-  { id: 'search', href: `/${locale}/search/`, label: t.navSearch },
-  { id: 'governance', href: `/${locale}/governance/`, label: t.navGovernance },
+  { id: 'timeline', href: withBase(`/${locale}/`), label: t.navTimeline },
+  { id: 'graph', href: withBase(`/${locale}/graph/`), label: t.navGraph },
+  { id: 'entities', href: withBase(`/${locale}/entities/`), label: t.navEntities },
+  { id: 'chronicles', href: withBase(`/${locale}/chronicles/`), label: t.navChronicles },
+  { id: 'search', href: withBase(`/${locale}/search/`), label: t.navSearch },
+  { id: 'governance', href: withBase(`/${locale}/governance/`), label: t.navGovernance },
 ];
 ---
 
@@ -42,7 +43,7 @@ const navItems: Array<{ id: NonNullable<Props['activeNav']>; href: string; label
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="alternate" hreflang={altLocale} href={altPath} />
+    <link rel="alternate" hreflang={altLocale} href={resolvedAltPath} />
   </head>
   <body class="p-0 m-0 antialiased">
     <div id="app" data-era={initialEra} data-initial-era={initialEra} class="era-bg-layer">
@@ -51,7 +52,7 @@ const navItems: Array<{ id: NonNullable<Props['activeNav']>; href: string; label
       <header class="era-chrome sticky top-0 z-40" data-pagefind-ignore>
         <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5">
           <div class="flex items-center justify-between gap-2">
-            <a href={`/${locale}/`} class="flex items-center gap-2.5 min-w-0 no-underline text-current">
+            <a href={withBase(`/${locale}/`)} class="flex items-center gap-2.5 min-w-0 no-underline text-current">
               <span id="era-icon" class="text-sm font-mono font-bold px-2 py-0.5 border border-current shrink-0">
                 {initialEraMeta.icon}
               </span>
@@ -95,7 +96,7 @@ const navItems: Array<{ id: NonNullable<Props['activeNav']>; href: string; label
                 {t.readerModeOff}
               </button>
               <a
-                href={altPath}
+                href={resolvedAltPath}
                 class="era-btn px-2.5 py-1.5 font-mono font-bold no-underline whitespace-nowrap"
                 title={locale === 'zh' ? 'Switch to English' : '切换至中文'}
               >
@@ -141,10 +142,10 @@ const navItems: Array<{ id: NonNullable<Props['activeNav']>; href: string; label
             <div style="color: var(--era-muted);">{t.footerLicense}</div>
           </div>
           <div class="flex flex-wrap items-center gap-2 font-mono shrink-0">
-            <a href="/archive/chronicle-bundle.json" class="era-btn px-2.5 py-1 no-underline">
+            <a href={withBase('/archive/chronicle-bundle.json')} class="era-btn px-2.5 py-1 no-underline">
               {t.navArchiveJson} (.json)
             </a>
-            <a href={`/${locale}/governance/`} class="era-btn px-2.5 py-1 no-underline">
+            <a href={withBase(`/${locale}/governance/`)} class="era-btn px-2.5 py-1 no-underline">
               curators.yaml
             </a>
           </div>

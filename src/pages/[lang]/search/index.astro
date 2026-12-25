@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { UI_TEXT, getAltLocale, type Locale } from '../../../i18n/ui';
+import { BASE_URL, UI_TEXT, getAltLocale, type Locale } from '../../../i18n/ui';
 
 export function getStaticPaths() {
   return [{ params: { lang: 'zh' } }, { params: { lang: 'en' } }];
@@ -18,6 +18,7 @@ const sampleQueries =
 const clientConfig = {
   locale,
   altLocale,
+  basePrefix: BASE_URL,
   labels: {
     empty: t.searchEmpty,
     noIndexHint: t.searchNoIndexHint,
@@ -243,8 +244,11 @@ const clientConfig = {
 
       const inferLangFromUrl = (url, fallbackLang) => {
         if (typeof url === 'string') {
-          if (url.startsWith('/zh/') || url === '/zh') return 'zh';
-          if (url.startsWith('/en/') || url === '/en') return 'en';
+          const clean = cfg.basePrefix && url.startsWith(cfg.basePrefix)
+            ? url.slice(cfg.basePrefix.length) || '/'
+            : url;
+          if (clean.startsWith('/zh/') || clean === '/zh') return 'zh';
+          if (clean.startsWith('/en/') || clean === '/en') return 'en';
         }
         return fallbackLang || cfg.locale;
       };
@@ -286,10 +290,14 @@ const clientConfig = {
 
           try {
             // Isolated ESM query string gives each language its own WASM runtime instance
-            const pagefindUrl = `/pagefind/pagefind.js?lang=${encodeURIComponent(targetHtmlLang)}`;
+            const prefix = cfg.basePrefix || '';
+            const pagefindUrl = `${prefix}/pagefind/pagefind.js?lang=${encodeURIComponent(targetHtmlLang)}`;
             const mod = await import(pagefindUrl);
             if (typeof mod.options === 'function') {
-              await mod.options({ basePath: '/pagefind/' });
+              await mod.options({
+                basePath: `${prefix}/pagefind/`,
+                baseUrl: `${prefix}/`,
+              });
             }
             if (typeof mod.init === 'function') {
               await mod.init();

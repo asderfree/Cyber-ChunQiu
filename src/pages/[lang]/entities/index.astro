@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { ERAS, UI_TEXT, getAltLocale, type Locale } from '../../../i18n/ui';
+import { ERAS, UI_TEXT, getAltLocale, type Locale, withBase } from '../../../i18n/ui';
 import { loadEntities, loadEvents } from '../../../lib/ledger';
 
 export function getStaticPaths() {
@@ -175,7 +175,7 @@ const totalEventAnchors = entities.reduce((acc, e) => acc + e.related_events.len
               <div class="p-5 space-y-3">
                 <div>
                   <h2 class="era-font-head era-card-title text-xl font-bold leading-snug">
-                    <a href={`/${locale}/entities/${entity.id}/`} class="no-underline text-current hover:underline">
+                    <a href={withBase(`/${locale}/entities/${entity.id}/`)} class="no-underline text-current hover:underline">
                       {entity.name[locale]}
                     </a>
                   </h2>
@@ -203,7 +203,7 @@ const totalEventAnchors = entities.reduce((acc, e) => acc + e.related_events.len
                     const evt = eventsById.get(evtId);
                     return (
                       <a
-                        href={`/${locale}/events/${evtId}/`}
+                        href={withBase(`/${locale}/events/${evtId}/`)}
                         class="era-surface-alt px-2 py-0.5 no-underline hover:brightness-110"
                         style="color: var(--era-accent);"
                       >
@@ -222,7 +222,7 @@ const totalEventAnchors = entities.reduce((acc, e) => acc + e.related_events.len
               <span style="color: var(--era-muted);">
                 {entity.related_events.length} {COPY.relatedEventsCount}
               </span>
-              <a href={`/${locale}/entities/${entity.id}/`} class="era-btn px-3 py-1 no-underline">
+              <a href={withBase(`/${locale}/entities/${entity.id}/`)} class="era-btn px-3 py-1 no-underline">
                 {COPY.inspectEntity}
               </a>
             </div>

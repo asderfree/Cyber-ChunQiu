@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { ERAS, LAYER_LABELS, UI_TEXT, getAltLocale, type Locale } from '../../i18n/ui';
+import { ERAS, LAYER_LABELS, UI_TEXT, getAltLocale, withBase, type Locale } from '../../i18n/ui';
 import { formatEventDate, loadArtifactsMap, loadCuratorsRegistry, loadEvents } from '../../lib/ledger';
 
 export function getStaticPaths() {
@@ -181,7 +181,7 @@ const domainReviewersClient = Object.fromEntries(
                       </div>
                       <div class="p-4 space-y-2.5">
                         <h3 class="era-card-title era-font-head text-base sm:text-lg font-bold leading-snug">
-                          <a href={`/${locale}/events/${evt.id}/`} class="no-underline text-current hover:underline">
+                          <a href={withBase(`/${locale}/events/${evt.id}/`)} class="no-underline text-current hover:underline">
                             {evt.title[locale]}
                           </a>
                         </h3>
@@ -208,7 +208,7 @@ const domainReviewersClient = Object.fromEntries(
                         {art ? `SHA256:${art.sha256.slice(0, 8)} · ` : ''}
                         {evt.curators_signed[0]}
                       </span>
-                      <a href={`/${locale}/events/${evt.id}/`} class="era-btn text-xs px-2.5 py-1 no-underline font-sans font-medium shrink-0">
+                      <a href={withBase(`/${locale}/events/${evt.id}/`)} class="era-btn text-xs px-2.5 py-1 no-underline font-sans font-medium shrink-0">
                         {t.inspectDetail}
                       </a>
                     </div>
@@ -245,7 +245,7 @@ const domainReviewersClient = Object.fromEntries(
                       </div>
                       <div class="p-4 space-y-2.5">
                         <h3 class="era-card-title era-font-head text-base sm:text-lg font-bold leading-snug">
-                          <a href={`/${locale}/events/${evt.id}/`} class="no-underline text-current hover:underline">
+                          <a href={withBase(`/${locale}/events/${evt.id}/`)} class="no-underline text-current hover:underline">
                             {evt.title[locale]}
                           </a>
                         </h3>
@@ -272,7 +272,7 @@ const domainReviewersClient = Object.fromEntries(
                         {art ? `SHA256:${art.sha256.slice(0, 8)} · ` : ''}
                         {evt.curators_signed[0]}
                       </span>
-                      <a href={`/${locale}/events/${evt.id}/`} class="era-btn text-xs px-2.5 py-1 no-underline font-sans font-medium shrink-0">
+                      <a href={withBase(`/${locale}/events/${evt.id}/`)} class="era-btn text-xs px-2.5 py-1 no-underline font-sans font-medium shrink-0">
                         {t.inspectDetail}
                       </a>
                     </div>
@@ -308,7 +308,7 @@ const domainReviewersClient = Object.fromEntries(
                 </div>
                 <div class="p-4 space-y-2.5">
                   <h3 class="era-card-title era-font-head text-base sm:text-lg font-bold">
-                    <a href={`/${locale}/events/${evt.id}/`} class="no-underline text-current hover:underline">
+                    <a href={withBase(`/${locale}/events/${evt.id}/`)} class="no-underline text-current hover:underline">
                       {evt.title[locale]}
                     </a>
                   </h3>
@@ -323,7 +323,7 @@ const domainReviewersClient = Object.fromEntries(
                 </div>
                 <div class="px-4 py-2.5 border-t flex flex-wrap items-center justify-between gap-2 text-xs font-mono" style="border-color: var(--era-border); color: var(--era-muted);">
                   <span>{art ? `SHA256:${art.sha256.slice(0, 8)} · ` : ''}{evt.curators_signed.join(', ')}</span>
-                  <a href={`/${locale}/events/${evt.id}/`} class="era-btn text-xs px-2.5 py-1 no-underline font-sans font-medium">
+                  <a href={withBase(`/${locale}/events/${evt.id}/`)} class="era-btn text-xs px-2.5 py-1 no-underline font-sans font-medium">
                     {t.inspectDetail}
                   </a>
                 </div>

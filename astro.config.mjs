@@ -1,8 +1,12 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
+const site = process.env.SITE_URL || 'https://asderfree.github.io';
+const base = process.env.BASE_PATH || '/';
+
 export default defineConfig({
-  site: 'https://chronicle-of-the-net.org',
+  site,
+  base,
   output: 'static',
   i18n: {
     defaultLocale: 'zh',

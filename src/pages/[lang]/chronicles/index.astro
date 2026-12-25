@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { ERAS, UI_TEXT, getAltLocale, type Locale } from '../../../i18n/ui';
+import { ERAS, UI_TEXT, getAltLocale, type Locale, withBase } from '../../../i18n/ui';
 import { loadChronicles, loadEntities, loadEvents } from '../../../lib/ledger';
 
 export function getStaticPaths() {
@@ -94,7 +94,7 @@ const COPY = {
             <div class="p-5 sm:p-7 space-y-4">
               <div class="space-y-1.5">
                 <h2 class="era-font-head era-card-title text-xl sm:text-2xl font-bold leading-snug">
-                  <a href={`/${locale}/chronicles/${chr.id}/`} class="no-underline text-current hover:underline">
+                  <a href={withBase(`/${locale}/chronicles/${chr.id}/`)} class="no-underline text-current hover:underline">
                     {chr.title[locale]}
                   </a>
                 </h2>
@@ -114,7 +114,7 @@ const COPY = {
                       const ent = entitiesById.get(entId);
                       return (
                         <a
-                          href={`/${locale}/entities/${entId}/`}
+                          href={withBase(`/${locale}/entities/${entId}/`)}
                           class="era-btn px-2 py-0.5 no-underline"
                         >
                           {ent ? ent.name[locale] : entId}
@@ -131,7 +131,7 @@ const COPY = {
                       const evt = eventsById.get(evtId);
                       return (
                         <a
-                          href={`/${locale}/events/${evtId}/`}
+                          href={withBase(`/${locale}/events/${evtId}/`)}
                           class="px-2 py-0.5 border border-current no-underline text-current hover:opacity-80"
                         >
                           {evt ? evt.date.start.slice(0, 4) : evtId}
@@ -148,7 +148,7 @@ const COPY = {
                     <span>{c}</span>
                   ))}
                 </div>
-                <a href={`/${locale}/chronicles/${chr.id}/`} class="era-btn era-btn-active px-4 py-2 text-xs font-mono no-underline">
+                <a href={withBase(`/${locale}/chronicles/${chr.id}/`)} class="era-btn era-btn-active px-4 py-2 text-xs font-mono no-underline">
                   {COPY.readFull}
                 </a>
               </div>

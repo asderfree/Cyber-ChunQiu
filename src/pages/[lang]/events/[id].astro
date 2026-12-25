@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { ERAS, LAYER_LABELS, UI_TEXT, getAltLocale, type Locale } from '../../../i18n/ui';
+import { ERAS, LAYER_LABELS, UI_TEXT, getAltLocale, withBase, type Locale } from '../../../i18n/ui';
 import {
   formatEventDate,
   getLocalizedBody,
@@ -50,7 +50,7 @@ const bodyHtml = getLocalizedBody(event, locale);
 >
   <article class="pt-6 space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-      <a href={`/${locale}/#section-${event.era}`} class="era-btn px-3 py-1.5 no-underline">
+      <a href={withBase(`/${locale}/#section-${event.era}`)} class="era-btn px-3 py-1.5 no-underline">
         {t.backToTimeline}
       </a>
       <span style="color: var(--era-muted);">
@@ -134,7 +134,7 @@ const bodyHtml = getLocalizedBody(event, locale);
             const targetEvt = eventsById.get(rel.target);
             return (
               <a
-                href={`/${locale}/events/${rel.target}/`}
+                href={withBase(`/${locale}/events/${rel.target}/`)}
                 class="era-surface-alt p-3.5 no-underline text-current hover:brightness-110 transition block space-y-1"
               >
                 <div class="text-xs font-mono" style="color: var(--era-accent);">
@@ -164,7 +164,7 @@ const bodyHtml = getLocalizedBody(event, locale);
           Path: {event.repoRelativeDir}/
         </div>
         <div class="pt-1">
-          <a href={`/${locale}/governance/`} class="era-btn inline-block px-3 py-1.5 no-underline">
+          <a href={withBase(`/${locale}/governance/`)} class="era-btn inline-block px-3 py-1.5 no-underline">
             {t.editOnGithub}
           </a>
         </div>
